@@ -1,11 +1,10 @@
 /**
- * Emit the measured point-to-writer part of SCREEN-AND-STORE.
+ * Emit the measured writer effects from SCREEN-AND-STORE path inputs.
  *
- * The first eight natural calls for each of seeds 1234 and 5678 forward every
- * supplied path point once: MOVE-TO for the first, DRAW-TO for the rest.
- * AARGB changes can occur
- * between any two points. Their placement and index are still supplied by
- * the caller until AARON's colour selection is recovered.
+ * Observed nonempty paths forward every point once: MOVE-TO for the first,
+ * DRAW-TO for the rest. Supplied colour events call writer.color before their
+ * indicated point. Empty paths with no colour events make no writer calls and
+ * return the same writer unchanged.
  */
 export function emitAaronScreenPath(writer, points, {
   redraw = true,
@@ -15,10 +14,10 @@ export function emitAaronScreenPath(writer, points, {
       || typeof writer.drawTo !== 'function' || typeof writer.color !== 'function') {
     throw new TypeError('screen path requires an AaronStrokeWriter-compatible writer');
   }
-  if (!Array.isArray(points) || points.length === 0
+  if (!Array.isArray(points)
       || !points.every(point => Array.isArray(point) && point.length === 2
         && point.every(Number.isSafeInteger))) {
-    throw new TypeError('screen path requires nonempty integer [x,y] points');
+    throw new TypeError('screen path requires integer [x,y] points');
   }
   if (typeof redraw !== 'boolean') throw new TypeError('redraw must be boolean');
   if (!Array.isArray(colorEvents) || !colorEvents.every(event => event
@@ -31,6 +30,12 @@ export function emitAaronScreenPath(writer, points, {
     if (colorEvents[event].beforePoint < colorEvents[event - 1].beforePoint) {
       throw new RangeError('colorEvents must be ordered by beforePoint');
     }
+  }
+  if (points.length === 0) {
+    if (colorEvents.length > 0) {
+      throw new TypeError('empty screen path cannot contain color events');
+    }
+    return writer;
   }
   let nextEvent = 0;
   for (let index = 0; index <= points.length; index += 1) {

@@ -1,5 +1,14 @@
 # Original-engine report excerpts
 
+## SCREEN-AND-STORE second call and screen intervals, 2026-12-12
+
+The [V3 record](screen-and-store-second-call-sstore-v3-20261212.json)
+binds the 13 native stops through the second continuation, both fresh
+controls, and eight complete screen writer intervals at 768×1080.
+The [finding](../screen-and-store-call-return.md#second-call-and-writer-intervals)
+explains the writer tape cap, the five empty paths and the absence of a
+shared call ordinal. Rebuild with the [offline deriver](../../tools/derive-screen-store-second-call-v3-evidence.mjs).
+
 ## SCREEN-AND-STORE direct route through +0x331, 2026-10-27
 
 [`screen-and-store-direct-route-sstore-v2-20261027.json`](screen-and-store-direct-route-sstore-v2-20261027.json)

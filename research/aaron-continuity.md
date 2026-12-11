@@ -11,7 +11,25 @@ agents. The full technical roadmap remains in
 the current state, constraints, and next move easy to find after a
 conversation boundary.
 
-## Latest checkpoint: 2026-10-27 — SCREEN-AND-STORE route observed through +0x331
+## Latest checkpoint, 2026-12-12 — both SCREEN-AND-STORE calls observed
+
+The [V3 triplet](introspection/screen-and-store-call-return.md#second-call-and-writer-intervals)
+recorded 13 same-thread stops, including `+0x34a`, its EDI target and the
+continuation before `+0x34c` executed. Both calls reached `0x20000985` with
+different EBX words. The first returned `0x8c`, also read in the local and
+third stack word at the second call. All three fresh runs matched on nine
+outputs and ten staged sources. See the [portable evidence](introspection/evidence/screen-and-store-second-call-sstore-v3-20261212.json).
+
+The JS screen-path writer now handles the five observed empty paths without
+emitting bytes. The RNG previews changed, so the whole Lisp call cannot be
+treated as a no-op. Tests cover 24 screen intervals and 48 recorded PICK
+cases. Colour placement and indices are still supplied to the writer.
+
+Next, identify the constant words used by the two EBX loads and the
+comparison. Bind their Lisp identities to fresh observations before naming
+any dispatch. Keep the existing V3 sources frozen for verification.
+
+## Earlier checkpoint, 2026-10-27 — SCREEN-AND-STORE route observed through +0x331
 
 Accepted triplet `sstore27f-20261027-093231-4740a8ed` completed fresh
 before/observer/after `screen-unit-seed-1234` runs. Scene, drawing, planning,
@@ -55,12 +73,6 @@ can be regenerated with
 [`derive-screen-store-direct-route-v2-evidence.mjs`](tools/derive-screen-store-direct-route-v2-evidence.mjs).
 This remains one bounded path; it does not capture `+0x331`'s instruction or
 the second call at `+0x34a`.
-
-Next: extend the no-TF observer from the `+0x331` event through the second
-`CALL EDI` at `+0x34a`, its same-thread target entry, and return at `+0x34c`.
-Recompute addresses and bytes from a fresh READY pause, use fresh serialized
-controls, preserve debugger state, and keep direct Lisp caller and JS behavior
-claims open.
 
 ## Previous tool checkpoint: 2026-10-27 — REA 6.8 SCREEN-AND-STORE rerun
 

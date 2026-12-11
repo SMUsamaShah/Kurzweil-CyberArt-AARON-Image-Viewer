@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "id": "sstore-v3-20261211-220002-255e8c5a",
+  "mode": "screen-unit-seed-1234",
+  "outcome": "second-return",
+  "sourceBinding": {
+    "artifacts": {
+      "triplet": {
+        "path": "research/extracted/local-oracle/screen-store-call-return-triplet-v3-logs/sstore-v3-20261211-220002-255e8c5a/source-bound-triplet-summary.json",
+        "sha256": "338884ec4bec3f57dc0edeacbf14fc359d5a9e0cf73395f5baa582317c15f376"
+      },
+      "report": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/capture/screen-store-call-return-no-tf-v3.json",
+        "sha256": "ac95aeb46c39b42aa06b67ff5bb3fd553b1b17eac945370dfe77d3f22093e142"
+      },
+      "request": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/pre-scene-probe-request.json",
+        "sha256": "74eb3fdb5eb1b493cb6186d9f271fffd290b527a2ce4b283da1a0a0b577ccb13"
+      },
+      "ready": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/native-code/function-object-metadata.txt",
+        "sha256": "434e225c1754a13352842c2da1b7e6f9d512eadb0178197fd5aa9c0bede64af9"
+      },
+      "metadata": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/capture/aaron-screen-store-call-return-metadata-v1.txt",
+        "sha256": "4e2301083ac762122461c433db7ecf7b1dea69e183fa9774bafae4b78c7c7acf"
+      },
+      "map": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/native-code/mapped/native-code-map.json",
+        "sha256": "f8ef9fe3d78246eea4227b4d22d421b5bf67af7e6c2c4225a3c76110f996b38b"
+      },
+      "manifest": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/native-code/manifest.json",
+        "sha256": "57128cb154565acae053e5aff6649372bd358928a72a3cfcee9aae6368ea2bc9"
+      },
+      "payload": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/native-code/mapped/screen-and-store.native-payload.bin",
+        "sha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872"
+      },
+      "window": {
+        "path": "research/extracted/local-oracle/external-runs/sstore-v3-20261211-220002-255e8c5a-observer/native-code/screen-and-store.native-window.bin",
+        "sha256": "38d636f56b905291c0d19afe5ec05bd8084347a7fd95f0978dce1de1d2a06e20"
+      },
+      "reaFunction": {
+        "path": "research/artifacts/rea-tools/screen-store-return-flow-20261027-rea68-a/function/rea-result.json",
+        "sha256": "72a6c018c782c3e0b80e99bbae8abb27350b44210b9c0695a0ab1570778a9a5b"
+      },
+      "staticSubject": {
+        "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+        "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+      }
+    },
+    "sources": {
+      "coordinator": {
+        "path": "research/tools/capture-screen-store-call-return-triplet-v3.ps1",
+        "sha256": "bde1ef23e926d960f1e2eb10cf2e251965e7110e8df3f934f8f0cf9f2e84beaa"
+      },
+      "runner": {
+        "path": "research/oracle/run-local-scene-state-required-probe.ps1",
+        "sha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542"
+      },
+      "runRootPreparer": {
+        "path": "research/tools/prepare-local-aaron-oracle-run.ps1",
+        "sha256": "838f5eea166e879f05bf4499dc6ed3e5588d2febc8f2281ee6cb215ad248668a"
+      },
+      "passiveProbe": {
+        "path": "research/introspection/screen-store-call-return-metadata-v1.cl",
+        "sha256": "f4a4aded29c2493dff8acafbe432e5b8ded167eef88ee7d35511d831859b13da"
+      },
+      "nativeCodeReader": {
+        "path": "research/tools/capture-aaron-native-code.ps1",
+        "sha256": "edfa524d691581d1047e8a4b19f4e1fa32a345cb2e20b2124446a5c979d333ef"
+      },
+      "noTfLauncher": {
+        "path": "research/tools/capture-screen-store-call-return-v3.ps1",
+        "sha256": "9597f05d0bfb2fb996dc3d40e5c05e8d00d8c57705699dd20f6cb785639e4871"
+      },
+      "noTfDebuggerHelper": {
+        "path": "research/oracle/AaronScreenStoreCallReturnBreakpointV3.cs",
+        "sha256": "0cdb3fcbf8196dbbee5d2bec7acf8a704acb2cd0db735c9ce48dc654ceb97c0e"
+      },
+      "boundedRouteValidator": {
+        "path": "research/tools/verify-screen-store-bounded-route-v3.ps1",
+        "sha256": "f7713fd0f1e23371f860aa2f2fc5b13b505440909bbf401dae465f7747f3bf72"
+      },
+      "pllMapper": {
+        "path": "research/tools/map-native-code-to-pll.mjs",
+        "sha256": "5e801be689ff5f682360d4c078356966d6ae7c4401f28f84ab1ecc04b36c1e49"
+      },
+      "pllIndexer": {
+        "path": "research/tools/index-allegro-image.mjs",
+        "sha256": "5331b568b50cd9ded6b9e2b229ee83853c383df03bba474322cbb74c6d5f58ee"
+      },
+      "tripletVerifier": {
+        "path": "research/tools/verify-local-aaron-triplet.mjs",
+        "sha256": "14a07b912365da6d01d4a0576039f763a9c04a7373c19abe3a2999234e24ba25"
+      },
+      "sceneParser": {
+        "path": "research/tools/parse-scene-state-report.mjs",
+        "sha256": "b4dbc61fd3ee6424a8e50fcb9c3de470b7d2d69b5a4ba3b7e4548d69d9e305c1"
+      },
+      "delimiterChecker": {
+        "path": "research/tools/check-lisp-delimiters.mjs",
+        "sha256": "51a1687e0546fb92725b3dac377e9d596ba595f6615d66caed87a58c46a8f729"
+      },
+      "scopeChecker": {
+        "path": "research/tools/check-lisp-probe-scope.mjs",
+        "sha256": "f707220d65235f85f4ab8be0b8491b6d0c31eb5ec5859298178f6b25b60c8985"
+      },
+      "registryPatch": {
+        "path": "research/tools/patch-registry-running.ps1",
+        "sha256": "427fbf93dd8031b407ebd5a63693327f980f54beb053a198a11019a194a49ea8"
+      },
+      "licensePatch": {
+        "path": "research/tools/patch-license-user-registry.ps1",
+        "sha256": "4e646208f3e3e86c53becee20ca8ec6fd2c422760c0e2cd874c0e4b49dd41698"
+      },
+      "extractedManifest": {
+        "path": "research/extracted/aaron/manifest.json",
+        "sha256": "dafbb62cc06a8f42c5a5880ecdb0aad730cc1d62da01de667d3664d94c9ec22b"
+      },
+      "extractedAaronExe": {
+        "path": "research/extracted/aaron/application/AARON.exe",
+        "sha256": "348e88f145f47adfa12a83cded6cff56b57d88e9f11d1d3a94fa48f52a19305d"
+      },
+      "extractedAaronPll": {
+        "path": "research/extracted/aaron/application/AARON.pll",
+        "sha256": "7ffc7dc9e3e62b1c5ba3612630b8747778324fa674dac42916be3e90bb96504c"
+      },
+      "staged:planning-call-trace.cl": {
+        "path": "research/introspection/planning-call-trace.cl",
+        "sha256": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6"
+      },
+      "staged:planning-random-seed-common.cl": {
+        "path": "research/oracle/planning-random-seed-common.cl",
+        "sha256": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b"
+      },
+      "staged:scene-state-snapshot.cl": {
+        "path": "research/introspection/scene-state-snapshot.cl",
+        "sha256": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3"
+      },
+      "staged:scene-state-snapshot-seeded-1234.cl": {
+        "path": "research/introspection/scene-state-snapshot-seeded-1234.cl",
+        "sha256": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a"
+      },
+      "staged:scene-state-snapshot-writer-seeded-1234.cl": {
+        "path": "research/introspection/scene-state-snapshot-writer-seeded-1234.cl",
+        "sha256": "f05a90f7470165b8da3a770817f2d3b1c6138c66a068e97fdd1ac1366268c0fc"
+      },
+      "staged:scene-state-snapshot-writer-stream-seeded-1234.cl": {
+        "path": "research/introspection/scene-state-snapshot-writer-stream-seeded-1234.cl",
+        "sha256": "5202d300f6d3f27354eea0dad96ea22a403152ee06ec5e0e3372c5723515e7d4"
+      },
+      "staged:scene-state-snapshot-writer-full-seeded-1234.cl": {
+        "path": "research/introspection/scene-state-snapshot-writer-full-seeded-1234.cl",
+        "sha256": "486cfff98a86ac9b089c58e1e0ea254e10c3f35599efaa4a94507257eb91d904"
+      },
+      "staged:scene-state-snapshot-screen-unit-seeded-1234.cl": {
+        "path": "research/introspection/scene-state-snapshot-screen-unit-seeded-1234.cl",
+        "sha256": "cde9fd39f02822a33d5bc85a4d2dd3237907bbe8838be395e4d4d70225c7f182"
+      },
+      "staged:aaron-natural-screen-unit-capture.cl": {
+        "path": "research/introspection/natural-screen-unit-capture.cl",
+        "sha256": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a"
+      },
+      "staged:aaron-natural-screen-color-capture.cl": {
+        "path": "research/introspection/natural-screen-color-capture.cl",
+        "sha256": "047bc4fd5a86e1b001bc6a2401665998bda12de6e5bf4892570b0628c6fdc2bc"
+      }
+    },
+    "runs": {
+      "before": {
+        "runId": "sstore-v3-20261211-220002-255e8c5a-before",
+        "mode": "screen-unit-seed-1234",
+        "smallImage": false,
+        "preSceneProbeSha256": null,
+        "probeOutputNames": [],
+        "preSceneProbePauseSeconds": 0,
+        "requiredProbeOutputName": "",
+        "requiredProbeOutputSha256": null,
+        "requiredProbeEndMarker": "",
+        "probeCompletionSatisfied": true,
+        "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+        "complete": true,
+        "startedAt": "2026-12-11T22:00:28.2268782+00:00",
+        "finishedAt": "2026-12-11T22:01:57.3128831+00:00",
+        "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+        "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+        "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+        "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+        "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+        "summarySha256": "4e4a4d93b3c6c95a407c555fde4a8d6380b8a4dddd868de2750853bf05b02df5",
+        "aa0Header": "768 1080 148"
+      },
+      "observer": {
+        "runId": "sstore-v3-20261211-220002-255e8c5a-observer",
+        "mode": "screen-unit-seed-1234",
+        "smallImage": false,
+        "preSceneProbeSha256": "f4a4aded29c2493dff8acafbe432e5b8ded167eef88ee7d35511d831859b13da",
+        "probeOutputNames": [
+          "aaron-screen-store-call-return-metadata-v1.txt"
+        ],
+        "preSceneProbePauseSeconds": 270,
+        "requiredProbeOutputName": "aaron-screen-store-call-return-metadata-v1.txt",
+        "requiredProbeOutputSha256": "4e2301083ac762122461c433db7ecf7b1dea69e183fa9774bafae4b78c7c7acf",
+        "requiredProbeEndMarker": "END screen-store-call-return-metadata-v1",
+        "probeCompletionSatisfied": true,
+        "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+        "complete": true,
+        "startedAt": "2026-12-11T22:02:00.0891927+00:00",
+        "finishedAt": "2026-12-11T22:03:21.8724597+00:00",
+        "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+        "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+        "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+        "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+        "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+        "summarySha256": "4ed1d582ed4605d1318621431501d8b0c72e6fe9be84b3ff98a75ddb96d2304e",
+        "aa0Header": "768 1080 148"
+      },
+      "after": {
+        "runId": "sstore-v3-20261211-220002-255e8c5a-after",
+        "mode": "screen-unit-seed-1234",
+        "smallImage": false,
+        "preSceneProbeSha256": null,
+        "probeOutputNames": [],
+        "preSceneProbePauseSeconds": 0,
+        "requiredProbeOutputName": "",
+        "requiredProbeOutputSha256": null,
+        "requiredProbeEndMarker": "",
+        "probeCompletionSatisfied": true,
+        "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+        "complete": true,
+        "startedAt": "2026-12-11T22:03:24.3495624+00:00",
+        "finishedAt": "2026-12-11T22:04:41.9190403+00:00",
+        "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+        "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+        "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+        "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+        "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+        "summarySha256": "77478c3131649c07ec5087f55ae6160def013d9e3e6bde89331a7f7ba99a0d64",
+        "aa0Header": "768 1080 148"
+      }
+    },
+    "matchedOutputs": {
+      "capture/aa0": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+      "capture/image": "457793c43166f822d8ded53b1570c8cdc1b7db9da794425344b8669b0d8b5e8e",
+      "capture/image-id": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "capture/aaron-scene-state-snapshot.txt": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+      "capture/aaron-planning-call-trace.txt": "a6dc91384e869ef446f7580d0698db0fa3b90121f90d79bac9846a8d156fe1a6",
+      "capture/aaron-random-seed-loaded.txt": "205572d836240f040192b1f9c053335b3e8d5749491ad358fe6bf689648b0551",
+      "capture/aaron-writer-full.txt": "e09414a80347c837fcc03a5b2f496eb30d4fdc2909e09bc696907af94601d002",
+      "capture/aaron-screen-units.txt": "6ffdc26d7f614912586cc0daa015d786335e819d45f020bf69f7db418ae08b36",
+      "capture/aaron-screen-color-data.txt": "d8aab80ed5d47ab6d72a3cf2f1e757a79eee5cb0e3b409d1566e3cda5a7020e1"
+    },
+    "matchedStagedSources": {
+      "planning-call-trace.cl": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6",
+      "planning-random-seed-common.cl": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b",
+      "scene-state-snapshot.cl": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3",
+      "scene-state-snapshot-seeded-1234.cl": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a",
+      "scene-state-snapshot-writer-seeded-1234.cl": "f05a90f7470165b8da3a770817f2d3b1c6138c66a068e97fdd1ac1366268c0fc",
+      "scene-state-snapshot-writer-stream-seeded-1234.cl": "5202d300f6d3f27354eea0dad96ea22a403152ee06ec5e0e3372c5723515e7d4",
+      "scene-state-snapshot-writer-full-seeded-1234.cl": "486cfff98a86ac9b089c58e1e0ea254e10c3f35599efaa4a94507257eb91d904",
+      "scene-state-snapshot-screen-unit-seeded-1234.cl": "cde9fd39f02822a33d5bc85a4d2dd3237907bbe8838be395e4d4d70225c7f182",
+      "aaron-natural-screen-unit-capture.cl": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a",
+      "aaron-natural-screen-color-capture.cl": "047bc4fd5a86e1b001bc6a2401665998bda12de6e5bf4892570b0628c6fdc2bc"
+    }
+  },
+  "native": {
+    "name": "SCREEN-AND-STORE",
+    "liveEntry": "0x1fe24a6c",
+    "pll": {
+      "recordOffset": 59264,
+      "objectOffset": 2640488,
+      "payloadOffset": 2640492,
+      "rawEnd": 2641716,
+      "nextBoundary": 2641720,
+      "tableSecondWord": 608
+    },
+    "objectSha256": "f96487d52953a1e8d5748d6d5b0d168a8eca65d0ab83eb2cecab478c80c0b54a",
+    "payloadSha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872",
+    "payloadBytes": 1224,
+    "processId": 10352,
+    "threadId": 6832,
+    "events": [
+      {
+        "order": 1,
+        "kind": "source-hit",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d12",
+          "esp": "0x06b188e8",
+          "eax": "0x00000084",
+          "ebx": "0x2036a967",
+          "ecx": "0x00000003",
+          "edx": "0x00000088",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000212",
+          "dr0": "0x1fe24d12",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2a6",
+        "bytesHex": "ffd7",
+        "instruction": "CALL EDI"
+      },
+      {
+        "order": 2,
+        "kind": "target-entry",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x20000985",
+          "esp": "0x06b188e4",
+          "eax": "0x00000084",
+          "ebx": "0x2036a967",
+          "ecx": "0x00000003",
+          "edx": "0x00000088",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000212",
+          "dr0": "0x20000985",
+          "dr1": "0x1fe24d14",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x1fe24d14",
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c"
+        ],
+        "targetWindowHex": "83e17f8b7315894df039679b7209eb85"
+      },
+      {
+        "order": 3,
+        "kind": "call-return",
+        "slot": 1,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d14",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0x20f2bfd1",
+          "ecx": "0x00000002",
+          "edx": "0x20f2bfd1",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000246",
+          "dr0": "0x20000985",
+          "dr1": "0x1fe24d14",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff2",
+          "dr7": "0x00000004"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2a8",
+        "bytesHex": "8945bc",
+        "instruction": "MOV dword ptr [EBP + -0x44], EAX"
+      },
+      {
+        "order": 4,
+        "kind": "branch-hit",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d23",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0x20f2bfd1",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000282",
+          "dr0": "0x1fe24d23",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2b7",
+        "bytesHex": "7503",
+        "instruction": "JNZ 0x1fe24d28"
+      },
+      {
+        "order": 5,
+        "kind": "branch-successor",
+        "slot": 1,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d28",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0x20f2bfd1",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000282",
+          "dr0": "0x1fe24d25",
+          "dr1": "0x1fe24d28",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff2",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2bc",
+        "bytesHex": "8bd8",
+        "instruction": "MOV EBX, EAX"
+      },
+      {
+        "order": 6,
+        "kind": "tag-branch",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d2f",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0xfffffffc",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000246",
+          "dr0": "0x1fe24d2f",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2c3",
+        "bytesHex": "755f",
+        "instruction": "JNZ 0x1fe24d90"
+      },
+      {
+        "order": 7,
+        "kind": "tag-successor",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d31",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0xfffffffc",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000246",
+          "dr0": "0x1fe24d31",
+          "dr1": "0x1fe24d90",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2c5",
+        "bytesHex": "3bc2",
+        "instruction": "CMP EAX, EDX"
+      },
+      {
+        "order": 8,
+        "kind": "equality-branch",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d33",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0xfffffffc",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000207",
+          "dr0": "0x1fe24d33",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2c7",
+        "bytesHex": "0f8496000000",
+        "instruction": "JZ 0x1fe24dcf"
+      },
+      {
+        "order": 9,
+        "kind": "equality-successor",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d39",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0xfffffffc",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000207",
+          "dr0": "0x1fe24d39",
+          "dr1": "0x1fe24dcf",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x2cd",
+        "bytesHex": "eb62",
+        "instruction": "JMP 0x1fe24d9d"
+      },
+      {
+        "order": 10,
+        "kind": "jump-target",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24d9d",
+          "esp": "0x06b188e8",
+          "eax": "0x0000008c",
+          "ebx": "0xfffffffc",
+          "ecx": "0x2033c2ef",
+          "edx": "0xfffffffc",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000207",
+          "dr0": "0x1fe24d9d",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x331",
+        "bytesHex": "8b467e",
+        "instruction": "MOV EAX, dword ptr [ESI + 0x7e]"
+      },
+      {
+        "order": 11,
+        "kind": "second-source",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24db6",
+          "esp": "0x06b188e8",
+          "eax": "0x203a3fcf",
+          "ebx": "0x202ea907",
+          "ecx": "0x2033c203",
+          "edx": "0x202f416f",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000212",
+          "dr0": "0x1fe24db6",
+          "dr1": "0x00000000",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000001"
+        },
+        "stackWords": [
+          "0x203a3fcf",
+          "0x202f416f",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x34a",
+        "bytesHex": "ffd7",
+        "instruction": "CALL EDI"
+      },
+      {
+        "order": 12,
+        "kind": "second-target-entry",
+        "slot": 0,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x20000985",
+          "esp": "0x06b188e4",
+          "eax": "0x203a3fcf",
+          "ebx": "0x202ea907",
+          "ecx": "0x2033c203",
+          "edx": "0x202f416f",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000212",
+          "dr0": "0x20000985",
+          "dr1": "0x1fe24db8",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff1",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x1fe24db8",
+          "0x203a3fcf",
+          "0x202f416f",
+          "0x0000008c"
+        ],
+        "targetWindowHex": "83e17f8b7315894df039679b7209eb85"
+      },
+      {
+        "order": 13,
+        "kind": "second-return",
+        "slot": 1,
+        "registers": {
+          "threadId": 6832,
+          "eip": "0x1fe24db8",
+          "esp": "0x06b188e8",
+          "eax": "0x20000985",
+          "ebx": "0x20cf0892",
+          "ecx": "0x00000001",
+          "edx": "0x20496c7f",
+          "esi": "0x2024ff02",
+          "edi": "0x20000985",
+          "ebp": "0x06b18968",
+          "eflags": "0x00000246",
+          "dr0": "0x1fe24db6",
+          "dr1": "0x1fe24db8",
+          "dr2": "0x00000000",
+          "dr3": "0x00000000",
+          "dr6": "0xffff0ff2",
+          "dr7": "0x00000005"
+        },
+        "stackWords": [
+          "0x203a3fcf",
+          "0x202f416f",
+          "0x0000008c",
+          "0xfffffffc"
+        ],
+        "offset": "0x34c",
+        "bytesHex": "8b45bc",
+        "instruction": "MOV EAX, dword ptr [EBP + -0x44]"
+      }
+    ],
+    "local44AtSecondSource": "0x0000008c",
+    "preAttachComparison": true,
+    "payloadRechecks": 14,
+    "routeRechecks": 15,
+    "restorations": 9,
+    "cleanup": {
+      "restoreAttempted": true,
+      "restoreSucceeded": true,
+      "pendingEventContinued": true,
+      "detachAttempted": true,
+      "detached": true,
+      "killOnExitFallbackUsed": false,
+      "processTerminationConfirmed": false,
+      "releaseMarkerCreated": true,
+      "cleanupErrors": []
+    }
+  },
+  "screen": {
+    "schemaVersion": 1,
+    "source": {
+      "runId": "sstore-v3-20261211-220002-255e8c5a-observer",
+      "mode": "screen-unit-seed-1234",
+      "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+      "reportSha256": "6ffdc26d7f614912586cc0daa015d786335e819d45f020bf69f7db418ae08b36",
+      "writerTapeSha256": "e09414a80347c837fcc03a5b2f496eb30d4fdc2909e09bc696907af94601d002",
+      "writerTapeTotalCalls": 100030,
+      "writerTapeRecordedCalls": 50000,
+      "writerTapeLimit": 50000,
+      "writerTapeOverflow": true,
+      "writerTapeCoveredThroughOutputPosition": 241433,
+      "imageSha256": "457793c43166f822d8ded53b1570c8cdc1b7db9da794425344b8669b0d8b5e8e",
+      "scope": "first eight natural SCREEN-AND-STORE calls; AARGB decisions remain captured inputs"
+    },
+    "units": [
+      {
+        "id": 1,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 306
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 307
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 308
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 309
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 310
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 311
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 312
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 313
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 314
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16286,
+        "rngBefore": [
+          81,
+          59,
+          39
+        ],
+        "end": 16329,
+        "rngAfter": [
+          33,
+          0,
+          45
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          }
+        ],
+        "writerOrdinals": [
+          794,
+          803
+        ],
+        "writerCallCount": 10,
+        "byteLength": 43,
+        "byteSha256": "c80db4a47c1a68b03946d0053bb8ef0d2382249bcf4f3669446f30445e2185f2"
+      },
+      {
+        "id": 2,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 97,
+            "y": 305
+          },
+          {
+            "type": "TRIPT",
+            "x": 97,
+            "y": 304
+          },
+          {
+            "type": "TRIPT",
+            "x": 97,
+            "y": 303
+          },
+          {
+            "type": "TRIPT",
+            "x": 97,
+            "y": 302
+          },
+          {
+            "type": "TRIPT",
+            "x": 97,
+            "y": 301
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 302
+          },
+          {
+            "type": "TRIPT",
+            "x": 99,
+            "y": 303
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 303
+          },
+          {
+            "type": "TRIPT",
+            "x": 100,
+            "y": 304
+          },
+          {
+            "type": "TRIPT",
+            "x": 99,
+            "y": 304
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 305
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16329,
+        "rngBefore": [
+          27,
+          94,
+          68
+        ],
+        "end": 16384,
+        "rngAfter": [
+          66,
+          1,
+          37
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 34
+          },
+          {
+            "beforePoint": 4,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          804,
+          816
+        ],
+        "writerCallCount": 13,
+        "byteLength": 55,
+        "byteSha256": "74da098f657580783b01b18d0ce236212d32be26a952afd96f2340c64d574e64"
+      },
+      {
+        "id": 3,
+        "points": [],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16384,
+        "rngBefore": [
+          66,
+          1,
+          37
+        ],
+        "end": 16384,
+        "rngAfter": [
+          15,
+          94,
+          51
+        ],
+        "colorEvents": [],
+        "writerOrdinals": [
+          null,
+          null
+        ],
+        "writerCallCount": 0,
+        "byteLength": 0,
+        "byteSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": 4,
+        "points": [],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16384,
+        "rngBefore": [
+          15,
+          94,
+          51
+        ],
+        "end": 16384,
+        "rngAfter": [
+          21,
+          49,
+          12
+        ],
+        "colorEvents": [],
+        "writerOrdinals": [
+          null,
+          null
+        ],
+        "writerCallCount": 0,
+        "byteLength": 0,
+        "byteSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": 5,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 306
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 307
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 308
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 309
+          },
+          {
+            "type": "TRIPT",
+            "x": 98,
+            "y": 310
+          },
+          {
+            "type": "TWOPT",
+            "x": 98,
+            "y": 311
+          },
+          {
+            "type": "TRIPT",
+            "x": 99,
+            "y": 311
+          },
+          {
+            "type": "TRIPT",
+            "x": 99,
+            "y": 312
+          },
+          {
+            "type": "TRIPT",
+            "x": 99,
+            "y": 313
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16384,
+        "rngBefore": [
+          49,
+          12,
+          6
+        ],
+        "end": 16433,
+        "rngAfter": [
+          40,
+          69,
+          19
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          },
+          {
+            "beforePoint": 5,
+            "index": 34
+          }
+        ],
+        "writerOrdinals": [
+          817,
+          827
+        ],
+        "writerCallCount": 11,
+        "byteLength": 49,
+        "byteSha256": "e7116f1f2344d183adc5e0420954b7c822e9ca905a75cede8df47663712d7f17"
+      },
+      {
+        "id": 6,
+        "points": [],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16433,
+        "rngBefore": [
+          40,
+          69,
+          19
+        ],
+        "end": 16433,
+        "rngAfter": [
+          50,
+          6,
+          52
+        ],
+        "colorEvents": [],
+        "writerOrdinals": [
+          null,
+          null
+        ],
+        "writerCallCount": 0,
+        "byteLength": 0,
+        "byteSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": 7,
+        "points": [],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16433,
+        "rngBefore": [
+          50,
+          6,
+          52
+        ],
+        "end": 16433,
+        "rngAfter": [
+          62,
+          0,
+          44
+        ],
+        "colorEvents": [],
+        "writerOrdinals": [
+          null,
+          null
+        ],
+        "writerCallCount": 0,
+        "byteLength": 0,
+        "byteSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": 8,
+        "points": [],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 16433,
+        "rngBefore": [
+          62,
+          0,
+          44
+        ],
+        "end": 16433,
+        "rngAfter": [
+          92,
+          36,
+          24
+        ],
+        "colorEvents": [],
+        "writerOrdinals": [
+          null,
+          null
+        ],
+        "writerCallCount": 0,
+        "byteLength": 0,
+        "byteSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "limits": [
+    "One bounded same-thread route. Neither the intervening instructions nor a particular RET were traced.",
+    "Raw CPU words and a common target do not identify a Lisp callee, argument type, or ABI.",
+    "The screen tape covers eight paired calls. The global writer prefix covers these intervals only within its recorded range.",
+    "There is no common invocation identifier between the screen tape and the native stops.",
+    "Empty paths emitted no bytes in five samples. Random previews changed. Colour decisions remain supplied inputs."
+  ]
+}

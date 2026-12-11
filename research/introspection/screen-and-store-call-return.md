@@ -101,11 +101,78 @@ initial `+0x2a6` return stop was before `89 45 BC`, and no local-value readback
 was made. No direct Lisp caller, callee name, ABI, JavaScript contract, or
 painting parity is established.
 
-Next: extend the source-bound no-TF capture from the actual `+0x331` event
-through the `+0x34a` callsite, its sampled raw EDI target, same-thread target
-entry with `[ESP]=+0x34c`, and the return at `+0x34c` before its continuation
-executes. Keep target-entry and return ESP values as observations; do not infer
-an ABI from them.
+## Second call and writer intervals
+
+On 2026-12-12 local time, triplet `sstore-v3-20261211-220002-255e8c5a`
+(UTC run ID) recorded 13 ordered execute stops in one thread and EBP frame.
+The new run repeated the earlier route to `+0x331` and reached both calls.
+The [compact evidence](evidence/screen-and-store-second-call-sstore-v3-20261212.json)
+records the registers and four little-endian stack words at each stop.
+
+| Call offset | EBX before call | First three words at ESP before call | Continuation | EAX at continuation |
+|---|---|---|---|---|
+| `+0x2a6` | `2036a967` | `00000084 00000088 0000008c` | `+0x2a8` | `0000008c` |
+| `+0x34a` | `202ea907` | `203a3fcf 202f416f 0000008c` | `+0x34c` | `20000985` |
+
+Both calls reached `0x20000985` with the same 16 bytes as at their source
+stops. Each target entry had ESP lower by four and the expected continuation
+followed by the same three words. ESP returned to its own pre-call value in
+both samples. At the second source, a read of `[EBP-0x44]` gave `0x8c`,
+matching the first return EAX and the third word on the stack. The first two
+words matched EAX and EDX. The second continuation stop preceded
+`8B 45 BC` (reload EAX from that local). Neither a specific RET instruction
+nor every instruction between the stops was traced.
+
+The [REA listing](rea-payload-analysis.md#rea-68-taken-successor-follow-up-2026-10-27)
+places the two EBX loads at `[ESI+0x72]` and `[ESI+0x86]`. The common CPU
+destination alone cannot identify either Lisp callee. V3 did not record
+the Lisp identities of these words, an ABI, or an upstream caller.
+
+The before/observer/after runs used `screen-unit-seed-1234` and measured
+`768 1080 148` in all three AA0 headers. Nine outputs and ten staged
+sources matched. The complete 1,224-byte payload matched before attachment
+and in all 14 rechecks. All 15 route rechecks and nine debug-state
+restorations passed. The last event was continued and detach succeeded.
+The launcher's own triplet-validity flag stays false by design. Only the
+coordinator compares both controls.
+
+### What the JavaScript writer can reproduce
+
+The separate screen and writer reports fully cover the first eight units.
+Units 1, 2 and 5 contain 29 points and five supplied colour events in 147
+bytes. Units 3, 4, 6, 7 and 8 contain no points, have equal entry and exit
+file positions, and contribute zero writer bytes. Their copied random-state
+previews change. The [JS adapter](../../engine/src/aaron-screen-path.js)
+now accepts an empty path without colour events and leaves the writer alone.
+This models only writer output. The [tests](../../engine/test/aaron-screen-path.test.js)
+replay all eight slices alongside the previous 16. The other
+[regression tests](../../engine/test/aaron-pick-recorded.test.js) check
+48 previously captured PICK choices and their following draws.
+
+The writer tape stops at 50,000 of 100,030 calls, covering output through
+position 241,433. These eight intervals end at 16,433. The screen report
+explicitly omits call 9 onward. The screen and debugger reports have no
+shared invocation ID, so a colour index in a writer row cannot by itself
+name a native word or prove which invocation was stopped.
+
+### Reproduction
+
+With the ignored triplet and static artifacts present, run
+`node research/tools/derive-screen-store-second-call-v3-evidence.mjs --verify`.
+The [deriver](../tools/derive-screen-store-second-call-v3-evidence.mjs)
+rechecks the exact source snapshot, including the local scene parser at
+`b4dbc61fd3ee6424a8e50fcb9c3de470b7d2d69b5a4ba3b7e4548d69d9e305c1`.
+That pre-existing local parser revision is outside this change. A clean
+checkout can run the JS tests from the portable JSON alone.
+
+For a new independent capture, follow [the oracle protocol](../oracle.md)
+and [native workflow](../native-analysis-workflow.md), then use
+[`capture-screen-store-call-return-triplet-v3.ps1`](../tools/capture-screen-store-call-return-triplet-v3.ps1)
+with `-PreflightOnly` first. The [launcher](../tools/capture-screen-store-call-return-v3.ps1)
+and [helper](../oracle/AaronScreenStoreCallReturnBreakpointV3.cs) rediscover
+the live entry and arm a same-thread re-entry guard while waiting for
+`+0x34c`. The [verifier](../tools/verify-screen-store-bounded-route-v3.ps1)
+distinguishes shorter branch outcomes from the complete `second-return` path.
 
 ## Rejected run and debugger fix
 

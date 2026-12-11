@@ -1,6 +1,6 @@
 # AARON reverse-engineering progress
 
-Updated 2026-10-29. This is the detailed count-based checkpoint log. The compact
+Updated 2026-12-12 local. This is the detailed count-based checkpoint log. The compact
 current snapshot is in the [root progress report](../progress-report.md).
 It reports measured scope and keeps function-name counts separate from
 recovered behavior.
@@ -18,18 +18,16 @@ contracts, 1/5 milestones (20% by count), and zero whole-painting parity.
 See the [static finding](introspection/rea-payload-analysis.md#screen-and-store-return-use-rerun-2026-10-27)
 and [portable evidence](introspection/evidence/screen-and-store-call-return-flow-rea-20261027-v1.json).
 
-Latest native checkpoint: accepted triplet
-`sstore-v2-20261027-104238-18bd6013` observed ten ordered same-thread events
-through the actual `SCREEN-AND-STORE+0x331` jump target. It captured the
-`+0x2b7` taken edge, `+0x2c3` and `+0x2c7` fall-through edges, and `+0x2cd`
-jump. The target breakpoint stopped before the `+0x331` instruction. Eleven
-complete-payload checks, twelve instruction-recheck groups, nine output
-artifacts, ten staged sources, fresh controls, debug-state restoration,
-detach, and cleanup passed. The `+0x34a` call remains uncaptured. This adds no
-JS behavior contract; the 31 routine names, 32 bounded contracts, 1/5
-milestones, and zero painting-parity counts remain unchanged. See the
-[finding](introspection/screen-and-store-call-return.md#accepted-direct-route-through-0x331-2026-10-27)
-and [V2 evidence](introspection/evidence/screen-and-store-direct-route-sstore-v2-20261027.json).
+Latest native checkpoint: accepted V3 triplet
+`sstore-v3-20261211-220002-255e8c5a` recorded 13 same-thread stops through
+`+0x34c` before instruction execution. Both `CALL EDI` sites reached raw
+address `0x20000985`, with different EBX values. The first continuation's
+EAX `0x8c` matches local `-0x44` and the third dword at the second call source;
+the second continuation's EAX is `0x20000985`. The fresh controls, nine
+outputs, ten staged sources, payload/route rechecks, and debugger cleanup
+passed. No Lisp names, direct caller, or ABI were established. See the
+[second-call finding](introspection/screen-and-store-call-return.md#second-call-and-writer-intervals)
+and [portable V3 evidence](introspection/evidence/screen-and-store-second-call-sstore-v3-20261212.json).
 
 Earlier native caller checkpoint: three complete source-bound no-TF triplets
 across seed-1234 writer-stream and seed-5678 full-writer scenes observed the
@@ -58,7 +56,8 @@ and [portable evidence](introspection/evidence/premium-loop-backedge-prediction-
 | Engine JavaScript surface (`engine/src`) | 32 modules, 70 exported functions, 9 classes, 10 constants | Source/API counts only; they do not measure parity. |
 | REA 6.4 static native payload dossiers | 7 distinct payloads | Structured native-code analysis; one payload first seen through a continuation matching the saved stack value at PICK entry is now identified as a SELECT-SUBJECT method. The PICK dossier adds one bounded native branch/data-flow observation. This is not seven recovered behaviors, verified ABIs, or application-wide call graphs. |
 | REA 6.8 SCREEN-AND-STORE compatibility rerun | Same payload analyzed by REA 6.4; function and call-target output compared | Static reports match for the analyzed input, while 6.8 exposes its 72 unresolved call sites. This does not add a distinct payload, caller, ABI, or JS behavior contract. |
-| SCREEN-AND-STORE live call/return and branch | Three accepted source-bound triplets; ten ordered same-thread events in the latest observer | The latest capture observed the route through `+0x331` but stopped before its instruction; `+0x34a` remains unobserved. No target name, direct Lisp caller, ABI, JS contract, or painting parity was added. |
+| SCREEN-AND-STORE live call/return and branch | Accepted V3 triplet; 13 same-thread stops through `+0x34c` before instruction | Both calls hit raw target `0x20000985`; no Lisp name, caller, or ABI was identified. |
+| SCREEN-AND-STORE JS writer replay | 24 measured slices; full 94-test suite passed | Eight new seed-1234 768×1080 intervals join 16 earlier slices. Three emit 29 points, five supplied colors, and 147 bytes; five empty intervals emit no bytes despite changing RNG previews. PICK regressions cover 48 earlier choices and following draws. |
 | Execution-plan milestones fully achieved | 1 of 5 (**20% by milestone count**) | Four milestones remain incomplete or not yet achieved. Milestones differ greatly in size, so 20% is not a time estimate or behavior-coverage score. |
 | Roadmap phases | 1 complete, 1 mostly complete, 7 in progress, 1 later | Ten phases total; phases are not equal-sized. |
 | Whole-painting generator parity | 0 complete results | The generator runs deterministically, but no full painting has passed an original-versus-JS equivalence check. |
@@ -977,6 +976,33 @@ function/contract counts, 1/5 milestone count, and whole-painting parity remain
 unchanged. See the [portable crash evidence](introspection/evidence/frida-aaron-injection-crash-20261015.json),
 [tooling workaround](tooling-workarounds.md#frida-agent-crashes-aaron-before-the-script-loads-2026-10-15),
 and [active execution plan](execution-plan.md).
+
+## 2026-12-12 SCREEN-AND-STORE second call and writer replay
+
+The accepted source-bound triplet `sstore-v3-20261211-220002-255e8c5a`
+recorded 13 ordered execute stops in one thread and EBP frame, through the
+second return at `+0x34c` before `8B 45 BC` executed. Both raw EDI values
+reached `0x20000985`, with different EBX values at the two call sources. The
+first continuation returned EAX `0x8c`; this matches local `-0x44` and the
+third dword on the second call's source stack. The second continuation's EAX
+was `0x20000985`. Nine outputs and ten staged sources matched across the
+before/observer/after controls; payload and route rechecks, restoration, and
+detach gates passed. This bounded capture identifies no Lisp names, caller,
+or ABI. It does not trace every intervening instruction or a particular RET.
+See the [second-call and writer-interval finding](introspection/screen-and-store-call-return.md#second-call-and-writer-intervals)
+and [portable evidence](introspection/evidence/screen-and-store-second-call-sstore-v3-20261212.json).
+
+The same seed-1234 768×1080 evidence adds eight measured writer intervals to
+the existing 16 replay slices. Units 1, 2, and 5 contain 29 points, five
+supplied color events, and 147 bytes. Units 3, 4, 6, 7, and 8 are empty
+writer no-ops; their random-state previews still change. The JS adapter and
+tests exercise all 24 slices, while separate PICK regression tests retain 48
+captured choices and their following draws. The full JS suite passed 94 tests.
+These checks replay writer output with upstream decisions supplied; they do
+not establish random/color generation or whole-painting parity. The native
+and screen reports have no shared invocation ID, so their values are not
+paired to specific intervals. Counts remain 31 routine names / 32 bounded
+contracts, 1/5 milestones (20% by count), and zero whole-painting parity.
 
 ## Links
 

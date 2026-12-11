@@ -450,9 +450,17 @@ through, after which the `+0x2cd` jump reaches `+0x331`. That block contains
 predictions at the time of the earlier branch capture. A later independent,
 source-bound V2 triplet directly observed the `+0x2c3` and `+0x2c7`
 fall-through edges and the `+0x2cd` jump reaching `+0x331`; it stopped before
-the first instruction at `+0x331`. The second call remains unobserved and
-statically unresolved. The call target, function identity, ABI, direct Lisp
-caller, JavaScript behavior, and painting parity remain unresolved. See the
+the first instruction at `+0x331`. The second call remained outside V2 and
+statically unresolved. See the
 [portable V2 runtime evidence](evidence/screen-and-store-direct-route-sstore-v2-20261027.json),
 [earlier static record](evidence/screen-and-store-branch-successor-sstorebranch-v1-20261027.json),
 and [live finding](screen-and-store-call-return.md#accepted-direct-route-through-0x331-2026-10-27).
+
+The [V3 observation](screen-and-store-call-return.md#second-call-and-writer-intervals)
+then reached both `CALL EDI` sites and recorded `0x20000985` at both entries.
+The same REA listing shows `MOV EBX,[ESI+0x72]` before the first call and
+`MOV EBX,[ESI+0x86]` before the second. The observed EBX words differed.
+The straight-line block starting at `+0x331` loads EAX and EDX from
+`[ESI+0x7e]` and `[ESI+0x82]`, adds 12 to ESP and pushes the saved local,
+EDX and EAX. Those static instructions agree with the endpoint snapshots.
+The target's Lisp identity remains open.
