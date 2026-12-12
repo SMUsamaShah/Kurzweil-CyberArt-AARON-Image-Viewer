@@ -60,9 +60,9 @@ yield 49 colour writes, 1,128 points, 4,205 matching bytes and 32 matching
 post-call triples. The previews check alignment over a limited window.
 They do not uniquely identify the full RNG state or the intervening scene
 draws. These data were used to develop the rule. A gate of 89 is consistent
-with selection and 91 with omission. A draw of 90, ties and unusual paths
-remain unresolved. The experimental adapter raises on the ambiguous
-boundaries after consuming setup draws. It is separate from scene generation.
+with selection and 91 with omission. The direct sweep below resolves 90 for the tested call shape. Ties and
+unusual paths remain unresolved. The adapter can raise after consuming
+random draws. It is separate from scene generation.
 
 The [context fixture](evidence/screen-color-pick-intervals-20261212.json)
 also counts preceding point calls at each PICK entry in ten hash-checked
@@ -72,6 +72,23 @@ recorded substitutions after the native picks matches 17 colour writes and
 1,509 bytes. These overlapping checks reuse the archived intervention
 reports and corresponding natural path geometry. The treatments deliberately
 alter results and cannot establish natural scene parity.
+
+## PREFS cutoff
+
+The [direct probe](screen-prefs-v1.cl) exercised `PREFS(90, position, 10, -1)`
+for positions 4, 10, 28 and 61. For each of 101 seeds it first recorded
+`RAN(0,100)` and the next `RAN(0,1000000)`. It reset the same seed before
+each PREFS call and recorded that following draw again. All four returns
+equalled the position for gates 0 through 90 and −1 for 91 through 100.
+All 404 following values matched. The [record](evidence/screen-prefs-20261212.json)
+stores the common following value once per seed. This is a finite sample
+of seeds and arguments. It does not resolve other weights or payloads.
+
+Triplet `prefs-20261212-8d57e322` restored all three bindings and completed
+three fresh writer-stream-seed-1234 runs with matching staged scene sources,
+drawing and scene outputs. The screen model applies the same cutoff to
+other rounded positions as a candidate rule. The ledger adds one routine
+and one bounded contract for the direct PREFS comparison only.
 
 ## Verification
 
@@ -87,4 +104,5 @@ node research/tools/prepare-screen-store-slots-holdout.mjs
 node research/tools/derive-screen-store-second-call-v3-evidence.mjs --verify
 node research/tools/derive-screen-store-dispatch-evidence.mjs --verify
 node research/tools/derive-screen-color-pick-intervals.mjs --verify
+node research/tools/derive-screen-prefs.mjs --verify
 ```

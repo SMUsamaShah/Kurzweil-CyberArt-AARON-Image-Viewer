@@ -102,11 +102,17 @@ export function deriveObservedScreenColors(initialPreviousIndex, picks) {
   return { colorEvents, previousIndex };
 }
 
+/** PREFS(90, position, 10, -1). Directly tested at positions 4, 10, 28 and 61. */
+export function sampleScreenPreference(random, position) {
+  if (!Number.isSafeInteger(position) || position < 0) throw new RangeError('invalid position');
+  const gate = random.integer(0, 100);
+  return { gate, position: gate <= 90 ? position : -1 };
+}
+
 /**
  * Candidate schedule for the captured SCREEN-AND-STORE paths. The caller
  * supplies an aligned Allegro501Random, a palette triple and previous index.
- * The two observed gate ranges leave a draw of 90 unresolved. Stop instead
- * of choosing a policy for that case. No half-way products were observed.
+ * No half-way products were observed.
  */
 export function sampleObservedScreenColors(random, pointCount, candidates, previousIndex) {
   if (!Number.isSafeInteger(pointCount) || pointCount < 0
@@ -119,17 +125,17 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
     throw new RangeError('invalid previous index');
   }
   const single = { aPrecision: 'single', bPrecision: 'single' };
-  const setup = [[0.25, 0.4], [0.55, 0.75]].map(([a, b]) => ({
-    fraction: random.ranFloat(a, b, single),
-    gate: random.integer(0, 100),
-  }));
-  const positions = new Set(pointCount ? [0] : []);
-  for (const { fraction, gate } of setup) {
-    if (!pointCount || gate > 90) continue;
-    if (gate === 90) throw new RangeError('unresolved screen gate at 90');
+  const setup = [[0.25, 0.4], [0.55, 0.75]].map(([a, b]) => {
+    const fraction = random.ranFloat(a, b, single);
     const product = Math.fround(fraction * pointCount);
-    const position = Math.round(product);
-    if (Math.abs(product - position) === 0.5 || position <= 0 || position >= pointCount) {
+    const rounded = Math.round(product);
+    if (Math.abs(product - rounded) === 0.5) throw new RangeError('unmeasured screen rounding boundary');
+    return { fraction, ...sampleScreenPreference(random, rounded) };
+  });
+  const positions = new Set(pointCount ? [0] : []);
+  for (const { position } of setup) {
+    if (!pointCount || position === -1) continue;
+    if (position <= 0 || position >= pointCount) {
       throw new RangeError('unmeasured screen rounding boundary');
     }
     positions.add(position);

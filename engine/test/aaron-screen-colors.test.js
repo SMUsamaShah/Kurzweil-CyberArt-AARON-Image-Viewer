@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { deriveObservedScreenColors, emitAaronScreenPath, sampleObservedScreenColors } from '../src/aaron-screen-path.js';
+import {
+  deriveObservedScreenColors, emitAaronScreenPath, sampleObservedScreenColors, sampleScreenPreference,
+} from '../src/aaron-screen-path.js';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = name => readFileSync(new URL('../../research/introspection/evidence/' + name, import.meta.url));
@@ -91,9 +93,23 @@ test('compare actual PICK positions, native returns and five caller substitution
   assert.deepEqual([fixture.units.length, substitutions, decisions, colors, bytes], [10, 5, 27, 17, 1509]);
 });
 
-test('screen model rejects unknown cutoffs, invalid candidates and unordered decisions', () => {
-  const fixed = { ranFloat: () => 0.3, integer: () => 90 };
-  assert.throws(() => sampleObservedScreenColors(fixed, 20, [27, 28, 29], -1), /gate/);
+test('PREFS matches all 101 gate values at four positions and the original following draw', () => {
+  const { rows, positions } = JSON.parse(read('screen-prefs-20261212.json'));
+  assert.deepEqual(positions, [4, 10, 28, 61]);
+  assert.equal(rows.length, 101);
+  for (const [ordinal, [seed, gate, following, ...results]] of rows.entries()) {
+    assert.equal(gate, ordinal);
+    for (const [i, position] of positions.entries()) {
+      const random = new Allegro501Random(seed);
+      assert.deepEqual(sampleScreenPreference(random, position), { gate, position: results[i] });
+      assert.equal(random.integer(0, 1000000), following);
+    }
+  }
+});
+
+test('screen model rejects unmeasured ties, invalid candidates and unordered decisions', () => {
+  const fixed = { ranFloat: () => 0.25, integer: () => 90 };
+  assert.throws(() => sampleObservedScreenColors(fixed, 10, [27, 28, 29], -1), /rounding/);
   assert.throws(() => sampleObservedScreenColors(fixed, 20, [1, 2, 3], -1), /palette/);
   assert.throws(() => deriveObservedScreenColors(1, [{ beforePoint: 1, index: 2 },
     { beforePoint: 0, index: 2 }]), /ordered/);

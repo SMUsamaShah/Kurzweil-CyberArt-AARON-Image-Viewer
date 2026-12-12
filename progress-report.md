@@ -8,8 +8,10 @@ Two controlled captures match the dispatch words for `PICK` and
 predicts 49 colour changes, all 4,205 writer bytes and the following RNG
 previews across 32 intervals from two seeds and two canvas sizes. It needs
 the path, aligned random stream, palette triple and initial previous index.
-The cutoff at 90 remains open. The engine passed 97 tests. This extends an
-existing bounded comparison. Whole-painting parity remains unverified.
+The [PREFS sweep](research/introspection/screen-store-dispatch.md#prefs-cutoff)
+confirmed an inclusive cutoff at 90 for four positions. All 404 returns and
+following draws matched. The engine passed 98 tests. Current coverage is
+32 names and 33 bounded contracts. Whole-painting parity remains unverified.
 
 Earlier static-analysis checkpoint: REA 6.8.0 reran the retained
 SCREEN-AND-STORE function and computed-call queries on the same unexecuted
@@ -30,7 +32,7 @@ were established. Eight new seed-1234 768×1080 intervals replay alongside 16
 prior slices: three emit 29 points, five supplied colors, and 147 writer
 bytes; five empty intervals emit no bytes despite changing RNG previews. The
 full JS suite passed 94 tests, including PICK regressions for 48 earlier
-choices and following draws. Counts remain 31 names / 32 bounded contracts,
+choices and following draws. Counts at V3 were 31 names / 32 bounded contracts,
 1/5 milestones by count, and zero whole-painting parity. See the [finding](research/introspection/screen-and-store-call-return.md#second-call-and-writer-intervals)
 and [portable evidence](research/introspection/evidence/screen-and-store-second-call-sstore-v3-20261212.json).
 
@@ -94,7 +96,7 @@ and [AARON attach-crash evidence](research/introspection/evidence/frida-aaron-in
 | Measure | Current status | What it means |
 |---|---:|---|
 | Distinct Lisp function binding names inventoried | 1,347 | Includes accessors and UI/host routines; it is not a count of recovered algorithms. |
-| Routines with bounded JS/original comparisons | 31 names / 32 contracts | These are limited, measured behavior slices, not 31 complete function reconstructions. |
+| Routines with bounded JS/original comparisons | 32 names / 33 contracts | Includes PREFS at four positions across all 101 gate values. |
 | REA 6.4 static native payload dossiers | 7 distinct payloads | The PICK dossier adds a bounded native branch/data-flow observation. Static dossiers do not add JS behavior contracts or establish recovered ABIs. |
 | REA 6.8 SCREEN-AND-STORE rerun | Same synthetic PE and payload as the retained 6.4 analysis; exact static reports were compared | This is a tool-version compatibility check. Static targets remain unresolved; one separate runtime capture observed `CALL EDI` reach raw address `0x20000985`. The target remains unnamed, and the synthetic PE was not executed. |
 | SCREEN-AND-STORE dispatch | Two seeds, 13 stops each | The two sites match PICK and STORE-IN-FILE symbol words. Named body entry remains open. |

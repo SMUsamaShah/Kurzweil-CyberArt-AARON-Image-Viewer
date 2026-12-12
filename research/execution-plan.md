@@ -1033,10 +1033,11 @@ Two controlled captures match the dispatch words for `PICK` and
 predicts 49 colour changes, all 4,205 writer bytes and the following RNG
 previews across 32 intervals from two seeds and two canvas sizes. It needs
 the path, aligned random stream, palette triple and initial previous index.
-The cutoff at 90 remains open. The engine passed 97 tests. This extends an
-existing bounded comparison. Whole-painting parity remains unverified.
+The [PREFS sweep](introspection/screen-store-dispatch.md#prefs-cutoff)
+confirmed an inclusive cutoff at 90 for four positions. All 404 returns and
+following draws matched. The engine passed 98 tests. Current coverage is
+32 names and 33 bounded contracts. Whole-painting parity remains unverified.
 
-Next, characterize `PREFS` at the observed four-argument call shape.
-Compare an original integer draw of 90 with neighbours 89 and 91 using
-restored random states and fresh controls. Keep the V3 and slot capture
+Next, identify the source of the palette triple and initial PREVDEX. Trace
+the COLORDEX and map lookups at +0x19b through +0x1b7 with fresh controls. Keep the V3 and slot capture
 sources frozen. See the [dispatch and schedule evidence](introspection/screen-store-dispatch.md).

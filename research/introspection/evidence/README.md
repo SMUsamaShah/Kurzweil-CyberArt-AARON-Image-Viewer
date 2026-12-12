@@ -1,5 +1,10 @@
 # Original-engine report excerpts
 
+## PREFS, 2026-12-12
+
+The [direct sweep](screen-prefs-20261212.json) records one seed per gate value
+and four returns per seed. See the [scope and verification](../screen-store-dispatch.md#prefs-cutoff).
+
 ## SCREEN-AND-STORE dispatch and schedule, 2026-12-12
 
 The [dispatch record](screen-and-store-dispatch-20261212.json) binds both

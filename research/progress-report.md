@@ -12,8 +12,10 @@ Two controlled captures match the dispatch words for `PICK` and
 predicts 49 colour changes, all 4,205 writer bytes and the following RNG
 previews across 32 intervals from two seeds and two canvas sizes. It needs
 the path, aligned random stream, palette triple and initial previous index.
-The cutoff at 90 remains open. The engine passed 97 tests. This extends an
-existing bounded comparison. Whole-painting parity remains unverified.
+The [PREFS sweep](introspection/screen-store-dispatch.md#prefs-cutoff)
+confirmed an inclusive cutoff at 90 for four positions. All 404 returns and
+following draws matched. The engine passed 98 tests. Current coverage is
+32 names and 33 bounded contracts. Whole-painting parity remains unverified.
 
 Earlier tool-analysis checkpoint: REA 6.8.0 repeated the retained
 SCREEN-AND-STORE function and computed-call queries on the same unexecuted
@@ -21,7 +23,7 @@ synthetic PE used by REA 6.4.0. The function body remains 1,216 bytes versus
 the exact 1,224-byte mapped payload; the report contains 72 unresolved
 indirect-call sites and no caller/callee relationships. Both the `CALL EDI` at
 `0x1fe24d12` and the later conditional call at `0x1fe24d25` remain unresolved.
-This adds no JS contract; the totals remain 31 routine names, 32 bounded
+This adds no JS contract; the totals then were 31 routine names, 32 bounded
 contracts, 1/5 milestones (20% by count), and zero whole-painting parity.
 See the [static finding](introspection/rea-payload-analysis.md#screen-and-store-return-use-rerun-2026-10-27)
 and [portable evidence](introspection/evidence/screen-and-store-call-return-flow-rea-20261027-v1.json).
@@ -57,11 +59,11 @@ and [portable evidence](introspection/evidence/premium-loop-backedge-prediction-
 | Measure | Current result | How to read it |
 |---|---:|---|
 | AARON Lisp function bindings inventoried | 1,347 unique names | Two completed snapshots contain 2,694 records with `FBOUNDP` true in `COMMON-GRAPHICS-USER`, including accessors and UI/host routines. This is not 1,347 recovered algorithms. |
-| Routines with documented, bounded JS/original comparisons | 31 routine names; 32 contract units | Includes the separately counted CFORM and SUBFORM methods of `POST-FILL`, the bounded integer `IN-SUB-FRAME` predicate measured through natural caller adapters, and the `PICK` contract (three-integer cases plus bounded two-/four-argument extensions). These are limited contracts, not 31 general-purpose source reconstructions. |
+| Routines with documented, bounded JS/original comparisons | 32 routine names / 33 contract units | Includes two POST-FILL methods and the new PREFS comparison. Scope varies by routine. |
 | FREE-PATH boundary-matrix comparison | 26 of 30 directly comparable cases match; 4 mismatch; 10 unclassified | Finite source-bound calls only. Eight noncanonical index cases and two signed-zero cases are unclassified; this is not a project completion percentage. |
 | FREE-PATH isolated one-edge stop cases | 10 captured cases; JS matches 4 and differs by one step in 6 | Controlled inputs only. In v8/v9/v11, step-times-wiggle is the only local candidate matching all three original counts; this does not establish a general rule. |
 | Additional original-only bounded observations | `IN-SUB-FRAME`: 2,813 accepted calls in one VALUE=0 stroke; 224 NIL results in a separate 1,400-call scene window | The extra scene window retains 128 false rows but has no per-call frame identity; it applies only to the matched 768×1080 composite-loader setup. |
-| Engine JavaScript surface (`engine/src`) | 32 modules, 72 exported functions, 9 classes, 10 constants | Source/API counts only; they do not measure parity. |
+| Engine JavaScript surface (`engine/src`) | 32 modules, 73 exported functions, 9 classes, 10 constants | Source/API counts only; they do not measure parity. |
 | REA 6.4 static native payload dossiers | 7 distinct payloads | Structured native-code analysis; one payload first seen through a continuation matching the saved stack value at PICK entry is now identified as a SELECT-SUBJECT method. The PICK dossier adds one bounded native branch/data-flow observation. This is not seven recovered behaviors, verified ABIs, or application-wide call graphs. |
 | REA 6.8 SCREEN-AND-STORE compatibility rerun | Same payload analyzed by REA 6.4; function and call-target output compared | Static reports match for the analyzed input, while 6.8 exposes its 72 unresolved call sites. This does not add a distinct payload, caller, ABI, or JS behavior contract. |
 | SCREEN-AND-STORE dispatch | Two seeds, 13 stops each | The two sites match PICK and STORE-IN-FILE symbol words. Named body entry remains open. |
@@ -73,13 +75,13 @@ and [portable evidence](introspection/evidence/premium-loop-backedge-prediction-
 | Natural screen-unit context samples | 7 units across seeds 1234 and 5678 | Their selected paths reproduce 1,121 writer bytes. Units 2, 3, 5, and 6 supply 12 same-painting PICK/PREVDEX observations for `(27,28,29)`; seed-5678 unit 6 adds three calls for `(33,34,35)`. |
 | Controlled PICK comparison | 16/16 three-integer and 32/32 two-/four-integer cases match the JS adapter | Across 16 seeds per case set, the original return and next random value match one `RAN(0,n-1)` draw. The added cases use positive distinct fixnums; other arities, types, and values remain uncharacterized. |
 
-The 31 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
+The 32 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
 `ANGLE-DIF`, `XYDIST`, `LOCK-WIGGLE`, `RAN-HAND`, `HOP-OR-DRAW`, `MOVE-TO`,
 `DRAW-TO`, `VECTOR`, `FILL`, `FREE-PATH`, `INIT-MAPS`, `BRUSH-STROKE`,
 `SELECT-BRUSH`, `SET-MEDIANS`, `GOOD-START`, `FILL-STRATEGY`,
 `WRITE-LIST-TO-FILL-MAP`, `CLEAR-FILL-MAP`, `PATCH-EDGE`, `LIST-FRAME`,
 `SCAN-ROW`, `NEIGHBORS`, `POST-FILL`, `FOOB`, `BUFFER-FEATURE`,
-`IN-SUB-FRAME`, and `PICK`. Some records cover only selected inputs, a partial adapter, or
+`IN-SUB-FRAME`, `PICK` and `PREFS`. Some records cover only selected inputs, a partial adapter, or
 a helper that consumes captured upstream data. A routine's appearance here
 does not imply complete behavior for all inputs or integration into the
 generator.
