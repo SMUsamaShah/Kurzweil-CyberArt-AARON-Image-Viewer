@@ -70,7 +70,7 @@ export function compareSections(original, generated) {
 
 // One initial alignment, one writer, no resynchronization. The gap estimate
 // is deliberately a hypothesis. Stop at the first failed prediction.
-export function checkScreenSequence(seed, candidates, units) {
+export function checkScreenSequence(seed, candidates, units, terminalPaths = []) {
   const search = new Allegro501Random(seed);
   const words = Array.from({ length: 4098 }, () => search.nextInt(100));
   const locations = triple => {
@@ -86,7 +86,7 @@ export function checkScreenSequence(seed, candidates, units) {
   const random = new Allegro501Random(seed);
   assert(starts[0] > 0);
   for (let i = 1; i < starts[0]; i++) random.nextUint32();
-  let band = beginObservedBand(random);
+  let band = beginObservedBand(random), part = 0;
   const writer = new AaronStrokeWriter({ mode: 'small' });
   let previous = -1, matched = 0, bytes = 0, firstDivergence = null;
   for (const unit of units) {
@@ -95,11 +95,15 @@ export function checkScreenSequence(seed, candidates, units) {
     let gap = 0;
     if (matched && band.complete) {
       if (units[matched - 1].points.length) {
-        firstDivergence = { unit: unit.id, unresolved: 'work after nonempty final follower' };
-        break;
+        if (terminalPaths[part] === undefined) {
+          firstDivergence = { unit: unit.id, unresolved: 'terminal BPATH geometry' };
+          break;
+        }
+        gap = band.finishUnpainted(terminalPaths[part]).length;
       }
       band = beginObservedBand(random);
-      gap = 1;
+      part++;
+      gap++;
     } else if (matched) {
       gap = band.advance(unit.points.length).length;
     }
@@ -164,7 +168,14 @@ export function checkGenerator({ local = false } = {}) {
     }
     sequences.push({ run: source.runId, ...checkScreenSequence(seed, [base, base + 1, base + 2], units) });
   }
-  return { paintings, sequences };
+  // Separate diagnostic. This path never appears in the writer tape.
+  const { groups, seed } = evidence('band-path');
+  const { units } = evidence('screen-color-pick-intervals-20261212').screen;
+  const terminal = groups[0].paths.at(-1);
+  assert.equal(terminal.paintedNext, false);
+  const suppliedTerminal = { seed, unpaintedPoints: terminal.points,
+    ...checkScreenSequence(seed, [33, 34, 35], units, [terminal.points]) };
+  return { paintings, sequences, suppliedTerminal };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -145,28 +145,33 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
 }
 
 /**
- * First measured DO-BAND group. The opening screen uses an edge path.
- * Its integer draw predicts how many following strokes use fractional
- * draws. A nonempty final stroke can leave unresolved work before the
- * next edge, so callers must stop there until that path builder is known.
+ * Observed DO-PART schedule inside DO-BAND. BPATH geometry remains an
+ * input. The final BPATH can consume randomness without a screen call.
  */
 export function beginObservedBand(random) {
   const followers = random.integer(3, 8);
   let remaining = followers;
+  function build(pointCount) {
+    if (!Number.isSafeInteger(pointCount) || pointCount < 0) throw new RangeError('invalid path length');
+    const fractions = [];
+    if (pointCount) {
+      for (let i = 0; i <= pointCount; i++) {
+        fractions.push(random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' }));
+      }
+    }
+    remaining--;
+    return fractions;
+  }
   return {
     followers,
     advance(pointCount) {
-      if (!Number.isSafeInteger(pointCount) || pointCount < 0) throw new RangeError('invalid path length');
-      if (!remaining) throw new RangeError('end of observed group');
-      remaining--;
-      const fractions = [];
-      if (pointCount) {
-        for (let i = 0; i <= pointCount; i++) {
-          fractions.push(random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' }));
-        }
-      }
-      return fractions;
+      if (remaining <= 0) throw new RangeError('end of observed group');
+      return build(pointCount);
     },
-    get complete() { return remaining === 0; },
+    finishUnpainted(pointCount) {
+      if (remaining !== 0 || !(pointCount > 0)) throw new RangeError('expected one nonempty terminal path');
+      return build(pointCount);
+    },
+    get complete() { return remaining <= 0; },
   };
 }

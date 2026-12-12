@@ -7,9 +7,8 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Resolve the extra fractional draws in DO-BAND after the last nonempty
-   stroke of a group. Start with 768×1080 seed 5678. The new paired
-   captures and limits are in [the evidence index](progress-report.md).
+3. Recover BPATH geometry. The unpainted 65-point path now explains the
+   extra 66 draws for 768×1080 seed 5678. See [the evidence index](progress-report.md).
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.
 

@@ -12,13 +12,12 @@ Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-r
 now passes eight paths for 768×1080 seed 1234 and stops at the first
 nonempty group transition in the other three cases.
 
-1. Inspect DO-BAND and its path-building helpers using REA and Lisp constants.
-   Identify the operation behind 66 fractional draws after stroke 5 at
-   768×1080 seed 5678. Check for a generated but unused path. Measure
-   inputs and output geometry before inferring a length rule.
-2. Predict this work from those inputs. Check both compact cases with new
-   controls. Keep one writer and RNG, with no later preview corrections,
-   recorded results or seed-specific skips.
+1. Recover BPATH's stopping rule from its start point, direction, brush
+   and map. Compare a painted path and the 65-point unpainted path after
+   stroke 5 in the larger 5678 sample. Use REA for native control flow.
+2. Predict the unpainted length without supplying it. Check the compact
+   cases independently. Preserve a continuous RNG and writer, with no
+   later preview corrections or seed-specific skips.
 3. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then

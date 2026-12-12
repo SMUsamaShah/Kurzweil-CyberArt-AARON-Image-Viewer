@@ -49,3 +49,20 @@ test('band opening predicts the next group and refuses unresolved nonempty trans
   assert.equal(sequences[2].firstDivergence, null);
   assert.equal(sequences[3].firstDivergence.unit, 6);
 });
+
+test('the unpainted BPATH advances the same stream without emitting a ninth stroke', () => {
+  const { suppliedTerminal, sequences } = checkGenerator();
+  const { screen: { units } } = JSON.parse(readFileSync(new URL(
+    '../../introspection/evidence/screen-color-pick-intervals-20261212.json', import.meta.url)));
+  assert.equal(sequences[3].matched, 5);
+  assert.equal(suppliedTerminal.matched, 8);
+  assert.equal(suppliedTerminal.firstDivergence, null);
+  assert.equal(suppliedTerminal.bytes, units.at(-1).end - units[0].start);
+  const wrong = checkScreenSequence(5678, [33, 34, 35], units, [suppliedTerminal.unpaintedPoints - 1]);
+  assert.equal(wrong.firstDivergence.unit, 6);
+  const band = beginObservedBand(new Allegro501Random(5678));
+  assert.throws(() => band.finishUnpainted(65), RangeError);
+  while (!band.complete) band.advance(0);
+  assert.equal(band.finishUnpainted(65).length, 66);
+  assert.throws(() => band.finishUnpainted(65), RangeError);
+});

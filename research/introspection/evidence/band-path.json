@@ -1,0 +1,84 @@
+{
+  "seed": 5678,
+  "reference": "05a538bd343ea8bd56a5f310bc9371679302be07a0eb90c7ab7e6f4e744c478a",
+  "traces": [
+    {
+      "ids": [
+        "band-50f02e93-5678-before",
+        "band-50f02e93-5678-observer",
+        "band-50f02e93-5678-after"
+      ],
+      "probeSourceHash": "7dfa0d2db58c3c97a14a1edf62a4afb9c9e203a22b4295811f4c8e47087d855f",
+      "reportHash": "6141628e6867076040076ed92c0c645790606f7ab827e7aabfa3c27bd751713c",
+      "events": 1158
+    },
+    {
+      "ids": [
+        "band-50f02e93-5678-after",
+        "part-50f02e93-5678-observer",
+        "part-50f02e93-5678-after"
+      ],
+      "probeSourceHash": "5f61ddcd694780a4c34bd8fa0e855e02d6da0e76856dacffa13e4bab7a1e972c",
+      "reportHash": "b5b9de6b3660083232720cb64e410299d6d3b8fd8ac14d6eadd8770fab8c1dce",
+      "events": 1208
+    }
+  ],
+  "groups": [
+    {
+      "edge": 25,
+      "direction": "CCW",
+      "followers": 4,
+      "paths": [
+        {
+          "dir": "CW",
+          "points": 68,
+          "draws": 69,
+          "paintedNext": true
+        },
+        {
+          "dir": "CCW",
+          "points": 74,
+          "draws": 75,
+          "paintedNext": true
+        },
+        {
+          "dir": "CW",
+          "points": 68,
+          "draws": 69,
+          "paintedNext": true
+        },
+        {
+          "dir": "CCW",
+          "points": 75,
+          "draws": 76,
+          "paintedNext": true
+        },
+        {
+          "dir": "CW",
+          "points": 65,
+          "draws": 66,
+          "paintedNext": false
+        }
+      ]
+    },
+    {
+      "edge": 87,
+      "direction": "CW",
+      "followers": 3,
+      "paths": [
+        {
+          "dir": "CCW",
+          "points": 70,
+          "draws": 71,
+          "paintedNext": true
+        },
+        {
+          "dir": "CW",
+          "points": 81,
+          "draws": 82,
+          "paintedNext": true
+        }
+      ]
+    }
+  ]
+}

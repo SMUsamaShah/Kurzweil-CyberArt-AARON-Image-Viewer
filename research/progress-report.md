@@ -51,9 +51,24 @@ observed patterns. The probe does not establish direct native callers.
 
 After the last following stroke, the first sample has an empty path and
 immediately draws 6. The second has 75 points and **66 extra fractional
-draws** before drawing 3 and painting 87 points. Their cause is open.
-The compact cases have only preview evidence for this transition.
-The checker never consumes the 66 as a supplied count.
+draws** before drawing 3 and painting 87 points. The compact cases still have only preview evidence.
+
+Two [follow-up traces](introspection/evidence/band-path.json) locate all
+66 draws inside a clockwise BPATH that returns 65 points. DO-PART then
+returns without another stroke. VERTICALISE receives a separate 87-point
+edge before the next DO-PART. Across seven recorded BPATH calls, direction
+alternates within each part and N points cost N+1 fractional draws. The
+second part is only observed through screen 8. Nesting alone cannot
+identify direct native callers.
+
+The separate suppliedTerminal check uses the unpainted length and predicts
+all eight strokes (2,044 bytes). Withholding it stops at stroke 6. Changing
+it to 64 breaks the next preview. Geometry and the stopping rule remain open.
+
+Run `node research/tools/derive-band-path.mjs --verify` locally. The five
+serialized runs share the middle clean control. Both observers match all
+eight reference outputs and the earlier ordered RAN, stroke and screen
+records. Each probe has its own source hash and complete paired events.
 
 Run `node research/tools/derive-screen-gap.mjs --verify` locally. Both
 [probe](introspection/screen-gap.cl) runs matched their fresh before/after
