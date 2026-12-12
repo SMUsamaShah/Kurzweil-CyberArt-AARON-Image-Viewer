@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "previousListing": {
+    "path": "research/artifacts/rea-tools/screen-store-return-flow-20261027-rea68-a/function/rea-result.json",
+    "sha256": "72a6c018c782c3e0b80e99bbae8abb27350b44210b9c0695a0ab1570778a9a5b"
+  },
+  "previousXrefs": {
+    "path": "research/artifacts/rea-tools/sstore-equal-363-20261212-a/rea-invocation.json",
+    "sha256": "145f8a583d8632d11b0f5118342f7e199f9bff876fe2bc14b4941e46c43089a6"
+  },
+  "receipts": [
+    {
+      "dir": "sstore-equal-363-71-20261212-c",
+      "receiptSha256": "2144efdeccddfa476595dad7b51c5e0f61f7908a3e6e7b6cc8698ad59479f86c",
+      "invocation": {
+        "schemaVersion": 1,
+        "operation": "xrefs",
+        "address": "0x1fe24dcf",
+        "provider": "ghidra",
+        "reaVersion": "7.1.0",
+        "ghidraVersion": "12.2",
+        "toolchain": {
+          "path": "research/artifacts/rea-tools/toolchain-7.1.0-ghidra-12.2-jdk25.json",
+          "sha256": "982da0d4d3fdcc40cc9fd7317ee2bec48566628d05c1742268dfd023c0dd5f56"
+        },
+        "input": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+          "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+        },
+        "seed": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.seeds.tsv",
+          "sha256": "569c180e2e14d5749aa1b6dec777783b888df8e18a1957ead89cfd0c2999fa79"
+        },
+        "report": {
+          "path": "rea-result.json",
+          "sha256": "1acb5caa059a09876117813335a40d4e4b5bd2844ef8a0cf3a45765f0a994bd7",
+          "bytes": 5908
+        },
+        "stderr": {
+          "path": "rea-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "staticOnly": true,
+        "inputWasExecuted": false
+      },
+      "result": [
+        "0x1fe24d33",
+        "0x1fe24d9b"
+      ]
+    },
+    {
+      "dir": "sstore-function-71-20261212-b",
+      "receiptSha256": "b6fe029408e88aa171e6d38c5851bbc1bfab4f973f7003e9a7122096a8231ada",
+      "invocation": {
+        "schemaVersion": 1,
+        "operation": "function",
+        "address": "0x1fe24a6c",
+        "provider": "ghidra",
+        "reaVersion": "7.1.0",
+        "ghidraVersion": "12.2",
+        "toolchain": {
+          "path": "research/artifacts/rea-tools/toolchain-7.1.0-ghidra-12.2-jdk25.json",
+          "sha256": "982da0d4d3fdcc40cc9fd7317ee2bec48566628d05c1742268dfd023c0dd5f56"
+        },
+        "input": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+          "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+        },
+        "seed": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.seeds.tsv",
+          "sha256": "569c180e2e14d5749aa1b6dec777783b888df8e18a1957ead89cfd0c2999fa79"
+        },
+        "report": {
+          "path": "rea-result.json",
+          "sha256": "f6131ca379e22551c4de406f89be0bf04816eafe7bcdadf51a752e7f196a6eda",
+          "bytes": 564994
+        },
+        "stderr": {
+          "path": "rea-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "staticOnly": true,
+        "inputWasExecuted": false
+      },
+      "result": {
+        "instructions": 424,
+        "assemblySha256": "2493cb1717aa3e46ff6d5bbea550f4b3e9cffcad61737f57e4200c8f4d0d84e0",
+        "unresolvedSites": 72,
+        "callers": 0,
+        "callees": 0
+      }
+    },
+    {
+      "dir": "sstore-pick-71-20261212-a",
+      "receiptSha256": "c0baaf1d8984b1ca9d40dcf2a4552b2a419cb1ba5c0d31539070c1c2799d77fb",
+      "invocation": {
+        "schemaVersion": 1,
+        "operation": "resolve-native-call-targets",
+        "address": "0x1fe24d12",
+        "provider": "ghidra",
+        "reaVersion": "7.1.0",
+        "ghidraVersion": "12.2",
+        "toolchain": {
+          "path": "research/artifacts/rea-tools/toolchain-7.1.0-ghidra-12.2-jdk25.json",
+          "sha256": "982da0d4d3fdcc40cc9fd7317ee2bec48566628d05c1742268dfd023c0dd5f56"
+        },
+        "input": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+          "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+        },
+        "seed": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.seeds.tsv",
+          "sha256": "569c180e2e14d5749aa1b6dec777783b888df8e18a1957ead89cfd0c2999fa79"
+        },
+        "report": {
+          "path": "rea-result.json",
+          "sha256": "3656f720c5c37ec553a8a6cf482bd105871d6533c52b6ae255873140a71858e1",
+          "bytes": 6048
+        },
+        "stderr": {
+          "path": "rea-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "staticOnly": true,
+        "inputWasExecuted": false
+      },
+      "result": {
+        "status": "unresolved",
+        "mechanism": "computed",
+        "targets": []
+      }
+    },
+    {
+      "dir": "sstore-hdex-71-20261212-a",
+      "receiptSha256": "35f5590af9b4a7c5071839f200d9530382ad2a5abff74c56312f70d2e9d1a5b9",
+      "invocation": {
+        "schemaVersion": 1,
+        "operation": "resolve-native-call-targets",
+        "address": "0x1fe24db6",
+        "provider": "ghidra",
+        "reaVersion": "7.1.0",
+        "ghidraVersion": "12.2",
+        "toolchain": {
+          "path": "research/artifacts/rea-tools/toolchain-7.1.0-ghidra-12.2-jdk25.json",
+          "sha256": "982da0d4d3fdcc40cc9fd7317ee2bec48566628d05c1742268dfd023c0dd5f56"
+        },
+        "input": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+          "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+        },
+        "seed": {
+          "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.seeds.tsv",
+          "sha256": "569c180e2e14d5749aa1b6dec777783b888df8e18a1957ead89cfd0c2999fa79"
+        },
+        "report": {
+          "path": "rea-result.json",
+          "sha256": "11b05e7e0ff40f95000fa80c5844aaf583bc26b5cba6bd45ed60582f8e8dc2a7",
+          "bytes": 6048
+        },
+        "stderr": {
+          "path": "rea-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "staticOnly": true,
+        "inputWasExecuted": false
+      },
+      "result": {
+        "status": "unresolved",
+        "mechanism": "computed",
+        "targets": []
+      }
+    }
+  ]
+}

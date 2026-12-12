@@ -13,6 +13,10 @@ confirmed an inclusive cutoff at 90 for four positions. All 404 returns and
 following draws matched. The engine passed 98 tests. Current coverage is
 32 names and 33 bounded contracts. Whole-painting parity remains unverified.
 
+[REA 7.1.0 and Ghidra 12.2](research/introspection/rea-payload-analysis.md#rea-71-screen-comparison)
+matched all 424 instructions and both branch references. Both colour
+dispatch targets remain unresolved by static analysis.
+
 Earlier static-analysis checkpoint: REA 6.8.0 reran the retained
 SCREEN-AND-STORE function and computed-call queries on the same unexecuted
 synthetic PE as REA 6.4.0. Its 72 indirect-call sites remain unresolved,

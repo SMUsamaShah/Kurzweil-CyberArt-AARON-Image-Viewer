@@ -6,6 +6,48 @@ results.
 
 ## REA and Ghidra on Windows
 
+### REA 7.1.0 queries
+
+From the repository root, use the [7.1 preparation script](tools/prepare-rea-71.mjs)
+and the generated wrapper for new queries. The historical wrapper below
+records a fixed Ghidra version and checks the older report schema. Keep
+it unchanged for the earlier hash-bound evidence.
+
+```powershell
+node research/tools/prepare-rea-71.mjs
+if ($LASTEXITCODE -ne 0) { throw 'REA preparation failed' }
+$base = 'research/artifacts/rea-tools/screen-store-return-flow-20261015-a'
+$out = 'research/artifacts/rea-tools/sstore-xrefs-' + [guid]::NewGuid().ToString('N')
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File research/artifacts/invoke-rea-71-complete.ps1 `
+    -Operation xrefs -Address 0x1fe24dcf -OutputRoot $out `
+    -InputPePath "$base/screen-and-store.synthetic.exe" -SeedFile "$base/screen-and-store.seeds.tsv"
+```
+
+The local prerequisites under `research/artifacts/rea-tools` are listed below.
+The script reuses the Node path from `toolchain-6.8.0-20261027.json`.
+No machine-wide Java, PATH or policy change is needed.
+
+- `rea-7.1.0-20261212-a` contains the pinned npm package `rea-agents@7.1.0`
+  installed with pnpm 11.25.0 and `--ignore-scripts`. The script checks
+  the lockfile integrity entry, manifest and Windows native addon digest.
+- [Ghidra 12.2](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build)
+  extracts to `ghidra_12.2_PUBLIC`. The official ZIP SHA-256 is
+  `2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67`.
+- [Temurin 25](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2)
+  extracts to `jdk-25.0.5.1+2`. The Windows x64 HotSpot JDK ZIP SHA-256 is
+  `849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b`.
+
+REA 7.1 rejected Ghidra 12.1.4 as unsupported. Ghidra 12.2 declares
+`application.java.min=25`. If network transfers reset, resume using checked
+byte ranges, verify the full archive SHA-256 before extraction and retain
+the older installations. In 7.1 JSON the PE hash moved to
+`subject.identity.sha256`. A report with no accepted invocation receipt
+is diagnostic only. The default 32 KiB budget returned only a summary of
+the function. The wrapper requests `--detail complete` for that operation.
+Rerun with the new wrapper and a fresh output root.
+
+### Earlier REA queries
+
 The paths in `research/artifacts/rea-tools/toolchain-current.json` do not
 automatically configure REA's Windows provider. A direct CLI call without the
 process variables `GHIDRA_INSTALL_DIR` and `JAVA_HOME` can fail with

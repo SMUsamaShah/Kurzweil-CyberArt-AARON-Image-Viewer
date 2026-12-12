@@ -5,6 +5,14 @@ For Java/Ghidra, C:\temp, and Git permission recovery, start with the
 read-only analysis with scoped elevation and a fresh output directory;
 do not reinstall tools or change global permissions.
 
+## REA update, 2026-12-12
+
+Use the [REA 7.1.0 workflow](tooling-workarounds.md#rea-710-queries) for
+new static queries. The generated wrapper selects Ghidra 12.2 and Temurin
+25 for its process. The versioned historical wrappers remain available to
+reproduce prior work. The [four-query comparison](introspection/rea-payload-analysis.md#rea-71-screen-comparison)
+checks the listing, a branch destination and both colour dispatch sites.
+
 ## REA update, 2026-10-11
 
 REA 6.4.0 is now installed beside the historical 3.2.1 toolchain. Its Ghidra

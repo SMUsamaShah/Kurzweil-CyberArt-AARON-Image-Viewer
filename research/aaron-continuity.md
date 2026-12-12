@@ -13,6 +13,9 @@ conversation boundary.
 
 ## Latest checkpoint, 2026-12-12 — screen colour decisions
 
+For new native queries start with [REA 7.1 and Ghidra 12.2](tooling-workarounds.md#rea-710-queries).
+The older default config is retained for historical evidence.
+
 Two controlled captures match the dispatch words for `PICK` and
 `STORE-IN-FILE`. The [JS screen model](introspection/screen-store-dispatch.md)
 predicts 49 colour changes, all 4,205 writer bytes and the following RNG

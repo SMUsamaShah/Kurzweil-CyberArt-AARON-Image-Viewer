@@ -471,3 +471,19 @@ REA 6.8.0 with the entry seed returned two references to `0x1fe24dcf`
 (+0x363), from +0x2c7 and +0x32f. Both [slot captures](screen-store-dispatch.md)
 followed the unequal route through +0x331. The same listing supplies the
 ESI displacements for the two measured dispatch symbols.
+
+## REA 7.1 screen comparison
+
+On 2026-12-12 the [updated wrapper](../tooling-workarounds.md#rea-710-queries)
+ran four accepted static queries on the identical synthetic PE and entry
+seed. The [receipts](evidence/screen-rea-71-20261212.json) bind each
+input, toolchain, result and empty stderr. The PE was never executed.
+
+REA 7.1.0 with Ghidra 12.2 reproduced all 424 assembly lines from REA
+6.8.0 with Ghidra 12.1.4 and both incoming references to +0x363. The
+function still reports 72 unresolved calls and zero named callers and
+callees. Direct queries at +0x2a6 and +0x34a each returned an unresolved
+computed call with an empty target list. The [symbol matches](screen-store-dispatch.md)
+therefore still depend on the original runtime measurements. This comparison
+changes no behavior count. Recheck retained reports from the repository root
+with `node research/tools/derive-rea-71-screen.mjs --verify`.

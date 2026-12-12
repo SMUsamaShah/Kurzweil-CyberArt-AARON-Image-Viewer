@@ -10,7 +10,11 @@ the configured Ghidra/Java environment and retains query diagnostics.
 Prepared 2026-09-27 and updated 2026-12-12. This is the active work order. The older investigation
 queue in [the roadmap](reverse-engineering-plan.md) is historical reference.
 
-REA 6.4.0 is installed and verified for x86 PE inspection. Its Windows provider
+For new work use [REA 7.1.0 with Ghidra 12.2](tooling-workarounds.md#rea-710-queries).
+The [comparison](introspection/rea-payload-analysis.md#rea-71-screen-comparison)
+confirmed the same listing and two unresolved computed dispatch sites.
+
+REA 6.4.0 was verified for x86 PE inspection. Its Windows provider
 still rejects raw named PLL payloads; exact mapped bytes can now be analyzed
 through explicitly generated static PE containers. All three ZERO-EDGE,
 BRUSH-FILL and FILL-IRIS dossiers match prior raw instruction decoding and
