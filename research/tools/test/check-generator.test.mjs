@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { checkScreenSequence, compareSections } from '../check-generator.mjs';
+import { Allegro501Random } from '../../../engine/src/allegro-random.js';
+import { beginObservedBand } from '../../../engine/src/aaron-screen-path.js';
+import { checkGenerator, checkScreenSequence, compareSections } from '../check-generator.mjs';
 
 test('AA section comparison ignores line numbers and catches a different command or missing row', () => {
   const a = { palette: [[0, 0, 0]], outline: [{ command: 'e', lineNumber: 2 }],
@@ -25,4 +27,25 @@ test('one stream carries across paths and stops at a bad entry preview without r
   assert.equal(stopped.firstDivergence.unit, 2);
   assert.throws(() => check([{ ...units[0], byteSha256: 'incorrect' }]), assert.AssertionError);
   assert.throws(() => check([{ ...units[0], rngAfter: units[1].rngAfter }]), assert.AssertionError);
+});
+
+test('band opening predicts the next group and refuses unresolved nonempty transitions', () => {
+  const { results } = JSON.parse(readFileSync(new URL(
+    '../../introspection/evidence/screen-gap.json', import.meta.url)));
+  for (const { seed, intervals, offset } of results) {
+    const random = new Allegro501Random(seed);
+    for (let i = 0; i < offset; i++) random.nextUint32();
+    const band = beginObservedBand(random);
+    assert.equal(band.followers, intervals[0].opening);
+    assert.equal(intervals.findIndex((row, i) => i && row.opening !== null), band.followers + 1);
+    for (const { points, floats } of intervals.slice(1, band.followers + 1))
+      assert.equal(band.advance(points).length, floats);
+    assert(band.complete);
+    assert.throws(() => band.advance(0), RangeError);
+  }
+  const { sequences } = checkGenerator();
+  assert.deepEqual(sequences.map(s => s.matched), [4, 5, 8, 5]);
+  assert.equal(sequences[2].bytes, 147);
+  assert.equal(sequences[2].firstDivergence, null);
+  assert.equal(sequences[3].firstDivergence.unit, 6);
 });

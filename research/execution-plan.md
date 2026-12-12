@@ -9,21 +9,16 @@ also covers normal startup, supported configurations and the viewer.
 ## Next test
 
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
-shows the first sequence failure at unit 5 for 1234 and unit 6 for 5678
-at both resolutions. Writer positions are contiguous. Random draws occur
-between those calls, even though no writer bytes intervene.
+now passes eight paths for 768×1080 seed 1234 and stops at the first
+nonempty group transition in the other three cases.
 
-1. Compare the **last passing and first failing transitions**. Use the
-   [brush census](introspection/brush-stroke-census.md) and existing captures
-   first. Check the path builder, brush switches and other callers between
-   screen return and the next entry. If needed, collect a bounded ordered
-   trace of draws and parents across that interval with fresh controls.
-   The census lacks path coordinates and cannot alone identify a caller.
-2. Replace the diagnostic draw estimate with the measured upstream operation.
-   Keep one writer, one RNG stream and a running previous colour. Never use
-   later previews, colour events or a seed-specific skip table as inputs.
-   Check all eight intervals per group, their exact bytes and following
-   previews. Explain any remaining mismatch before expanding the sample.
+1. Inspect DO-BAND and its path-building helpers using REA and Lisp constants.
+   Identify the operation behind 66 fractional draws after stroke 5 at
+   768×1080 seed 5678. Check for a generated but unused path. Measure
+   inputs and output geometry before inferring a length rule.
+2. Predict this work from those inputs. Check both compact cases with new
+   controls. Keep one writer and RNG, with no later preview corrections,
+   recorded results or seed-specific skips.
 3. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then

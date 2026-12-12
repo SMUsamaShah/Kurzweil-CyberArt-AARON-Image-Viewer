@@ -143,3 +143,30 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
   const picks = Array.from(positions, beforePoint => ({ beforePoint, index: random.pick(candidates) }));
   return { setup, picks, ...deriveObservedScreenColors(previousIndex, picks) };
 }
+
+/**
+ * First measured DO-BAND group. The opening screen uses an edge path.
+ * Its integer draw predicts how many following strokes use fractional
+ * draws. A nonempty final stroke can leave unresolved work before the
+ * next edge, so callers must stop there until that path builder is known.
+ */
+export function beginObservedBand(random) {
+  const followers = random.integer(3, 8);
+  let remaining = followers;
+  return {
+    followers,
+    advance(pointCount) {
+      if (!Number.isSafeInteger(pointCount) || pointCount < 0) throw new RangeError('invalid path length');
+      if (!remaining) throw new RangeError('end of observed group');
+      remaining--;
+      const fractions = [];
+      if (pointCount) {
+        for (let i = 0; i <= pointCount; i++) {
+          fractions.push(random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' }));
+        }
+      }
+      return fractions;
+    },
+    get complete() { return remaining === 0; },
+  };
+}

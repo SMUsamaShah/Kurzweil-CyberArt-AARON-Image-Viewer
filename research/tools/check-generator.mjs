@@ -9,7 +9,7 @@ import { parseAaFile, serializeAaFile } from '../../engine/src/aa-format.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 import { generateAaron } from '../../engine/src/generator.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
-import { emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
+import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
 import { composeFullAa0 } from './compose-full-aa0.mjs';
 import { deriveScreenUnitEvidence } from './derive-screen-unit-evidence.mjs';
 import { parseWriterFullReport, replayFullWriter } from './replay-full-writer.mjs';
@@ -84,14 +84,25 @@ export function checkScreenSequence(seed, candidates, units) {
   const starts = locations(units[0].rngBefore);
   assert.equal(starts.length, 1, 'ambiguous or missing first alignment');
   const random = new Allegro501Random(seed);
-  for (let i = 0; i < starts[0]; i++) random.nextUint32();
+  assert(starts[0] > 0);
+  for (let i = 1; i < starts[0]; i++) random.nextUint32();
+  let band = beginObservedBand(random);
   const writer = new AaronStrokeWriter({ mode: 'small' });
   let previous = -1, matched = 0, bytes = 0, firstDivergence = null;
   for (const unit of units) {
     assert.equal(unit.id, matched + 1);
     assert.equal(unit.start, units[0].start + bytes);
-    const gap = matched && unit.points.length ? unit.points.length + 1 : 0;
-    for (let i = 0; i < gap; i++) random.nextUint32();
+    let gap = 0;
+    if (matched && band.complete) {
+      if (units[matched - 1].points.length) {
+        firstDivergence = { unit: unit.id, unresolved: 'work after nonempty final follower' };
+        break;
+      }
+      band = beginObservedBand(random);
+      gap = 1;
+    } else if (matched) {
+      gap = band.advance(unit.points.length).length;
+    }
     if (!isDeepStrictEqual(preview(random), unit.rngBefore)) {
       // Diagnostic search only. Never feed a later preview into the generator.
       const next = locations(unit.rngBefore);

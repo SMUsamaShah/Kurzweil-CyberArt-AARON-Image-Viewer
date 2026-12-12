@@ -31,22 +31,36 @@ cannot establish standalone generation.
 
 The [aligned model](introspection/screen-store-dispatch.md) uses recorded
 points, a supplied palette triple and initial previous index −1. Aligning
-each call individually matches 32 intervals. The stricter test aligns only
-the first entry of each group. It tries zero intervening draws before an
-empty path and the next point count plus one before a nonempty path. This
-hypothesis **fails in all four groups**. No later preview corrects the stream.
+each call individually matches 32 intervals. The continuous test aligns once
+per recording, one draw before the first screen entry, and checks each path's
+bytes, colours and exit preview. It stops at unresolved work.
 
-| Seed and size | Consecutive matches | Matched bytes | First failure | Predicted / candidate intervening draws |
-|---|---:|---:|---:|---:|
-| 1234, 320×480 | 4 | 583 | 5 | 40 / 33 |
-| 5678, 320×480 | 5 | 585 | 6 | 20 / 38 |
-| 1234, 768×1080 | 4 | 98 | 5 | 10 / 1 |
-| 5678, 768×1080 | 5 | 1,153 | 6 | 88 / 67 |
+| Seed and size | Consecutive matches | Matched bytes | First unresolved path |
+|---|---:|---:|---:|
+| 1234, 320×480 | 4 | 583 | 5 |
+| 5678, 320×480 | 5 | 585 | 6 |
+| 1234, 768×1080 | 8 | 147 | None in sample |
+| 5678, 768×1080 | 5 | 1,153 | 6 |
 
-Candidate gaps come from searching offsets 0–4095 for the recorded triples
-of RANDOM(100) values on either side. The preview is a partial observation.
-The gaps do not establish the underlying calls. The controls and fixtures
-are retained from earlier investigations. This audit added no runtime runs.
+Two new 768×1080 [captures](introspection/evidence/screen-gap.json) place
+both groups inside one DO-BAND per sample. The first RAN(3,8) returns 3
+and 4 respectively. Each predicts that many additional strokes before
+the next RAN(3,8). A nonempty following stroke of N points has N+1
+RAN(0.075,0.25) calls before it. Empty strokes have none. These are
+observed patterns. The probe does not establish direct native callers.
+
+After the last following stroke, the first sample has an empty path and
+immediately draws 6. The second has 75 points and **66 extra fractional
+draws** before drawing 3 and painting 87 points. Their cause is open.
+The compact cases have only preview evidence for this transition.
+The checker never consumes the 66 as a supplied count.
+
+Run `node research/tools/derive-screen-gap.mjs --verify` locally. Both
+[probe](introspection/screen-gap.cl) runs matched their fresh before/after
+controls on six scene and drawing files, ordinary sources, screen records
+and full writer tapes. The probe records nested calls through screen 7
+and entry/exit for screen 8. Later enclosing returns only close the stack.
+Incomplete launches were excluded.
 
 ## What to reuse
 
