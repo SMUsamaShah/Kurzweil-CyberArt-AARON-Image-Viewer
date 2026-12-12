@@ -1,5 +1,11 @@
 # Original-engine report excerpts
 
+## SCREEN-AND-STORE dispatch and schedule, 2026-12-12
+
+The [dispatch record](screen-and-store-dispatch-20261212.json) binds both
+slot probes and the REA query. The [interval record](screen-color-pick-intervals-20261212.json)
+adds eight seed-5678 paths and ten context comparisons. See the [finding and verification commands](../screen-store-dispatch.md).
+
 ## SCREEN-AND-STORE second call and screen intervals, 2026-12-12
 
 The [V3 record](screen-and-store-second-call-sstore-v3-20261212.json)

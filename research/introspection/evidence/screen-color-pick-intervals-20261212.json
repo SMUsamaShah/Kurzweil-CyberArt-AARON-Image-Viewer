@@ -1,0 +1,3322 @@
+{
+  "schemaVersion": 1,
+  "triplet": {
+    "path": "research/extracted/local-oracle/screen-store-slots-triplet-v2-logs/sstore-slots5678-20261211-224325-1a5dba34/source-bound-triplet-summary.json",
+    "sha256": "92ce4ac0aa5142a4f028c6d44e1b59045dc73588a5bcb799f362c354ac179193"
+  },
+  "screen": {
+    "schemaVersion": 1,
+    "source": {
+      "runId": "sstore-slots5678-20261211-224325-1a5dba34-observer",
+      "mode": "screen-unit-seed-5678",
+      "aa0Sha256": "79f510d40c39d5ea0afaaef7a147771ddde01366b6bd67a2d85302d45753822a",
+      "reportSha256": "7b50848a4aeed77f7af51bf3d98f7fd6812355ff7f97b525d47ea3e3856d4bb3",
+      "writerTapeSha256": "c4dc5e6e5c4ec9ff11c3a961c03482500322bdf98d1e910878a3ba4b3e8ef99b",
+      "writerTapeTotalCalls": 100820,
+      "writerTapeRecordedCalls": 50000,
+      "writerTapeLimit": 50000,
+      "writerTapeOverflow": true,
+      "writerTapeCoveredThroughOutputPosition": 229294,
+      "imageSha256": "a41fdc0611e054f6b3257f05b0aed2ceb9125668a74ff6464d3919c9e762522f",
+      "scope": "first eight natural SCREEN-AND-STORE calls; AARGB decisions remain captured inputs"
+    },
+    "units": [
+      {
+        "id": 1,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 653
+          },
+          {
+            "type": "TWOPT",
+            "x": 344,
+            "y": 653
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 655
+          },
+          {
+            "type": "TWOPT",
+            "x": 343,
+            "y": 655
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 656
+          },
+          {
+            "type": "TWOPT",
+            "x": 342,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 657
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 658
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 660
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 661
+          },
+          {
+            "type": "TWOPT",
+            "x": 341,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 667
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 668
+          },
+          {
+            "type": "TWOPT",
+            "x": 340,
+            "y": 668
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 670
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 671
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 671
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 54013,
+        "rngBefore": [
+          38,
+          98,
+          35
+        ],
+        "end": 54111,
+        "rngAfter": [
+          50,
+          26,
+          59
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          },
+          {
+            "beforePoint": 17,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          2715,
+          2741
+        ],
+        "writerCallCount": 27,
+        "byteLength": 98,
+        "byteSha256": "35127bf4d0918e2918cec76591569b247c0cb7c42211a3db22b225977bd139ce"
+      },
+      {
+        "id": 2,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 593
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 593
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 593
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 593
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 593
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 594
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 595
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 596
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 368,
+            "y": 598
+          },
+          {
+            "type": "TRIPT",
+            "x": 368,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 369,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 369,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 370,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 370,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 370,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 370,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 369,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 369,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 368,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 368,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 650
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 54111,
+        "rngBefore": [
+          60,
+          52,
+          51
+        ],
+        "end": 54345,
+        "rngAfter": [
+          55,
+          24,
+          39
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          },
+          {
+            "beforePoint": 19,
+            "index": 34
+          },
+          {
+            "beforePoint": 39,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          2742,
+          2812
+        ],
+        "writerCallCount": 71,
+        "byteLength": 234,
+        "byteSha256": "807cb7442470a4ed7d997ab0937d94b95f8c742005de3cbbcaf8629dffc57daa"
+      },
+      {
+        "id": 3,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 658
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 657
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 655
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 653
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 652
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 651
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 650
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 367,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 366,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 365,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 598
+          },
+          {
+            "type": "TRIPT",
+            "x": 364,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 596
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 596
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 597
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 596
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 595
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 54345,
+        "rngBefore": [
+          93,
+          76,
+          67
+        ],
+        "end": 54637,
+        "rngAfter": [
+          13,
+          84,
+          84
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 54,
+            "index": 34
+          }
+        ],
+        "writerOrdinals": [
+          2813,
+          2887
+        ],
+        "writerCallCount": 75,
+        "byteLength": 292,
+        "byteSha256": "1d35a1bbf286b20c25411316c1dc5f2d4cb6193a62a66b3a9885535ca444edc5"
+      },
+      {
+        "id": 4,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 363,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 362,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 361,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 650
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 651
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 652
+          },
+          {
+            "type": "TRIPT",
+            "x": 338,
+            "y": 653
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 655
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 657
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 54637,
+        "rngBefore": [
+          55,
+          29,
+          17
+        ],
+        "end": 54864,
+        "rngAfter": [
+          12,
+          10,
+          8
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 24,
+            "index": 35
+          },
+          {
+            "beforePoint": 43,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          2888,
+          2957
+        ],
+        "writerCallCount": 70,
+        "byteLength": 227,
+        "byteSha256": "27aac46ba678ab3ab842e5329d0a158ce4f115b8a633b88a01d930f07d1c138b"
+      },
+      {
+        "id": 5,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 338,
+            "y": 660
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 660
+          },
+          {
+            "type": "TRIPT",
+            "x": 336,
+            "y": 660
+          },
+          {
+            "type": "TRIPT",
+            "x": 335,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 658
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 657
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 655
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 653
+          },
+          {
+            "type": "TRIPT",
+            "x": 335,
+            "y": 652
+          },
+          {
+            "type": "TRIPT",
+            "x": 336,
+            "y": 651
+          },
+          {
+            "type": "TRIPT",
+            "x": 336,
+            "y": 650
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 338,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 338,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 339,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 340,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 341,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 342,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 343,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 344,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 345,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 346,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 347,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 348,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 360,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 359,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 358,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 357,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 356,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 355,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 354,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 353,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 352,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 351,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 350,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 349,
+            "y": 600
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 54864,
+        "rngBefore": [
+          33,
+          11,
+          1
+        ],
+        "end": 55166,
+        "rngAfter": [
+          91,
+          76,
+          4
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 34
+          },
+          {
+            "beforePoint": 46,
+            "index": 35
+          }
+        ],
+        "writerOrdinals": [
+          2958,
+          3034
+        ],
+        "writerCallCount": 77,
+        "byteLength": 302,
+        "byteSha256": "e4589b650db209565e19cae065e1af030bc8f2fea48c093f112ecab786efe2a7"
+      },
+      {
+        "id": 6,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 268,
+            "y": 653
+          },
+          {
+            "type": "TWOPT",
+            "x": 268,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 655
+          },
+          {
+            "type": "TWOPT",
+            "x": 269,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 657
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 658
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 660
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 271,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 273,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 274,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 275,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 276,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 277,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 278,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 279,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 280,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 281,
+            "y": 661
+          },
+          {
+            "type": "TRIPT",
+            "x": 282,
+            "y": 661
+          },
+          {
+            "type": "TWOPT",
+            "x": 282,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 283,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 284,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 285,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 286,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 287,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 288,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 289,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 290,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 291,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 292,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 293,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 294,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 295,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 296,
+            "y": 662
+          },
+          {
+            "type": "TRIPT",
+            "x": 297,
+            "y": 662
+          },
+          {
+            "type": "TWOPT",
+            "x": 297,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 298,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 299,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 300,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 301,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 302,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 303,
+            "y": 663
+          },
+          {
+            "type": "TRIPT",
+            "x": 304,
+            "y": 663
+          },
+          {
+            "type": "TWOPT",
+            "x": 304,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 305,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 306,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 307,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 308,
+            "y": 664
+          },
+          {
+            "type": "TRIPT",
+            "x": 309,
+            "y": 664
+          },
+          {
+            "type": "TWOPT",
+            "x": 309,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 310,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 311,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 312,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 313,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 314,
+            "y": 665
+          },
+          {
+            "type": "TRIPT",
+            "x": 315,
+            "y": 665
+          },
+          {
+            "type": "TWOPT",
+            "x": 315,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 316,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 317,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 318,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 319,
+            "y": 666
+          },
+          {
+            "type": "TRIPT",
+            "x": 320,
+            "y": 666
+          },
+          {
+            "type": "TWOPT",
+            "x": 320,
+            "y": 667
+          },
+          {
+            "type": "TRIPT",
+            "x": 321,
+            "y": 667
+          },
+          {
+            "type": "TRIPT",
+            "x": 322,
+            "y": 667
+          },
+          {
+            "type": "TRIPT",
+            "x": 323,
+            "y": 667
+          },
+          {
+            "type": "TRIPT",
+            "x": 324,
+            "y": 667
+          },
+          {
+            "type": "TWOPT",
+            "x": 324,
+            "y": 668
+          },
+          {
+            "type": "TRIPT",
+            "x": 325,
+            "y": 668
+          },
+          {
+            "type": "TRIPT",
+            "x": 326,
+            "y": 668
+          },
+          {
+            "type": "TRIPT",
+            "x": 327,
+            "y": 668
+          },
+          {
+            "type": "TRIPT",
+            "x": 328,
+            "y": 668
+          },
+          {
+            "type": "TWOPT",
+            "x": 328,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 329,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 330,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 331,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 332,
+            "y": 669
+          },
+          {
+            "type": "TRIPT",
+            "x": 333,
+            "y": 669
+          },
+          {
+            "type": "TWOPT",
+            "x": 333,
+            "y": 670
+          },
+          {
+            "type": "TRIPT",
+            "x": 334,
+            "y": 670
+          },
+          {
+            "type": "TRIPT",
+            "x": 335,
+            "y": 670
+          },
+          {
+            "type": "TRIPT",
+            "x": 336,
+            "y": 670
+          },
+          {
+            "type": "TRIPT",
+            "x": 337,
+            "y": 670
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 55166,
+        "rngBefore": [
+          27,
+          68,
+          80
+        ],
+        "end": 55450,
+        "rngAfter": [
+          14,
+          84,
+          13
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 34
+          },
+          {
+            "beforePoint": 61,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          3035,
+          3123
+        ],
+        "writerCallCount": 89,
+        "byteLength": 284,
+        "byteSha256": "f800c61c19d6c48f33f6568c15ea58787a2d6f6cf7ab876e16ead8fc61c8c442"
+      },
+      {
+        "id": 7,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 302,
+            "y": 598
+          },
+          {
+            "type": "TRIPT",
+            "x": 301,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 300,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 299,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 298,
+            "y": 599
+          },
+          {
+            "type": "TRIPT",
+            "x": 297,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 296,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 295,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 294,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 293,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 292,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 291,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 290,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 289,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 288,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 287,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 286,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 285,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 284,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 283,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 282,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 281,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 280,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 279,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 278,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 277,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 276,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 275,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 274,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 273,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 271,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 268,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 267,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 259,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 258,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 257,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 256,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 257,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 257,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 257,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 258,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 258,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 259,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 259,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 650
+          },
+          {
+            "type": "TRIPT",
+            "x": 267,
+            "y": 651
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 55450,
+        "rngBefore": [
+          33,
+          41,
+          2
+        ],
+        "end": 55683,
+        "rngAfter": [
+          34,
+          88,
+          1
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          },
+          {
+            "beforePoint": 18,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          3124,
+          3195
+        ],
+        "writerCallCount": 72,
+        "byteLength": 233,
+        "byteSha256": "eabac16131e2f615b88a2eeb4e5868704a9831d4c5f4721d690665d0f552642a"
+      },
+      {
+        "id": 8,
+        "points": [
+          {
+            "type": "TRIPT",
+            "x": 276,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 275,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 274,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 273,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 659
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 658
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 657
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 656
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 655
+          },
+          {
+            "type": "TRIPT",
+            "x": 271,
+            "y": 654
+          },
+          {
+            "type": "TRIPT",
+            "x": 271,
+            "y": 653
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 652
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 651
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 650
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 649
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 648
+          },
+          {
+            "type": "TRIPT",
+            "x": 268,
+            "y": 647
+          },
+          {
+            "type": "TRIPT",
+            "x": 268,
+            "y": 646
+          },
+          {
+            "type": "TRIPT",
+            "x": 267,
+            "y": 645
+          },
+          {
+            "type": "TRIPT",
+            "x": 267,
+            "y": 644
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 643
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 642
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 641
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 640
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 639
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 638
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 637
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 636
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 635
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 634
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 633
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 632
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 631
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 630
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 629
+          },
+          {
+            "type": "TRIPT",
+            "x": 260,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 261,
+            "y": 628
+          },
+          {
+            "type": "TRIPT",
+            "x": 262,
+            "y": 627
+          },
+          {
+            "type": "TRIPT",
+            "x": 263,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 264,
+            "y": 626
+          },
+          {
+            "type": "TRIPT",
+            "x": 265,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 266,
+            "y": 625
+          },
+          {
+            "type": "TRIPT",
+            "x": 267,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 268,
+            "y": 624
+          },
+          {
+            "type": "TRIPT",
+            "x": 269,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 270,
+            "y": 623
+          },
+          {
+            "type": "TRIPT",
+            "x": 271,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 272,
+            "y": 622
+          },
+          {
+            "type": "TRIPT",
+            "x": 273,
+            "y": 621
+          },
+          {
+            "type": "TRIPT",
+            "x": 274,
+            "y": 620
+          },
+          {
+            "type": "TRIPT",
+            "x": 275,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 276,
+            "y": 619
+          },
+          {
+            "type": "TRIPT",
+            "x": 277,
+            "y": 618
+          },
+          {
+            "type": "TRIPT",
+            "x": 278,
+            "y": 617
+          },
+          {
+            "type": "TRIPT",
+            "x": 279,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 280,
+            "y": 616
+          },
+          {
+            "type": "TRIPT",
+            "x": 281,
+            "y": 615
+          },
+          {
+            "type": "TRIPT",
+            "x": 282,
+            "y": 614
+          },
+          {
+            "type": "TRIPT",
+            "x": 283,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 284,
+            "y": 613
+          },
+          {
+            "type": "TRIPT",
+            "x": 285,
+            "y": 612
+          },
+          {
+            "type": "TRIPT",
+            "x": 286,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 287,
+            "y": 611
+          },
+          {
+            "type": "TRIPT",
+            "x": 288,
+            "y": 610
+          },
+          {
+            "type": "TRIPT",
+            "x": 289,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 290,
+            "y": 609
+          },
+          {
+            "type": "TRIPT",
+            "x": 291,
+            "y": 608
+          },
+          {
+            "type": "TRIPT",
+            "x": 292,
+            "y": 607
+          },
+          {
+            "type": "TRIPT",
+            "x": 293,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 294,
+            "y": 606
+          },
+          {
+            "type": "TRIPT",
+            "x": 295,
+            "y": 605
+          },
+          {
+            "type": "TRIPT",
+            "x": 296,
+            "y": 604
+          },
+          {
+            "type": "TRIPT",
+            "x": 297,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 298,
+            "y": 603
+          },
+          {
+            "type": "TRIPT",
+            "x": 299,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 300,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 301,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 302,
+            "y": 602
+          },
+          {
+            "type": "TRIPT",
+            "x": 303,
+            "y": 601
+          },
+          {
+            "type": "TRIPT",
+            "x": 304,
+            "y": 600
+          },
+          {
+            "type": "TRIPT",
+            "x": 305,
+            "y": 599
+          }
+        ],
+        "screenArgs": [
+          1,
+          0
+        ],
+        "start": 55683,
+        "rngBefore": [
+          64,
+          41,
+          1
+        ],
+        "end": 56057,
+        "rngAfter": [
+          27,
+          12,
+          65
+        ],
+        "colorEvents": [
+          {
+            "beforePoint": 0,
+            "index": 35
+          },
+          {
+            "beforePoint": 48,
+            "index": 33
+          }
+        ],
+        "writerOrdinals": [
+          3196,
+          3278
+        ],
+        "writerCallCount": 83,
+        "byteLength": 374,
+        "byteSha256": "0539e0ad8f1e4ea9581f2da907d1dd14f2d5299f62e3de779b59ebc0b1e442f0"
+      }
+    ]
+  },
+  "units": [
+    {
+      "file": "pick-prevdex-seed1234-unit2-20261014.json",
+      "evidenceSha256": "e8243b3795994b40189f883500efe0da44e3109374cc07414e6d3a131ebfc518",
+      "observerRunId": "pickprev1234u2-20261014-024038-9a2f216f-observer",
+      "contextReportSha256": "d8ef57d9c942e115236443b90de42518832d2f796b78142cabcab9f781f68a0d",
+      "ordinal": 2,
+      "points": 27,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 28,
+          "index": 28
+        },
+        {
+          "beforePoint": 10,
+          "native": 27,
+          "index": 27
+        },
+        {
+          "beforePoint": 15,
+          "native": 28,
+          "index": 28
+        }
+      ],
+      "initial": 28,
+      "final": 28
+    },
+    {
+      "file": "pick-prevdex-seed1234-unit3-20261014.json",
+      "evidenceSha256": "f146d403bb067b202f4a25ae9a3c6cd731247ccca7b50b03c4d8156f1260a1e6",
+      "observerRunId": "pickprev1234u3-20261014-024804-9dbe464f-observer",
+      "contextReportSha256": "82277dc91a52adcaf411334e1106ca361f88b488d958f310d5b42e15d0361fa9",
+      "ordinal": 3,
+      "points": 34,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 29,
+          "index": 29
+        },
+        {
+          "beforePoint": 13,
+          "native": 27,
+          "index": 27
+        },
+        {
+          "beforePoint": 23,
+          "native": 27,
+          "index": 27
+        }
+      ],
+      "initial": 28,
+      "final": 27
+    },
+    {
+      "file": "pick-prevdex-seed1234-unit5-20261014.json",
+      "evidenceSha256": "0bd1ccac6142caa6f7d4e22d0bd7d66299a9f7321d82aae65980776d4ee3bdf9",
+      "observerRunId": "pickprev1234u5-20261014-023530-347a4a69-observer",
+      "contextReportSha256": "34a4f27b63ec012aa7923e7d5c04f0c291bb1397f40291199d60f3cfa36890ea",
+      "ordinal": 5,
+      "points": 39,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 28,
+          "index": 28
+        },
+        {
+          "beforePoint": 15,
+          "native": 27,
+          "index": 27
+        },
+        {
+          "beforePoint": 26,
+          "native": 27,
+          "index": 27
+        }
+      ],
+      "initial": 27,
+      "final": 27
+    },
+    {
+      "file": "screen-unit-context-seed1234-unit6-20261014.json",
+      "evidenceSha256": "d188b43054b6a976c21bcaba2db7e04d1a1cc1de791ad21042d2a0ac2b7cbd58",
+      "observerRunId": "screen-context-v6c-20261014-013426-fe0e74a8-observer",
+      "contextReportSha256": "4f13fab71009d915013b555c95364aa9d3a3b1a410a8891580972c447da8e768",
+      "ordinal": 6,
+      "points": 39,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 29,
+          "index": 29
+        },
+        {
+          "beforePoint": 14,
+          "native": 28,
+          "index": 28
+        },
+        {
+          "beforePoint": 28,
+          "native": 28,
+          "index": 28
+        }
+      ],
+      "initial": 27,
+      "final": 28
+    },
+    {
+      "file": "screen-unit-context-seed5678-unit6-20261014-v2.json",
+      "evidenceSha256": "10d078c66a6ebecf1bbde6f3af7fa11d136587948a6e3ec1c5fba62aab402bd7",
+      "observerRunId": "pickseed5678u6fix-20261014-043217-7e05b1b2-observer",
+      "contextReportSha256": "07d30878bc8114f9d02c1c73e1d3e55270c5b95576429119f2f3ba13be4f93cb",
+      "ordinal": 6,
+      "points": 87,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 28,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 61,
+          "native": 33,
+          "index": 33
+        }
+      ],
+      "initial": 35,
+      "final": 33
+    },
+    {
+      "file": "pick-prevdex-return-intervention-seed1234-unit2-768x1080-v11-20261014.json",
+      "evidenceSha256": "b45e9c73d986253c14322e59471ee9d18e7d57245b433b1184f5cfb06a49f657",
+      "observerRunId": "picktogglea-20261014-033017-11c9393a-observer",
+      "contextReportSha256": "aac89ab45a2ecfa162540fb249a7e8a84cda5e667015cd78c4bd69dc3eaf173a",
+      "ordinal": 2,
+      "points": 11,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 35
+        },
+        {
+          "beforePoint": 4,
+          "native": 33,
+          "index": 33
+        }
+      ],
+      "initial": 35
+    },
+    {
+      "file": "pick-prevdex-return-intervention-seed1234-unit2-768x1080-v12-20261014.json",
+      "evidenceSha256": "a760661a235dbacbaf918171688c9e26ea70d817b04abd5b64ab9008f4846063",
+      "observerRunId": "picktoggleb-20261014-033617-cadef017-observer",
+      "contextReportSha256": "c0603d928a123b938a7b26352126debbdae0d4ee2d8961b5f06af3ea5b337d26",
+      "ordinal": 2,
+      "points": 11,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 4,
+          "native": 33,
+          "index": 34
+        }
+      ],
+      "initial": 35
+    },
+    {
+      "file": "pick-prevdex-return-intervention-seed1234-unit2-768x1080-v13-20261014.json",
+      "evidenceSha256": "f8e71ccce9fbbc46148b272f57efd36096d3d77e85b97197640db0a76ef94a96",
+      "observerRunId": "pickunit2diff-20261014-040227-4ebc629d-observer",
+      "contextReportSha256": "c86cb40aceaf3c73ac813a6148087d18c5e74dd6fa477e9cdeaec6e46a1ee5ce",
+      "ordinal": 2,
+      "points": 11,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 33
+        },
+        {
+          "beforePoint": 4,
+          "native": 33,
+          "index": 33
+        }
+      ],
+      "initial": 35
+    },
+    {
+      "file": "pick-prevdex-return-intervention-seed5678-unit6-768x1080-v15-20261014.json",
+      "evidenceSha256": "1684f939377ea0a933049e31801a5c78e91d855a2ecdd3343efaf0cd4fd24162",
+      "observerRunId": "pick5678u6v15-20261014-044753-7fb7250b-observer",
+      "contextReportSha256": "a24b5fa00a5531d44e8536a111284f193946edec6b7f84a8cbb08f42b0706d82",
+      "ordinal": 6,
+      "points": 87,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 28,
+          "native": 34,
+          "index": 35
+        },
+        {
+          "beforePoint": 61,
+          "native": 33,
+          "index": 33
+        }
+      ],
+      "initial": 35
+    },
+    {
+      "file": "pick-prevdex-return-intervention-seed5678-unit6-768x1080-v16-20261014.json",
+      "evidenceSha256": "62a4cac8318cb7e5e329133adb5914e92f4c57e97abc2e04265bbfb6c3a97624",
+      "observerRunId": "pick5678u6v16-20261014-045617-aaf4812b-observer",
+      "contextReportSha256": "05862763d0545432efc19251f98aab44b9f1972ae1e5498bd1339f123d1943dc",
+      "ordinal": 6,
+      "points": 87,
+      "picks": [
+        {
+          "beforePoint": 0,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 28,
+          "native": 34,
+          "index": 34
+        },
+        {
+          "beforePoint": 61,
+          "native": 33,
+          "index": 34
+        }
+      ],
+      "initial": 35
+    }
+  ]
+}

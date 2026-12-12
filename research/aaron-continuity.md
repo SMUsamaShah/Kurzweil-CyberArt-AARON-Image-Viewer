@@ -11,7 +11,22 @@ agents. The full technical roadmap remains in
 the current state, constraints, and next move easy to find after a
 conversation boundary.
 
-## Latest checkpoint, 2026-12-12 — both SCREEN-AND-STORE calls observed
+## Latest checkpoint, 2026-12-12 — screen colour decisions
+
+Two controlled captures match the dispatch words for `PICK` and
+`STORE-IN-FILE`. The [JS screen model](introspection/screen-store-dispatch.md)
+predicts 49 colour changes, all 4,205 writer bytes and the following RNG
+previews across 32 intervals from two seeds and two canvas sizes. It needs
+the path, aligned random stream, palette triple and initial previous index.
+The cutoff at 90 remains open. The engine passed 97 tests. This extends an
+existing bounded comparison. Whole-painting parity remains unverified.
+
+Next, characterize `PREFS` at the observed four-argument call shape.
+Compare an original integer draw of 90 with neighbours 89 and 91 using
+restored random states and fresh controls. Keep the V3 and slot capture
+sources frozen. See the [dispatch and schedule evidence](introspection/screen-store-dispatch.md).
+
+## Earlier checkpoint, 2026-12-12 — both SCREEN-AND-STORE calls observed
 
 The [V3 triplet](introspection/screen-and-store-call-return.md#second-call-and-writer-intervals)
 recorded 13 same-thread stops, including `+0x34a`, its EDI target and the
@@ -24,10 +39,6 @@ The JS screen-path writer now handles the five observed empty paths without
 emitting bytes. The RNG previews changed, so the whole Lisp call cannot be
 treated as a no-op. Tests cover 24 screen intervals and 48 recorded PICK
 cases. Colour placement and indices are still supplied to the writer.
-
-Next, identify the constant words used by the two EBX loads and the
-comparison. Bind their Lisp identities to fresh observations before naming
-any dispatch. Keep the existing V3 sources frozen for verification.
 
 ## Earlier checkpoint, 2026-10-27 — SCREEN-AND-STORE route observed through +0x331
 

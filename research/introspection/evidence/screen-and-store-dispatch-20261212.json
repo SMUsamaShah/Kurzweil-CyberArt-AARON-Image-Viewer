@@ -1,0 +1,881 @@
+{
+  "schemaVersion": 1,
+  "function": "SCREEN-AND-STORE",
+  "xrefs": {
+    "receipt": {
+      "path": "research/artifacts/rea-tools/sstore-equal-363-20261212-a/rea-invocation.json",
+      "sha256": "145f8a583d8632d11b0f5118342f7e199f9bff876fe2bc14b4941e46c43089a6"
+    },
+    "invocation": {
+      "schemaVersion": 1,
+      "operation": "xrefs",
+      "address": "0x1fe24dcf",
+      "provider": "ghidra",
+      "reaVersion": "6.8.0",
+      "ghidraVersion": "12.1.4",
+      "toolchain": {
+        "path": "research/artifacts/rea-tools/toolchain-6.8.0-20261027.json",
+        "sha256": "3e84aceb7c23ea8b04a83c9ba9d969f1a07fbcecd4ed3c5f338fe0aec28a7490"
+      },
+      "input": {
+        "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+        "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+      },
+      "seed": {
+        "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.seeds.tsv",
+        "sha256": "569c180e2e14d5749aa1b6dec777783b888df8e18a1957ead89cfd0c2999fa79"
+      },
+      "report": {
+        "path": "rea-result.json",
+        "sha256": "34adea0c00943b90b15693ac8d486e85297804cd678f0916ea454c07751e15b6",
+        "bytes": 5305
+      },
+      "stderr": {
+        "path": "rea-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "staticOnly": true,
+      "inputWasExecuted": false
+    },
+    "incoming": [
+      "0x1fe24d33",
+      "0x1fe24d9b"
+    ]
+  },
+  "recordings": [
+    {
+      "id": "sstore-slots-20261211-223231-3fbe0368",
+      "mode": "screen-unit-seed-1234",
+      "outcome": "second-return",
+      "sourceBinding": {
+        "artifacts": {
+          "triplet": {
+            "path": "research/extracted/local-oracle/screen-store-slots-triplet-v1-logs/sstore-slots-20261211-223231-3fbe0368/source-bound-triplet-summary.json",
+            "sha256": "e4d297012404f14c55c8400c136f4d03c518b03ef61223c027ef9c809990b614"
+          },
+          "report": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/capture/screen-store-call-return-no-tf-v3.json",
+            "sha256": "f4322b5a6f3b7c382d1e24b9facc62fd8eb689982d43fd582181319b2e9563e5"
+          },
+          "request": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/pre-scene-probe-request.json",
+            "sha256": "4fdcef1ac38ef810d53529db07eb280d4458f216950a988399b456df988f56d2"
+          },
+          "ready": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/native-code/function-object-metadata.txt",
+            "sha256": "52e9fae98b88e2be362a13964dbade86b606a577fb7bc8d02191ff1152606a7d"
+          },
+          "metadata": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/capture/aaron-screen-store-slots-v1.txt",
+            "sha256": "e7793dc452b85d4513664f59cd10ec33579e8059b375059e785a8479a003ed63"
+          },
+          "map": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/native-code/mapped/native-code-map.json",
+            "sha256": "90dd3a9961b534c511dd592046b02ce186c9b4571829ad0033b74c3dacfaa1e5"
+          },
+          "manifest": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/native-code/manifest.json",
+            "sha256": "e7fac4582b680d29a28c175118efad6d048e4b6c8a20f7eec2584be34865ed3e"
+          },
+          "payload": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/native-code/mapped/screen-and-store.native-payload.bin",
+            "sha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872"
+          },
+          "window": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots-20261211-223231-3fbe0368-observer/native-code/screen-and-store.native-window.bin",
+            "sha256": "38d636f56b905291c0d19afe5ec05bd8084347a7fd95f0978dce1de1d2a06e20"
+          },
+          "reaFunction": {
+            "path": "research/artifacts/rea-tools/screen-store-return-flow-20261027-rea68-a/function/rea-result.json",
+            "sha256": "72a6c018c782c3e0b80e99bbae8abb27350b44210b9c0695a0ab1570778a9a5b"
+          },
+          "staticSubject": {
+            "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+            "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+          }
+        },
+        "sources": {
+          "coordinator": {
+            "path": "research/artifacts/screen-store-slots-triplet-v1.ps1",
+            "sha256": "3a1326b23d6c2f7e1d8dfe5e93d0455684b033a0ce29dcebb67cb2526641d605"
+          },
+          "coordinatorTemplate": {
+            "path": "research/tools/capture-screen-store-call-return-triplet-v3.ps1",
+            "sha256": "bde1ef23e926d960f1e2eb10cf2e251965e7110e8df3f934f8f0cf9f2e84beaa"
+          },
+          "coordinatorBuilder": {
+            "path": "research/tools/prepare-screen-store-slots-triplet.mjs",
+            "sha256": "6b2e0a07ed8d5094494ea3fc8d3e2b32afdb1d1e8460407dce1d5c721cfd64f5"
+          },
+          "runner": {
+            "path": "research/oracle/run-local-scene-state-required-probe.ps1",
+            "sha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542"
+          },
+          "runRootPreparer": {
+            "path": "research/tools/prepare-local-aaron-oracle-run.ps1",
+            "sha256": "838f5eea166e879f05bf4499dc6ed3e5588d2febc8f2281ee6cb215ad248668a"
+          },
+          "passiveProbe": {
+            "path": "research/introspection/screen-store-slots-v1.cl",
+            "sha256": "df0737815fbce7d5e498f7e5c9dde8882a3f0ea8531061b2fb6d6e341e624297"
+          },
+          "nativeCodeReader": {
+            "path": "research/tools/capture-aaron-native-code.ps1",
+            "sha256": "edfa524d691581d1047e8a4b19f4e1fa32a345cb2e20b2124446a5c979d333ef"
+          },
+          "noTfLauncher": {
+            "path": "research/tools/capture-screen-store-call-return-v3.ps1",
+            "sha256": "9597f05d0bfb2fb996dc3d40e5c05e8d00d8c57705699dd20f6cb785639e4871"
+          },
+          "noTfDebuggerHelper": {
+            "path": "research/oracle/AaronScreenStoreCallReturnBreakpointV3.cs",
+            "sha256": "0cdb3fcbf8196dbbee5d2bec7acf8a704acb2cd0db735c9ce48dc654ceb97c0e"
+          },
+          "boundedRouteValidator": {
+            "path": "research/tools/verify-screen-store-bounded-route-v3.ps1",
+            "sha256": "f7713fd0f1e23371f860aa2f2fc5b13b505440909bbf401dae465f7747f3bf72"
+          },
+          "pllMapper": {
+            "path": "research/tools/map-native-code-to-pll.mjs",
+            "sha256": "5e801be689ff5f682360d4c078356966d6ae7c4401f28f84ab1ecc04b36c1e49"
+          },
+          "pllIndexer": {
+            "path": "research/tools/index-allegro-image.mjs",
+            "sha256": "5331b568b50cd9ded6b9e2b229ee83853c383df03bba474322cbb74c6d5f58ee"
+          },
+          "tripletVerifier": {
+            "path": "research/tools/verify-local-aaron-triplet.mjs",
+            "sha256": "14a07b912365da6d01d4a0576039f763a9c04a7373c19abe3a2999234e24ba25"
+          },
+          "sceneParser": {
+            "path": "research/tools/parse-scene-state-report.mjs",
+            "sha256": "b4dbc61fd3ee6424a8e50fcb9c3de470b7d2d69b5a4ba3b7e4548d69d9e305c1"
+          },
+          "delimiterChecker": {
+            "path": "research/tools/check-lisp-delimiters.mjs",
+            "sha256": "51a1687e0546fb92725b3dac377e9d596ba595f6615d66caed87a58c46a8f729"
+          },
+          "scopeChecker": {
+            "path": "research/tools/check-lisp-probe-scope.mjs",
+            "sha256": "f707220d65235f85f4ab8be0b8491b6d0c31eb5ec5859298178f6b25b60c8985"
+          },
+          "registryPatch": {
+            "path": "research/tools/patch-registry-running.ps1",
+            "sha256": "427fbf93dd8031b407ebd5a63693327f980f54beb053a198a11019a194a49ea8"
+          },
+          "licensePatch": {
+            "path": "research/tools/patch-license-user-registry.ps1",
+            "sha256": "4e646208f3e3e86c53becee20ca8ec6fd2c422760c0e2cd874c0e4b49dd41698"
+          },
+          "extractedManifest": {
+            "path": "research/extracted/aaron/manifest.json",
+            "sha256": "dafbb62cc06a8f42c5a5880ecdb0aad730cc1d62da01de667d3664d94c9ec22b"
+          },
+          "extractedAaronExe": {
+            "path": "research/extracted/aaron/application/AARON.exe",
+            "sha256": "348e88f145f47adfa12a83cded6cff56b57d88e9f11d1d3a94fa48f52a19305d"
+          },
+          "extractedAaronPll": {
+            "path": "research/extracted/aaron/application/AARON.pll",
+            "sha256": "7ffc7dc9e3e62b1c5ba3612630b8747778324fa674dac42916be3e90bb96504c"
+          },
+          "staged:planning-call-trace.cl": {
+            "path": "research/introspection/planning-call-trace.cl",
+            "sha256": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6"
+          },
+          "staged:planning-random-seed-common.cl": {
+            "path": "research/oracle/planning-random-seed-common.cl",
+            "sha256": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b"
+          },
+          "staged:scene-state-snapshot.cl": {
+            "path": "research/introspection/scene-state-snapshot.cl",
+            "sha256": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3"
+          },
+          "staged:scene-state-snapshot-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-seeded-1234.cl",
+            "sha256": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a"
+          },
+          "staged:scene-state-snapshot-writer-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-writer-seeded-1234.cl",
+            "sha256": "f05a90f7470165b8da3a770817f2d3b1c6138c66a068e97fdd1ac1366268c0fc"
+          },
+          "staged:scene-state-snapshot-writer-stream-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-writer-stream-seeded-1234.cl",
+            "sha256": "5202d300f6d3f27354eea0dad96ea22a403152ee06ec5e0e3372c5723515e7d4"
+          },
+          "staged:scene-state-snapshot-writer-full-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-writer-full-seeded-1234.cl",
+            "sha256": "486cfff98a86ac9b089c58e1e0ea254e10c3f35599efaa4a94507257eb91d904"
+          },
+          "staged:scene-state-snapshot-screen-unit-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-screen-unit-seeded-1234.cl",
+            "sha256": "cde9fd39f02822a33d5bc85a4d2dd3237907bbe8838be395e4d4d70225c7f182"
+          },
+          "staged:aaron-natural-screen-unit-capture.cl": {
+            "path": "research/introspection/natural-screen-unit-capture.cl",
+            "sha256": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a"
+          },
+          "staged:aaron-natural-screen-color-capture.cl": {
+            "path": "research/introspection/natural-screen-color-capture.cl",
+            "sha256": "047bc4fd5a86e1b001bc6a2401665998bda12de6e5bf4892570b0628c6fdc2bc"
+          }
+        },
+        "runs": {
+          "before": {
+            "runId": "sstore-slots-20261211-223231-3fbe0368-before",
+            "mode": "screen-unit-seed-1234",
+            "smallImage": false,
+            "preSceneProbeSha256": null,
+            "probeOutputNames": [],
+            "preSceneProbePauseSeconds": 0,
+            "requiredProbeOutputName": "",
+            "requiredProbeOutputSha256": null,
+            "requiredProbeEndMarker": "",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:32:37.5218570+00:00",
+            "finishedAt": "2026-12-11T22:33:57.2599105+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+            "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+            "summarySha256": "f49abe2af09484a9c48b6748075942834733b77836e1ecc02283e6cd1208e776",
+            "aa0Header": "768 1080 148"
+          },
+          "observer": {
+            "runId": "sstore-slots-20261211-223231-3fbe0368-observer",
+            "mode": "screen-unit-seed-1234",
+            "smallImage": false,
+            "preSceneProbeSha256": "df0737815fbce7d5e498f7e5c9dde8882a3f0ea8531061b2fb6d6e341e624297",
+            "probeOutputNames": [
+              "aaron-screen-store-slots-v1.txt"
+            ],
+            "preSceneProbePauseSeconds": 270,
+            "requiredProbeOutputName": "aaron-screen-store-slots-v1.txt",
+            "requiredProbeOutputSha256": "e7793dc452b85d4513664f59cd10ec33579e8059b375059e785a8479a003ed63",
+            "requiredProbeEndMarker": "END screen-store-slots-v1",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:34:00.5879075+00:00",
+            "finishedAt": "2026-12-11T22:35:28.1543128+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+            "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+            "summarySha256": "90bdc6f72a722ef4cbffde154135f0f02fa9a0d53ca2b76ddd39898014d909f6",
+            "aa0Header": "768 1080 148"
+          },
+          "after": {
+            "runId": "sstore-slots-20261211-223231-3fbe0368-after",
+            "mode": "screen-unit-seed-1234",
+            "smallImage": false,
+            "preSceneProbeSha256": null,
+            "probeOutputNames": [],
+            "preSceneProbePauseSeconds": 0,
+            "requiredProbeOutputName": "",
+            "requiredProbeOutputSha256": null,
+            "requiredProbeEndMarker": "",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:35:30.2467559+00:00",
+            "finishedAt": "2026-12-11T22:37:12.1395434+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+            "sceneReportSha256": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+            "summarySha256": "a643c807736e32468ef5dab40bdf1ea0f2508ad4745ed221f079b6173037af10",
+            "aa0Header": "768 1080 148"
+          }
+        },
+        "matchedOutputs": {
+          "capture/aa0": "405745c3bb2f31ec5423a1e42f23fa569c0e691418fcb9864869fb564364267a",
+          "capture/image": "457793c43166f822d8ded53b1570c8cdc1b7db9da794425344b8669b0d8b5e8e",
+          "capture/image-id": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "capture/aaron-scene-state-snapshot.txt": "13aff33e06660f5c88723b62186c1aeb8a3fa9f97443fda1792e5c3ef57ae235",
+          "capture/aaron-planning-call-trace.txt": "a6dc91384e869ef446f7580d0698db0fa3b90121f90d79bac9846a8d156fe1a6",
+          "capture/aaron-random-seed-loaded.txt": "205572d836240f040192b1f9c053335b3e8d5749491ad358fe6bf689648b0551",
+          "capture/aaron-writer-full.txt": "e09414a80347c837fcc03a5b2f496eb30d4fdc2909e09bc696907af94601d002",
+          "capture/aaron-screen-units.txt": "6ffdc26d7f614912586cc0daa015d786335e819d45f020bf69f7db418ae08b36",
+          "capture/aaron-screen-color-data.txt": "d8aab80ed5d47ab6d72a3cf2f1e757a79eee5cb0e3b409d1566e3cda5a7020e1"
+        },
+        "matchedStagedSources": {
+          "planning-call-trace.cl": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6",
+          "planning-random-seed-common.cl": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b",
+          "scene-state-snapshot.cl": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3",
+          "scene-state-snapshot-seeded-1234.cl": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a",
+          "scene-state-snapshot-writer-seeded-1234.cl": "f05a90f7470165b8da3a770817f2d3b1c6138c66a068e97fdd1ac1366268c0fc",
+          "scene-state-snapshot-writer-stream-seeded-1234.cl": "5202d300f6d3f27354eea0dad96ea22a403152ee06ec5e0e3372c5723515e7d4",
+          "scene-state-snapshot-writer-full-seeded-1234.cl": "486cfff98a86ac9b089c58e1e0ea254e10c3f35599efaa4a94507257eb91d904",
+          "scene-state-snapshot-screen-unit-seeded-1234.cl": "cde9fd39f02822a33d5bc85a4d2dd3237907bbe8838be395e4d4d70225c7f182",
+          "aaron-natural-screen-unit-capture.cl": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a",
+          "aaron-natural-screen-color-capture.cl": "047bc4fd5a86e1b001bc6a2401665998bda12de6e5bf4892570b0628c6fdc2bc"
+        }
+      },
+      "calibration": {
+        "vectorBytes": 164,
+        "first": 18,
+        "values": {
+          "0": "0x00000000",
+          "1": "0x00000004",
+          "2": "0x00000008",
+          "3": "0x0000000c",
+          "27": "0x0000006c",
+          "28": "0x00000070",
+          "29": "0x00000074",
+          "33": "0x00000084",
+          "34": "0x00000088",
+          "35": "0x0000008c",
+          "36": "0x00000090",
+          "1234": "0x00001348",
+          "-1": "0xfffffffc"
+        },
+        "functionWord": "0x2024ff02",
+        "vectorConstantStart": 74,
+        "functionConstantStart": 50,
+        "sampled": 23,
+        "completeWords": 22,
+        "excludedPartialBytes": 2
+      },
+      "loads": [
+        {
+          "index": 16,
+          "name": "COMMON-GRAPHICS-USER::PICK",
+          "displacement": "0x72",
+          "word": "0x2036a967",
+          "load": "0x2a1",
+          "register": "ebx",
+          "matchedAt": [
+            "0x2a6"
+          ]
+        },
+        {
+          "index": 17,
+          "name": "COMMON-GRAPHICS-USER::PREVDEX",
+          "displacement": "0x76",
+          "word": "0x2033c2ef",
+          "load": "0x2ae",
+          "register": "ecx",
+          "matchedAt": [
+            "0x2b7",
+            "0x2c5"
+          ]
+        },
+        {
+          "index": 19,
+          "name": "COMMON-GRAPHICS-USER::AARGB",
+          "displacement": "0x7e",
+          "word": "0x203a3fcf",
+          "load": "0x331",
+          "register": "eax",
+          "matchedAt": [
+            "0x34a"
+          ]
+        },
+        {
+          "index": 20,
+          "name": "KEYWORD::HDEX",
+          "displacement": "0x82",
+          "word": "0x202f416f",
+          "load": "0x334",
+          "register": "edx",
+          "matchedAt": [
+            "0x34a"
+          ]
+        },
+        {
+          "index": 21,
+          "name": "COMMON-GRAPHICS-USER::STORE-IN-FILE",
+          "displacement": "0x86",
+          "word": "0x202ea907",
+          "load": "0x342",
+          "register": "ebx",
+          "matchedAt": [
+            "0x34a"
+          ]
+        }
+      ],
+      "instructions": {
+        "0x2a1": "MOV EBX, dword ptr [ESI + 0x72]",
+        "0x2ae": "MOV ECX, dword ptr [ESI + 0x76]",
+        "0x2b1": "MOV EDX, dword ptr [ECX + 0xd]",
+        "0x2c5": "CMP EAX, EDX",
+        "0x2c7": "JZ 0x1fe24dcf",
+        "0x2cd": "JMP 0x1fe24d9d",
+        "0x32f": "JNZ 0x1fe24dcf",
+        "0x331": "MOV EAX, dword ptr [ESI + 0x7e]",
+        "0x334": "MOV EDX, dword ptr [ESI + 0x82]",
+        "0x342": "MOV EBX, dword ptr [ESI + 0x86]"
+      },
+      "native": {
+        "liveEntry": "0x1fe24a6c",
+        "payloadSha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872",
+        "processId": 14452,
+        "threadId": 14524,
+        "payloadRechecks": 14,
+        "routeRechecks": 15,
+        "restorations": 7,
+        "stops": [
+          "0x2a6",
+          "0x20000985",
+          "0x2a8",
+          "0x2b7",
+          "0x2bc",
+          "0x2c3",
+          "0x2c5",
+          "0x2c7",
+          "0x2cd",
+          "0x331",
+          "0x34a",
+          "0x20000985",
+          "0x34c"
+        ],
+        "sharedTarget": "0x20000985",
+        "firstStack": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c"
+        ],
+        "firstReturnEax": "0x0000008c",
+        "comparison": {
+          "eax": "0x0000008c",
+          "edx": "0xfffffffc"
+        },
+        "secondStack": [
+          "0x203a3fcf",
+          "0x202f416f",
+          "0x0000008c"
+        ],
+        "local44AtSecondSource": "0x0000008c",
+        "secondReturnEax": "0x20000985"
+      }
+    },
+    {
+      "id": "sstore-slots5678-20261211-224325-1a5dba34",
+      "mode": "screen-unit-seed-5678",
+      "outcome": "second-return",
+      "sourceBinding": {
+        "artifacts": {
+          "triplet": {
+            "path": "research/extracted/local-oracle/screen-store-slots-triplet-v2-logs/sstore-slots5678-20261211-224325-1a5dba34/source-bound-triplet-summary.json",
+            "sha256": "92ce4ac0aa5142a4f028c6d44e1b59045dc73588a5bcb799f362c354ac179193"
+          },
+          "report": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/capture/screen-store-call-return-no-tf-v3.json",
+            "sha256": "544b3dd99a8345451ee37a324fd3459c5b14b9bc463df78a0f34d7c538d957a4"
+          },
+          "request": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/pre-scene-probe-request.json",
+            "sha256": "9784ce1e638058e036d2dbb3ddb9f2c5e030e200bddebbeab1696cc100c350e8"
+          },
+          "ready": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/native-code/function-object-metadata.txt",
+            "sha256": "2631f21bb677b635352e3b6b37ea6bf3ad7373400ca65bcd89a9b55c9457b9c3"
+          },
+          "metadata": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/capture/aaron-screen-store-slots-v2.txt",
+            "sha256": "be492bb34392835bc92b959ed6b5a671dc5b90c4c24e36c8f2ed5b8a8341bc23"
+          },
+          "map": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/native-code/mapped/native-code-map.json",
+            "sha256": "db448a5862b66e1f836f11d26b80812a8c20859701eef172bdd9fecb87fb0a1e"
+          },
+          "manifest": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/native-code/manifest.json",
+            "sha256": "92886d42d8e81241d821d419202baa5eeebd74f117882d050cfc267bf98647f6"
+          },
+          "payload": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/native-code/mapped/screen-and-store.native-payload.bin",
+            "sha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872"
+          },
+          "window": {
+            "path": "research/extracted/local-oracle/external-runs/sstore-slots5678-20261211-224325-1a5dba34-observer/native-code/screen-and-store.native-window.bin",
+            "sha256": "38d636f56b905291c0d19afe5ec05bd8084347a7fd95f0978dce1de1d2a06e20"
+          },
+          "reaFunction": {
+            "path": "research/artifacts/rea-tools/screen-store-return-flow-20261027-rea68-a/function/rea-result.json",
+            "sha256": "72a6c018c782c3e0b80e99bbae8abb27350b44210b9c0695a0ab1570778a9a5b"
+          },
+          "staticSubject": {
+            "path": "research/artifacts/rea-tools/screen-store-return-flow-20261015-a/screen-and-store.synthetic.exe",
+            "sha256": "d083595b441640a47ec15cb29cf016729f1db3d89e8f25ffd1ff9fe5fdccb686"
+          }
+        },
+        "sources": {
+          "coordinator": {
+            "path": "research/artifacts/screen-store-slots-triplet-v2.ps1",
+            "sha256": "029d0674952f750fba01b40c0272db294c0d9c9f6274976c0e824e8ed4e49bb8"
+          },
+          "holdoutBuilder": {
+            "path": "research/tools/prepare-screen-store-slots-holdout.mjs",
+            "sha256": "4ef95148e663dd3e1e2190720917b8a4bd4adbdadab9491ba16115ff8105f5d7"
+          },
+          "probeTemplate": {
+            "path": "research/introspection/screen-store-slots-v1.cl",
+            "sha256": "df0737815fbce7d5e498f7e5c9dde8882a3f0ea8531061b2fb6d6e341e624297"
+          },
+          "coordinatorTemplate": {
+            "path": "research/tools/capture-screen-store-call-return-triplet-v3.ps1",
+            "sha256": "bde1ef23e926d960f1e2eb10cf2e251965e7110e8df3f934f8f0cf9f2e84beaa"
+          },
+          "coordinatorBuilder": {
+            "path": "research/tools/prepare-screen-store-slots-triplet.mjs",
+            "sha256": "6b2e0a07ed8d5094494ea3fc8d3e2b32afdb1d1e8460407dce1d5c721cfd64f5"
+          },
+          "runner": {
+            "path": "research/oracle/run-local-scene-state-required-probe.ps1",
+            "sha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542"
+          },
+          "runRootPreparer": {
+            "path": "research/tools/prepare-local-aaron-oracle-run.ps1",
+            "sha256": "838f5eea166e879f05bf4499dc6ed3e5588d2febc8f2281ee6cb215ad248668a"
+          },
+          "passiveProbe": {
+            "path": "research/artifacts/screen-store-slots-v2.cl",
+            "sha256": "88869d7e2177f1fdc0188693a9931aaf99c6da68861861fd470ee9301faabde4"
+          },
+          "nativeCodeReader": {
+            "path": "research/tools/capture-aaron-native-code.ps1",
+            "sha256": "edfa524d691581d1047e8a4b19f4e1fa32a345cb2e20b2124446a5c979d333ef"
+          },
+          "noTfLauncher": {
+            "path": "research/tools/capture-screen-store-call-return-v3.ps1",
+            "sha256": "9597f05d0bfb2fb996dc3d40e5c05e8d00d8c57705699dd20f6cb785639e4871"
+          },
+          "noTfDebuggerHelper": {
+            "path": "research/oracle/AaronScreenStoreCallReturnBreakpointV3.cs",
+            "sha256": "0cdb3fcbf8196dbbee5d2bec7acf8a704acb2cd0db735c9ce48dc654ceb97c0e"
+          },
+          "boundedRouteValidator": {
+            "path": "research/tools/verify-screen-store-bounded-route-v3.ps1",
+            "sha256": "f7713fd0f1e23371f860aa2f2fc5b13b505440909bbf401dae465f7747f3bf72"
+          },
+          "pllMapper": {
+            "path": "research/tools/map-native-code-to-pll.mjs",
+            "sha256": "5e801be689ff5f682360d4c078356966d6ae7c4401f28f84ab1ecc04b36c1e49"
+          },
+          "pllIndexer": {
+            "path": "research/tools/index-allegro-image.mjs",
+            "sha256": "5331b568b50cd9ded6b9e2b229ee83853c383df03bba474322cbb74c6d5f58ee"
+          },
+          "tripletVerifier": {
+            "path": "research/tools/verify-local-aaron-triplet.mjs",
+            "sha256": "14a07b912365da6d01d4a0576039f763a9c04a7373c19abe3a2999234e24ba25"
+          },
+          "sceneParser": {
+            "path": "research/tools/parse-scene-state-report.mjs",
+            "sha256": "b4dbc61fd3ee6424a8e50fcb9c3de470b7d2d69b5a4ba3b7e4548d69d9e305c1"
+          },
+          "delimiterChecker": {
+            "path": "research/tools/check-lisp-delimiters.mjs",
+            "sha256": "51a1687e0546fb92725b3dac377e9d596ba595f6615d66caed87a58c46a8f729"
+          },
+          "scopeChecker": {
+            "path": "research/tools/check-lisp-probe-scope.mjs",
+            "sha256": "f707220d65235f85f4ab8be0b8491b6d0c31eb5ec5859298178f6b25b60c8985"
+          },
+          "registryPatch": {
+            "path": "research/tools/patch-registry-running.ps1",
+            "sha256": "427fbf93dd8031b407ebd5a63693327f980f54beb053a198a11019a194a49ea8"
+          },
+          "licensePatch": {
+            "path": "research/tools/patch-license-user-registry.ps1",
+            "sha256": "4e646208f3e3e86c53becee20ca8ec6fd2c422760c0e2cd874c0e4b49dd41698"
+          },
+          "extractedManifest": {
+            "path": "research/extracted/aaron/manifest.json",
+            "sha256": "dafbb62cc06a8f42c5a5880ecdb0aad730cc1d62da01de667d3664d94c9ec22b"
+          },
+          "extractedAaronExe": {
+            "path": "research/extracted/aaron/application/AARON.exe",
+            "sha256": "348e88f145f47adfa12a83cded6cff56b57d88e9f11d1d3a94fa48f52a19305d"
+          },
+          "extractedAaronPll": {
+            "path": "research/extracted/aaron/application/AARON.pll",
+            "sha256": "7ffc7dc9e3e62b1c5ba3612630b8747778324fa674dac42916be3e90bb96504c"
+          },
+          "staged:planning-call-trace.cl": {
+            "path": "research/introspection/planning-call-trace.cl",
+            "sha256": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6"
+          },
+          "staged:planning-random-seed-common.cl": {
+            "path": "research/oracle/planning-random-seed-common.cl",
+            "sha256": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b"
+          },
+          "staged:scene-state-snapshot.cl": {
+            "path": "research/introspection/scene-state-snapshot.cl",
+            "sha256": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3"
+          },
+          "staged:scene-state-snapshot-seeded-1234.cl": {
+            "path": "research/introspection/scene-state-snapshot-seeded-1234.cl",
+            "sha256": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a"
+          },
+          "staged:scene-state-snapshot-writer-full-seeded-5678.cl": {
+            "path": "research/introspection/scene-state-snapshot-writer-full-seeded-5678.cl",
+            "sha256": "ca6615695a424920945ff6b0c977ff38e11313d02840cc28bf6211b0b0718d04"
+          },
+          "staged:scene-state-snapshot-screen-unit-seeded-5678.cl": {
+            "path": "research/introspection/scene-state-snapshot-screen-unit-seeded-5678.cl",
+            "sha256": "84d8949301c9058a09512a06c75cce8d1054e1ccdf95f1867b2110cac3b5332b"
+          },
+          "staged:aaron-natural-screen-unit-capture.cl": {
+            "path": "research/introspection/natural-screen-unit-capture.cl",
+            "sha256": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a"
+          }
+        },
+        "runs": {
+          "before": {
+            "runId": "sstore-slots5678-20261211-224325-1a5dba34-before",
+            "mode": "screen-unit-seed-5678",
+            "smallImage": false,
+            "preSceneProbeSha256": null,
+            "probeOutputNames": [],
+            "preSceneProbePauseSeconds": 0,
+            "requiredProbeOutputName": "",
+            "requiredProbeOutputSha256": null,
+            "requiredProbeEndMarker": "",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:43:30.7463588+00:00",
+            "finishedAt": "2026-12-11T22:44:50.3210032+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "79f510d40c39d5ea0afaaef7a147771ddde01366b6bd67a2d85302d45753822a",
+            "sceneReportSha256": "43c6d5eaf7ae00116d320ffc57d910fb4bbedd5e52d952ed72308fc1eb1c1daa",
+            "summarySha256": "2327f92d2507480a1427d12b4c21fded6f6cd5a9bea17e6c8ae70cbdc38d76f5",
+            "aa0Header": "768 1080 148"
+          },
+          "observer": {
+            "runId": "sstore-slots5678-20261211-224325-1a5dba34-observer",
+            "mode": "screen-unit-seed-5678",
+            "smallImage": false,
+            "preSceneProbeSha256": "88869d7e2177f1fdc0188693a9931aaf99c6da68861861fd470ee9301faabde4",
+            "probeOutputNames": [
+              "aaron-screen-store-slots-v2.txt"
+            ],
+            "preSceneProbePauseSeconds": 270,
+            "requiredProbeOutputName": "aaron-screen-store-slots-v2.txt",
+            "requiredProbeOutputSha256": "be492bb34392835bc92b959ed6b5a671dc5b90c4c24e36c8f2ed5b8a8341bc23",
+            "requiredProbeEndMarker": "END screen-store-slots-v2",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:44:53.4170065+00:00",
+            "finishedAt": "2026-12-11T22:46:22.9599631+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "79f510d40c39d5ea0afaaef7a147771ddde01366b6bd67a2d85302d45753822a",
+            "sceneReportSha256": "43c6d5eaf7ae00116d320ffc57d910fb4bbedd5e52d952ed72308fc1eb1c1daa",
+            "summarySha256": "cbb1a9b542fb1bb93cf095b93ee5d95190e0096f43c0dc1b54cc7547f411fc5d",
+            "aa0Header": "768 1080 148"
+          },
+          "after": {
+            "runId": "sstore-slots5678-20261211-224325-1a5dba34-after",
+            "mode": "screen-unit-seed-5678",
+            "smallImage": false,
+            "preSceneProbeSha256": null,
+            "probeOutputNames": [],
+            "preSceneProbePauseSeconds": 0,
+            "requiredProbeOutputName": "",
+            "requiredProbeOutputSha256": null,
+            "requiredProbeEndMarker": "",
+            "probeCompletionSatisfied": true,
+            "runnerSha256": "ea40ed24d91e98015d7b55dd26589974c7ba9cd5ac07f448408910c54b2db542",
+            "complete": true,
+            "startedAt": "2026-12-11T22:46:24.9670023+00:00",
+            "finishedAt": "2026-12-11T22:48:27.4014910+00:00",
+            "installerSha256": "8a7717ce66c25540956de5b66a8331b0e904e43bc8bf1b16f8caf87865033a54",
+            "registryPatchSha256": "d44bfa3392692265f5975a08b6ce55dd2c9f1121463e7fa15b874e86d07598e8",
+            "licensePatchSha256": "751930946a82b00f8da4e8316f09a2001c949caf8e30150f8857822b16346bd9",
+            "aa0Sha256": "79f510d40c39d5ea0afaaef7a147771ddde01366b6bd67a2d85302d45753822a",
+            "sceneReportSha256": "43c6d5eaf7ae00116d320ffc57d910fb4bbedd5e52d952ed72308fc1eb1c1daa",
+            "summarySha256": "312d4a807e86e7a9ef77b56ab7db92e24858b0aefe5c99364f3f696f1b26600e",
+            "aa0Header": "768 1080 148"
+          }
+        },
+        "matchedOutputs": {
+          "capture/aa0": "79f510d40c39d5ea0afaaef7a147771ddde01366b6bd67a2d85302d45753822a",
+          "capture/image": "a41fdc0611e054f6b3257f05b0aed2ceb9125668a74ff6464d3919c9e762522f",
+          "capture/image-id": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "capture/aaron-scene-state-snapshot.txt": "43c6d5eaf7ae00116d320ffc57d910fb4bbedd5e52d952ed72308fc1eb1c1daa",
+          "capture/aaron-planning-call-trace.txt": "1596f757fdf737345017a5b5b878bb459ffb1133cda33e699489c8192ea64826",
+          "capture/aaron-random-seed-loaded.txt": "c991a95f4a8284ead1a60c591456bb7d66acd483d41ea33f34b9c82613a77b47",
+          "capture/aaron-writer-full.txt": "c4dc5e6e5c4ec9ff11c3a961c03482500322bdf98d1e910878a3ba4b3e8ef99b",
+          "capture/aaron-screen-units.txt": "7b50848a4aeed77f7af51bf3d98f7fd6812355ff7f97b525d47ea3e3856d4bb3"
+        },
+        "matchedStagedSources": {
+          "planning-call-trace.cl": "55317d147b807c236075a44fd4b6e1321949f36c4fa2e5e11cc17f41661bbea6",
+          "planning-random-seed-common.cl": "a59905e1e5aab24d12645691d98fc463087c04ab467e6cf55b9475e912ee8e8b",
+          "scene-state-snapshot.cl": "42f8e4a4e151047f861af8bd7da085efb9ebde5c72d03c78c32efdc40a28c7e3",
+          "scene-state-snapshot-seeded-1234.cl": "9eeda3d6d9bcddcdaa38f415d1121f7713c976347d9eca400f204ad8342d600a",
+          "scene-state-snapshot-writer-full-seeded-5678.cl": "ca6615695a424920945ff6b0c977ff38e11313d02840cc28bf6211b0b0718d04",
+          "scene-state-snapshot-screen-unit-seeded-5678.cl": "84d8949301c9058a09512a06c75cce8d1054e1ccdf95f1867b2110cac3b5332b",
+          "aaron-natural-screen-unit-capture.cl": "4deb32be37c4d35bb894cfb9053757a6b8ddeb4d39c14e58b827e56adb37f92a"
+        }
+      },
+      "calibration": {
+        "vectorBytes": 172,
+        "first": 18,
+        "values": {
+          "0": "0x00000000",
+          "1": "0x00000004",
+          "2": "0x00000008",
+          "3": "0x0000000c",
+          "27": "0x0000006c",
+          "28": "0x00000070",
+          "29": "0x00000074",
+          "33": "0x00000084",
+          "34": "0x00000088",
+          "35": "0x0000008c",
+          "36": "0x00000090",
+          "1234": "0x00001348",
+          "-1": "0xfffffffc"
+        },
+        "functionWord": "0x2024ff02",
+        "vectorConstantStart": 74,
+        "functionConstantStart": 50,
+        "sampled": 23,
+        "completeWords": 23,
+        "excludedPartialBytes": 0
+      },
+      "loads": [
+        {
+          "index": 16,
+          "name": "COMMON-GRAPHICS-USER::PICK",
+          "displacement": "0x72",
+          "word": "0x2036a967",
+          "load": "0x2a1",
+          "register": "ebx",
+          "matchedAt": [
+            "0x2a6"
+          ]
+        },
+        {
+          "index": 17,
+          "name": "COMMON-GRAPHICS-USER::PREVDEX",
+          "displacement": "0x76",
+          "word": "0x2033c2ef",
+          "load": "0x2ae",
+          "register": "ecx",
+          "matchedAt": [
+            "0x2b7",
+            "0x2c5"
+          ]
+        },
+        {
+          "index": 19,
+          "name": "COMMON-GRAPHICS-USER::AARGB",
+          "displacement": "0x7e",
+          "word": "0x203a3fcf",
+          "load": "0x331",
+          "register": "eax",
+          "matchedAt": [
+            "0x34a"
+          ]
+        },
+        {
+          "index": 20,
+          "name": "KEYWORD::HDEX",
+          "displacement": "0x82",
+          "word": "0x202f416f",
+          "load": "0x334",
+          "register": "edx",
+          "matchedAt": [
+            "0x34a"
+          ]
+        },
+        {
+          "index": 21,
+          "name": "COMMON-GRAPHICS-USER::STORE-IN-FILE",
+          "displacement": "0x86",
+          "word": "0x202ea907",
+          "load": "0x342",
+          "register": "ebx",
+          "matchedAt": [
+            "0x34a"
+          ]
+        },
+        {
+          "index": 22,
+          "name": "COMMON-GRAPHICS-USER::PREP-LINE",
+          "displacement": "0x8a",
+          "word": "0x202eaacf",
+          "load": "0x351",
+          "register": "ebx",
+          "matchedAt": []
+        }
+      ],
+      "instructions": {
+        "0x2a1": "MOV EBX, dword ptr [ESI + 0x72]",
+        "0x2ae": "MOV ECX, dword ptr [ESI + 0x76]",
+        "0x2b1": "MOV EDX, dword ptr [ECX + 0xd]",
+        "0x2c5": "CMP EAX, EDX",
+        "0x2c7": "JZ 0x1fe24dcf",
+        "0x2cd": "JMP 0x1fe24d9d",
+        "0x32f": "JNZ 0x1fe24dcf",
+        "0x331": "MOV EAX, dword ptr [ESI + 0x7e]",
+        "0x334": "MOV EDX, dword ptr [ESI + 0x82]",
+        "0x342": "MOV EBX, dword ptr [ESI + 0x86]",
+        "0x351": "MOV EBX, dword ptr [ESI + 0x8a]"
+      },
+      "native": {
+        "liveEntry": "0x1fe24a6c",
+        "payloadSha256": "1ac15580adf6ea0ead549a875d8d442b25d10fd267fb558d891bd919d46da872",
+        "processId": 1540,
+        "threadId": 13728,
+        "payloadRechecks": 14,
+        "routeRechecks": 15,
+        "restorations": 7,
+        "stops": [
+          "0x2a6",
+          "0x20000985",
+          "0x2a8",
+          "0x2b7",
+          "0x2bc",
+          "0x2c3",
+          "0x2c5",
+          "0x2c7",
+          "0x2cd",
+          "0x331",
+          "0x34a",
+          "0x20000985",
+          "0x34c"
+        ],
+        "sharedTarget": "0x20000985",
+        "firstStack": [
+          "0x00000084",
+          "0x00000088",
+          "0x0000008c"
+        ],
+        "firstReturnEax": "0x0000008c",
+        "comparison": {
+          "eax": "0x0000008c",
+          "edx": "0xfffffffc"
+        },
+        "secondStack": [
+          "0x203a3fcf",
+          "0x202f416f",
+          "0x0000008c"
+        ],
+        "local44AtSecondSource": "0x0000008c",
+        "secondReturnEax": "0x20000985"
+      }
+    }
+  ],
+  "limits": [
+    "Two first-hit routes. The registers match symbol words at dispatch, without identifying either body entry or an ABI.",
+    "Integer words are calibrated only for the listed samples. The PREVDEX cell itself was not sampled.",
+    "Both comparisons were unequal. The two incoming edges at +0x363 are static references only.",
+    "Capture ends before +0x34c executes. Only the wider holdout independently aligns all of slot 22.",
+    "No ordinal connects these events with an individual screen-tape unit."
+  ]
+}

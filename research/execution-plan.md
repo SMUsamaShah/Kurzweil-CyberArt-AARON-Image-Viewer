@@ -1028,9 +1028,15 @@ and both continuation stops. The first return word matched the second call's
 third stack word and local. The JS writer now replays the five measured
 empty intervals as well as the populated ones.
 
-Next, use the entry-seeded REA listing to select the words loaded through
-ESI at displacements `0x72`, `0x76`, `0x7e`, `0x82`, `0x86` and `0x8a`.
-Measure the associated symbols and words in a fresh controlled run. Distinguish
-constant identity, dynamic register values and execution of a named body.
-Check the ordering of `PICK`, the comparison, and writer events without
-assuming a direct Lisp edge or deriving a type from a raw word alone.
+Two controlled captures match the dispatch words for `PICK` and
+`STORE-IN-FILE`. The [JS screen model](introspection/screen-store-dispatch.md)
+predicts 49 colour changes, all 4,205 writer bytes and the following RNG
+previews across 32 intervals from two seeds and two canvas sizes. It needs
+the path, aligned random stream, palette triple and initial previous index.
+The cutoff at 90 remains open. The engine passed 97 tests. This extends an
+existing bounded comparison. Whole-painting parity remains unverified.
+
+Next, characterize `PREFS` at the observed four-argument call shape.
+Compare an original integer draw of 90 with neighbours 89 and 91 using
+restored random states and fresh controls. Keep the V3 and slot capture
+sources frozen. See the [dispatch and schedule evidence](introspection/screen-store-dispatch.md).

@@ -7,7 +7,15 @@ recovered behavior.
 
 ## Where we are
 
-Latest tool-analysis checkpoint: REA 6.8.0 repeated the retained
+Two controlled captures match the dispatch words for `PICK` and
+`STORE-IN-FILE`. The [JS screen model](introspection/screen-store-dispatch.md)
+predicts 49 colour changes, all 4,205 writer bytes and the following RNG
+previews across 32 intervals from two seeds and two canvas sizes. It needs
+the path, aligned random stream, palette triple and initial previous index.
+The cutoff at 90 remains open. The engine passed 97 tests. This extends an
+existing bounded comparison. Whole-painting parity remains unverified.
+
+Earlier tool-analysis checkpoint: REA 6.8.0 repeated the retained
 SCREEN-AND-STORE function and computed-call queries on the same unexecuted
 synthetic PE used by REA 6.4.0. The function body remains 1,216 bytes versus
 the exact 1,224-byte mapped payload; the report contains 72 unresolved
@@ -18,7 +26,7 @@ contracts, 1/5 milestones (20% by count), and zero whole-painting parity.
 See the [static finding](introspection/rea-payload-analysis.md#screen-and-store-return-use-rerun-2026-10-27)
 and [portable evidence](introspection/evidence/screen-and-store-call-return-flow-rea-20261027-v1.json).
 
-Latest native checkpoint: accepted V3 triplet
+Earlier native checkpoint: accepted V3 triplet
 `sstore-v3-20261211-220002-255e8c5a` recorded 13 same-thread stops through
 `+0x34c` before instruction execution. Both `CALL EDI` sites reached raw
 address `0x20000985`, with different EBX values. The first continuation's
@@ -53,11 +61,11 @@ and [portable evidence](introspection/evidence/premium-loop-backedge-prediction-
 | FREE-PATH boundary-matrix comparison | 26 of 30 directly comparable cases match; 4 mismatch; 10 unclassified | Finite source-bound calls only. Eight noncanonical index cases and two signed-zero cases are unclassified; this is not a project completion percentage. |
 | FREE-PATH isolated one-edge stop cases | 10 captured cases; JS matches 4 and differs by one step in 6 | Controlled inputs only. In v8/v9/v11, step-times-wiggle is the only local candidate matching all three original counts; this does not establish a general rule. |
 | Additional original-only bounded observations | `IN-SUB-FRAME`: 2,813 accepted calls in one VALUE=0 stroke; 224 NIL results in a separate 1,400-call scene window | The extra scene window retains 128 false rows but has no per-call frame identity; it applies only to the matched 768×1080 composite-loader setup. |
-| Engine JavaScript surface (`engine/src`) | 32 modules, 70 exported functions, 9 classes, 10 constants | Source/API counts only; they do not measure parity. |
+| Engine JavaScript surface (`engine/src`) | 32 modules, 72 exported functions, 9 classes, 10 constants | Source/API counts only; they do not measure parity. |
 | REA 6.4 static native payload dossiers | 7 distinct payloads | Structured native-code analysis; one payload first seen through a continuation matching the saved stack value at PICK entry is now identified as a SELECT-SUBJECT method. The PICK dossier adds one bounded native branch/data-flow observation. This is not seven recovered behaviors, verified ABIs, or application-wide call graphs. |
 | REA 6.8 SCREEN-AND-STORE compatibility rerun | Same payload analyzed by REA 6.4; function and call-target output compared | Static reports match for the analyzed input, while 6.8 exposes its 72 unresolved call sites. This does not add a distinct payload, caller, ABI, or JS behavior contract. |
-| SCREEN-AND-STORE live call/return and branch | Accepted V3 triplet; 13 same-thread stops through `+0x34c` before instruction | Both calls hit raw target `0x20000985`; no Lisp name, caller, or ABI was identified. |
-| SCREEN-AND-STORE JS writer replay | 24 measured slices; full 94-test suite passed | Eight new seed-1234 768×1080 intervals join 16 earlier slices. Three emit 29 points, five supplied colors, and 147 bytes; five empty intervals emit no bytes despite changing RNG previews. PICK regressions cover 48 earlier choices and following draws. |
+| SCREEN-AND-STORE dispatch | Two seeds, 13 stops each | The two sites match PICK and STORE-IN-FILE symbol words. Named body entry remains open. |
+| SCREEN-AND-STORE JS writer | 32 intervals, 49 changes, 4,205 bytes | Ten overlapping contexts also verify 27 PICK positions and returns, including five controlled substitutions. |
 | Execution-plan milestones fully achieved | 1 of 5 (**20% by milestone count**) | Four milestones remain incomplete or not yet achieved. Milestones differ greatly in size, so 20% is not a time estimate or behavior-coverage score. |
 | Roadmap phases | 1 complete, 1 mostly complete, 7 in progress, 1 later | Ten phases total; phases are not equal-sized. |
 | Whole-painting generator parity | 0 complete results | The generator runs deterministically, but no full painting has passed an original-versus-JS equivalence check. |

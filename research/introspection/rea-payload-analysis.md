@@ -464,3 +464,10 @@ The straight-line block starting at `+0x331` loads EAX and EDX from
 `[ESI+0x7e]` and `[ESI+0x82]`, adds 12 to ESP and pushes the saved local,
 EDX and EAX. Those static instructions agree with the endpoint snapshots.
 The target's Lisp identity remains open.
+
+## SCREEN-AND-STORE comparison bypass, 2026-12-12
+
+REA 6.8.0 with the entry seed returned two references to `0x1fe24dcf`
+(+0x363), from +0x2c7 and +0x32f. Both [slot captures](screen-store-dispatch.md)
+followed the unequal route through +0x331. The same listing supplies the
+ESI displacements for the two measured dispatch symbols.

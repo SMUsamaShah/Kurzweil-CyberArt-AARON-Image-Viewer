@@ -3,7 +3,15 @@
 Updated 2026-12-12 local. This is the compact project snapshot; technical evidence
 and the running investigation history are linked below.
 
-Latest static-analysis checkpoint: REA 6.8.0 reran the retained
+Two controlled captures match the dispatch words for `PICK` and
+`STORE-IN-FILE`. The [JS screen model](research/introspection/screen-store-dispatch.md)
+predicts 49 colour changes, all 4,205 writer bytes and the following RNG
+previews across 32 intervals from two seeds and two canvas sizes. It needs
+the path, aligned random stream, palette triple and initial previous index.
+The cutoff at 90 remains open. The engine passed 97 tests. This extends an
+existing bounded comparison. Whole-painting parity remains unverified.
+
+Earlier static-analysis checkpoint: REA 6.8.0 reran the retained
 SCREEN-AND-STORE function and computed-call queries on the same unexecuted
 synthetic PE as REA 6.4.0. Its 72 indirect-call sites remain unresolved,
 including `CALL EDI` at `0x1fe24d12` and `+0x34a`. The accepted V3 runtime
@@ -12,7 +20,7 @@ static caller/ABI result.
 See the [REA 6.8 finding](research/introspection/rea-payload-analysis.md#rea-68-taken-successor-follow-up-2026-10-27)
 and [portable evidence](research/introspection/evidence/screen-and-store-branch-successor-sstorebranch-v1-20261027.json).
 
-Latest AARON investigation: accepted triplet
+Earlier AARON investigation: accepted triplet
 `sstore-v3-20261211-220002-255e8c5a` recorded 13 ordered same-thread stops
 through `+0x34c`, before its instruction. Both raw EDI hits reached
 `0x20000985` despite different EBX values. The first continuation's EAX
@@ -89,8 +97,8 @@ and [AARON attach-crash evidence](research/introspection/evidence/frida-aaron-in
 | Routines with bounded JS/original comparisons | 31 names / 32 contracts | These are limited, measured behavior slices, not 31 complete function reconstructions. |
 | REA 6.4 static native payload dossiers | 7 distinct payloads | The PICK dossier adds a bounded native branch/data-flow observation. Static dossiers do not add JS behavior contracts or establish recovered ABIs. |
 | REA 6.8 SCREEN-AND-STORE rerun | Same synthetic PE and payload as the retained 6.4 analysis; exact static reports were compared | This is a tool-version compatibility check. Static targets remain unresolved; one separate runtime capture observed `CALL EDI` reach raw address `0x20000985`. The target remains unnamed, and the synthetic PE was not executed. |
-| SCREEN-AND-STORE live call/return and branch | Accepted V3 triplet; 13 ordered same-thread stops through `+0x34c` before instruction | Both `CALL EDI` hits reach raw address `0x20000985`; the latest bounded capture still identifies no Lisp callee, caller, or ABI. |
-| SCREEN-AND-STORE JS writer replay | 24 measured slices; 94-test suite passed | Eight new seed-1234 768×1080 intervals join 16 earlier slices. Three produce 29 points, five supplied colors, and 147 bytes; five empty intervals emit no writer bytes despite changed RNG previews. PICK regressions cover 48 prior choices and following draws. |
+| SCREEN-AND-STORE dispatch | Two seeds, 13 stops each | The two sites match PICK and STORE-IN-FILE symbol words. Named body entry remains open. |
+| SCREEN-AND-STORE JS writer | 32 intervals, 49 changes, 4,205 bytes | Ten overlapping contexts also verify 27 PICK positions and returns, including five controlled substitutions. |
 | PREMIUM indirect CALL destination and internal edge | Three complete 768×1080 source-bound triplets across seed-1234 and seed-5678 scenes captured `[EDI+0x27]=0x20000983`; all recorded a same-thread `JMP [ESI+0x12]` edge to the freshly mapped PICK entry | The outer destination remains anonymous and its Lisp caller is unknown; the captures do not prove a continuous instruction path. `CALL [EDI+0x35f]` at `+0x17` was not hit in any run. Adds no behavior contract. |
 | PREMIUM loop-backedge branch and successor | One source-bound seed-456069 scene observed CF=1 at `0x20000991` and the taken successor at `0x2000099c`, before execution | The bytes `89 44 24 04` match the live profile. This is one bounded native path; the candidate CALL target and direct Lisp caller remain unknown. No behavior contract. |
 | AARON Frida attach attempts | 2 source-bound attempts crashed in the same `frida-agent.dll` before script load | No hook, scene completion, caller result, or after-control; the no-TF native breakpoint route remains usable. |

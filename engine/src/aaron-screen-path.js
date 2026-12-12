@@ -50,3 +50,90 @@ export function emitAaronScreenPath(writer, points, {
   }
   return writer;
 }
+
+/**
+ * Derive the observed screen color events from caller-visible PICK results.
+ *
+ * This adapter is bounded to measured cases for candidate triples
+ * (27,28,29) and (33,34,35). The caller supplies each decision boundary and
+ * selected index. The helper returns only writer color events and the final
+ * previous index; it makes no random choice and models no other native side
+ * effects.
+ */
+export function deriveObservedScreenColors(initialPreviousIndex, picks) {
+  if (!Number.isSafeInteger(initialPreviousIndex) || initialPreviousIndex < -1) {
+    throw new RangeError('initialPreviousIndex must be a safe integer >= -1');
+  }
+  if (!Array.isArray(picks)) {
+    throw new TypeError('picks must be an array of {beforePoint,index} objects');
+  }
+
+  const colorEvents = [];
+  let previousIndex = initialPreviousIndex;
+  let previousBeforePoint = -1;
+
+  for (const pick of picks) {
+    if (!pick || typeof pick !== 'object' || Array.isArray(pick)) {
+      throw new TypeError('picks must contain {beforePoint,index} objects');
+    }
+    if (!Number.isSafeInteger(pick.beforePoint)) {
+      throw new TypeError('beforePoint must be a safe integer');
+    }
+    if (pick.beforePoint < 0) {
+      throw new RangeError('beforePoint must be non-negative');
+    }
+    if (pick.beforePoint < previousBeforePoint) {
+      throw new RangeError('picks must be ordered by beforePoint');
+    }
+    if (!Number.isSafeInteger(pick.index)) {
+      throw new TypeError('PICK index must be a safe integer');
+    }
+    if (pick.index < 0) {
+      throw new RangeError('PICK index must be non-negative');
+    }
+
+    if (pick.index !== previousIndex) {
+      colorEvents.push({ beforePoint: pick.beforePoint, index: pick.index });
+    }
+    previousIndex = pick.index;
+    previousBeforePoint = pick.beforePoint;
+  }
+
+  return { colorEvents, previousIndex };
+}
+
+/**
+ * Candidate schedule for the captured SCREEN-AND-STORE paths. The caller
+ * supplies an aligned Allegro501Random, a palette triple and previous index.
+ * The two observed gate ranges leave a draw of 90 unresolved. Stop instead
+ * of choosing a policy for that case. No half-way products were observed.
+ */
+export function sampleObservedScreenColors(random, pointCount, candidates, previousIndex) {
+  if (!Number.isSafeInteger(pointCount) || pointCount < 0
+      || !Array.isArray(candidates) || candidates.length !== 3
+      || ![27, 33].includes(candidates[0])
+      || candidates[1] !== candidates[0] + 1 || candidates[2] !== candidates[0] + 2) {
+    throw new RangeError('expected a path length and a measured palette triple');
+  }
+  if (!Number.isSafeInteger(previousIndex) || previousIndex < -1) {
+    throw new RangeError('invalid previous index');
+  }
+  const single = { aPrecision: 'single', bPrecision: 'single' };
+  const setup = [[0.25, 0.4], [0.55, 0.75]].map(([a, b]) => ({
+    fraction: random.ranFloat(a, b, single),
+    gate: random.integer(0, 100),
+  }));
+  const positions = new Set(pointCount ? [0] : []);
+  for (const { fraction, gate } of setup) {
+    if (!pointCount || gate > 90) continue;
+    if (gate === 90) throw new RangeError('unresolved screen gate at 90');
+    const product = Math.fround(fraction * pointCount);
+    const position = Math.round(product);
+    if (Math.abs(product - position) === 0.5 || position <= 0 || position >= pointCount) {
+      throw new RangeError('unmeasured screen rounding boundary');
+    }
+    positions.add(position);
+  }
+  const picks = Array.from(positions, beforePoint => ({ beforePoint, index: random.pick(candidates) }));
+  return { setup, picks, ...deriveObservedScreenColors(previousIndex, picks) };
+}
