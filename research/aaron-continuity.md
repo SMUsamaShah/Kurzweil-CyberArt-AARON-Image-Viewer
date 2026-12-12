@@ -15,6 +15,8 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 
 ## Operating constraints
 
+- Use [the isolated launcher](oracle.md#background-runs-while-the-computer-is-in-use)
+  for new local tests so the user can keep using the computer.
 - One owner serializes original runs. Read [oracle.md](oracle.md) including
   absolute `C:\temp` staging and registry access first. Use fresh roots,
   source-bound complete captures and fresh uninstrumented drawing and scene

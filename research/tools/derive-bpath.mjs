@@ -4,8 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { verifyScreen5678 } from './verify-screen-5678.mjs';
 
-const ids = ['before','observer','after'].map(role => 'bpath-71966373-5678-' + role);
-const { lines, probeSourceHash, reportHash, endMarker } = await verifyScreen5678(ids, 'bpath', 'bpath');
+const isolated = process.argv[2] === '--verify-isolated';
+const ids = isolated ? ['isolated-screen-cae8cff8', 'isolated-bpath-dd54f10d-5678-observer',
+  'isolated-bpath-3f13972b-5678-after'] : ['before','observer','after'].map(role => 'bpath-71966373-5678-' + role);
+const { lines, probeSourceHash, reportHash, endMarker } = await verifyScreen5678(ids, 'bpath', 'bpath', { isolated });
 const evidence = 'research/introspection/evidence/';
 const { groups, traces } = JSON.parse(readFileSync(evidence + 'band-path.json'));
 const expected = groups.flatMap(g => g.paths);
@@ -92,6 +94,9 @@ const summaries = calls.map((call, i) => {
 });
 const data = JSON.stringify({ ids, probeSourceHash, reportHash, refs, summaries }, null, 2) + '\n';
 const output = evidence + 'bpath.json';
-if (process.argv[2] === '--verify') assert.equal(readFileSync(output, 'utf8'), data);
+if (isolated) {
+  const original = JSON.parse(readFileSync(output));
+  assert.deepEqual(JSON.parse(data), { ...original, ids });
+} else if (process.argv[2] === '--verify') assert.equal(readFileSync(output, 'utf8'), data);
 else writeFileSync(output, data, { flag: 'wx' });
 console.log(summaries.map(s => s.points));

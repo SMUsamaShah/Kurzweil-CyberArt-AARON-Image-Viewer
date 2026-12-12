@@ -96,6 +96,36 @@ powershell -ExecutionPolicy Bypass -File research\oracle\run-oracle.ps1 `
   -Mode direct-screensaver
 ```
 
+### Background runs while the computer is in use
+
+Use [run-isolated.ps1](oracle/run-isolated.ps1) for new local scene tests.
+It accepts the required-probe runner's arguments. Use a fresh output root
+and one run at a time. The C:\temp and registry requirements below still apply.
+The wrapper verifies the frozen base script, embeds [AaronDesktop.cs](oracle/AaronDesktop.cs)
+and checks the generated script hash before launch. Use LF line endings.
+Pass `-PrepareOnly` to check the script without running AARON.
+
+```powershell
+$id = 'isolated-' + [guid]::NewGuid().ToString('N')
+$root = Join-Path (Get-Location) "research/extracted/local-oracle/external-runs/$id"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File research/oracle/run-isolated.ps1 `
+  -ExtractedRoot research/extracted/aaron -RunId $id -OutputRoot $root `
+  -Mode screen-unit-seed-5678 -RunSeconds 180
+```
+
+This keeps the original screen-saver arguments on a separate Win32 desktop.
+It never switches the interactive desktop or sends input. Hold the desktop
+handle through process startup and painting. The output root has desktop.txt
+instead of redirected stdout/stderr. The application-mode Paint One attempt
+opened a menu but produced no image within 130 seconds.
+
+On December 12, the isolated seed-5678 control pair and BPATH probe matched
+all eight archived outputs, ordinary Lisp sources and the full probe report.
+Recheck locally with `node research/tools/derive-bpath.mjs --verify-isolated`.
+This validates one profile. Keep historical runner hashes separate and
+compare fresh controls for new probes. Do not automatically retry on the
+user's active desktop if isolation fails.
+
 ### Local Windows 10 scene oracle (2026-09-26–27)
 
 The current Windows 10 Pro 22H2 machine runs the original `AARON.exe` from a
