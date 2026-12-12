@@ -1,7 +1,8 @@
 # AARON reverse-engineering plan
 
-This is the project handoff document for the clean-room JavaScript
-reimplementation of the 2001 Kurzweil CyberArt AARON engine. The historical
+This roadmap preserves the scope and earlier milestones of the 2001
+Kurzweil CyberArt AARON JavaScript port. For current work use the
+[handoff](aaron-continuity.md) and [execution plan](execution-plan.md). The historical
 viewer at the repository root remains intact; implementation work belongs in
 `engine/`, and runtime evidence belongs in `research/`.
 
@@ -28,7 +29,9 @@ probe scripts, normalized reports, and clean-room implementations are kept.
 
 ## Phase status
 
-| Phase | Status | What is true now | Exit condition |
+These historical snapshots predate the [current results](../progress-report.md).
+
+| Phase | Status | Evidence at the time | Exit condition |
 |---|---|---|---|
 | 0. Preserve and observe | Complete | Installer provenance, AA samples, safe extraction, isolated Windows oracle, registry/DEP compatibility workarounds, and debug/small-image switches are documented. | Another researcher can reproduce the oracle setup without modifying the source artifact. |
 | 1. AA protocol | Mostly complete | Parser, serializer, renderer, corpus analysis, palettes, outline/paint phases, and compact direction commands are implemented for observed records. | Round-trip and corpus checks cover every observed command and edge case. |
@@ -45,9 +48,9 @@ The honest overall status is: the file format and several low-level primitives
 are strong; the generative core is still early. The project is not close to a
 complete equivalent port until phases 5–8 are recovered.
 
-## Active execution order
+## Earlier execution order
 
-The current function checkpoint is
+An earlier function checkpoint was
 [SUBFORM boundary construction](introspection/subform-boundary.md): PATCH-EDGE
 outlines, LIST-FRAME bounds and a composed fill match all 278 natural cases
 and 85,401,600 complete output-map cell comparisons across two scenes. Both
@@ -68,10 +71,6 @@ selector, count and boundary-helper items in the phase table; the generative
 core remains incomplete.
 
 Follow [the current execution plan](execution-plan.md) for the next work.
-Its first targets are continuous full-stream writer replay, exact brush
-selection, and natural FREE-PATH parity, followed by a complete drawing unit
-and progressively higher-level generation. It defines what information still
-comes from the EXE at each milestone and how to divide work among Luna agents.
 
 ## Historical investigation queue and reference leads
 

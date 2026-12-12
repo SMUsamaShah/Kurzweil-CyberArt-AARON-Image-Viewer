@@ -3,14 +3,11 @@
 This directory records reproducible research toward a clean-room JavaScript
 reimplementation of Kurzweil CyberArt AARON.
 
-The consolidated roadmap, phase status, immediate queue, and model handoff
-policy are in [reverse-engineering-plan.md](reverse-engineering-plan.md).
-The short cross-conversation resumption record is
-[aaron-continuity.md](aaron-continuity.md).
-For the current function, milestone, and whole-painting status counts, see the
-[AARON progress report](progress-report.md). Its 20% figure is only the share
-of execution-plan milestones fully achieved by count; it is not an overall
-behavior-coverage estimate.
+Start with [current results](../progress-report.md) and the
+[active work order](execution-plan.md). The [handoff](aaron-continuity.md)
+collects operating constraints. The [evidence index](progress-report.md)
+explains how to reproduce each comparison. The longer
+[roadmap](reverse-engineering-plan.md) preserves the original scope.
 
 The current [native analysis workflow](native-analysis-workflow.md) combines
 exact PLL byte matching, standalone Ghidra and runtime caller capture. Its first
@@ -155,9 +152,8 @@ stream slice against the complete AA0 command suffix.
 The repeat-verified windowed fixture covers 299 calls across all nine selector
 families used by one controlled painting, with exact original previous-point
 state. See [`stroke-findings.md`](stroke-findings.md).
-The [active execution plan](execution-plan.md) prioritizes continuous whole
-writer replay and then moves the JS drawing boundary upstream, with explicit
-milestones and Luna-agent work packets.
+Complete writer replay is verified for two seeds. The [active plan](execution-plan.md)
+now targets continuous generation across consecutive screen paths.
 
 `tools/patch-registry-running.ps1` is a disposable-oracle diagnostic. It
 requires the exact extracted `registry.dll` hash before applying temporary
