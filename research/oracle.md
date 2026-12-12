@@ -321,6 +321,12 @@ contents and EQ map identities at intermediate boundaries, and serializes
 complete input/output maps once. Use the runner's 600-second limit for this
 large capture, require observer END/completion and fresh control bytes, and
 reject false equality flags until a full intermediate capture explains them.
+The required-probe runner launches AARON in screen-saver mode. Mouse
+movement can interrupt a run. An early KCATexit with code 0, a partial
+image and no complete summary still counts as a failed capture. The log
+alone does not identify the trigger. Preserve the root and retry in a fresh
+one after checking the process and staging area. Leave user input enabled.
+
 An interrupted or timed-out runner may archive partial reports without writing
 `summary.json`; those reports are diagnostics, not completed evidence. See
 [the SUBFORM boundary findings](introspection/subform-boundary.md).

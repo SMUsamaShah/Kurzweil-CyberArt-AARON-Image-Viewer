@@ -9,7 +9,7 @@ import { parseAaFile, serializeAaFile } from '../../engine/src/aa-format.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 import { generateAaron } from '../../engine/src/generator.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
-import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
+import { predictOpenBpath, beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
 import { composeFullAa0 } from './compose-full-aa0.mjs';
 import { deriveScreenUnitEvidence } from './derive-screen-unit-evidence.mjs';
 import { parseWriterFullReport, replayFullWriter } from './replay-full-writer.mjs';
@@ -70,7 +70,7 @@ export function compareSections(original, generated) {
 
 // One initial alignment, one writer, no resynchronization. The gap estimate
 // is deliberately a hypothesis. Stop at the first failed prediction.
-export function checkScreenSequence(seed, candidates, units, terminalPaths = []) {
+export function checkScreenSequence(seed, candidates, units, width) {
   const search = new Allegro501Random(seed);
   const words = Array.from({ length: 4098 }, () => search.nextInt(100));
   const locations = triple => {
@@ -86,7 +86,8 @@ export function checkScreenSequence(seed, candidates, units, terminalPaths = [])
   const random = new Allegro501Random(seed);
   assert(starts[0] > 0);
   for (let i = 1; i < starts[0]; i++) random.nextUint32();
-  let band = beginObservedBand(random), part = 0;
+  let band = beginObservedBand(random);
+  const unpainted = [];
   const writer = new AaronStrokeWriter({ mode: 'small' });
   let previous = -1, matched = 0, bytes = 0, firstDivergence = null;
   for (const unit of units) {
@@ -95,14 +96,11 @@ export function checkScreenSequence(seed, candidates, units, terminalPaths = [])
     let gap = 0;
     if (matched && band.complete) {
       if (units[matched - 1].points.length) {
-        if (terminalPaths[part] === undefined) {
-          firstDivergence = { unit: unit.id, unresolved: 'terminal BPATH geometry' };
-          break;
-        }
-        gap = band.finishUnpainted(terminalPaths[part]).length;
+        const points = predictOpenBpath(random, width);
+        unpainted.push(points);
+        gap = points + 1;
       }
       band = beginObservedBand(random);
-      part++;
       gap++;
     } else if (matched) {
       gap = band.advance(unit.points.length).length;
@@ -127,7 +125,7 @@ export function checkScreenSequence(seed, candidates, units, terminalPaths = [])
     matched++;
     bytes += slice.length;
   }
-  return { matched, bytes, firstDivergence };
+  return { matched, bytes, firstDivergence, unpainted };
 }
 
 export function checkGenerator({ local = false } = {}) {
@@ -152,11 +150,11 @@ export function checkGenerator({ local = false } = {}) {
     }
     paintings.push(result);
   }
-  for (const [seed, base, name] of [
-    [1234, 27, 'screen-units-seed-1234-b'],
-    [5678, 33, 'screen-units-seed-5678-a'],
-    [1234, 33, 'screen-and-store-second-call-sstore-v3-20261212'],
-    [5678, 33, 'screen-color-pick-intervals-20261212'],
+  for (const [seed, base, width, name] of [
+    [1234, 27, 320, 'screen-units-seed-1234-b'],
+    [5678, 33, 320, 'screen-units-seed-5678-a'],
+    [1234, 33, 768, 'screen-and-store-second-call-sstore-v3-20261212'],
+    [5678, 33, 768, 'screen-color-pick-intervals-20261212'],
   ]) {
     const fixture = evidence(name);
     const { source, units } = fixture.screen ?? fixture;
@@ -166,16 +164,9 @@ export function checkGenerator({ local = false } = {}) {
       const { summary, report, tape, image } = capture(source);
       assert.deepEqual(deriveScreenUnitEvidence(report, tape, image, summary).units, units);
     }
-    sequences.push({ run: source.runId, ...checkScreenSequence(seed, [base, base + 1, base + 2], units) });
+    sequences.push({ run: source.runId, ...checkScreenSequence(seed, [base, base + 1, base + 2], units, width) });
   }
-  // Separate diagnostic. This path never appears in the writer tape.
-  const { groups, seed } = evidence('band-path');
-  const { units } = evidence('screen-color-pick-intervals-20261212').screen;
-  const terminal = groups[0].paths.at(-1);
-  assert.equal(terminal.paintedNext, false);
-  const suppliedTerminal = { seed, unpaintedPoints: terminal.points,
-    ...checkScreenSequence(seed, [33, 34, 35], units, [terminal.points]) };
-  return { paintings, sequences, suppliedTerminal };
+  return { paintings, sequences };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

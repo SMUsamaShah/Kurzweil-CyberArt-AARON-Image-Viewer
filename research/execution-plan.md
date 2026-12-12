@@ -9,15 +9,14 @@ also covers normal startup, supported configurations and the viewer.
 ## Next test
 
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
-now passes eight paths for 768×1080 seed 1234 and stops at the first
-nonempty group transition in the other three cases.
+matches all four eight-stroke samples with supplied visible paths.
 
-1. Recover BPATH's stopping rule from its start point, direction, brush
-   and map. Compare a painted path and the 65-point unpainted path after
-   stroke 5 in the larger 5678 sample. Use REA for native control flow.
-2. Predict the unpainted length without supplying it. Check the compact
-   cases independently. Preserve a continuous RNG and writer, with no
-   later preview corrections or seed-specific skips.
+1. Derive PATH-CELL from map, direction and point inputs. Compare against
+   the seven BPATH traversals at 768×1080 seed 5678, including the extra
+   discarded step. Use REA for native control flow.
+2. Check the 11-point early stop and empty paths at 768×1080 seed 1234.
+   Test SAME-CELL and failed advances before extending the model. Reserve
+   an independent seed to distinguish competing width/rounding rules.
 3. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then

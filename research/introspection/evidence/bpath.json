@@ -1,0 +1,77 @@
+{
+  "ids": [
+    "bpath-71966373-5678-before",
+    "bpath-71966373-5678-observer",
+    "bpath-71966373-5678-after"
+  ],
+  "probeSourceHash": "239c559a43d83e0f461d0e3aa6a5fa0f64bfaa740ffcf22bd266be5a9dd5d075",
+  "reportHash": "c19fb426423fc8e522e32deb523ae7d319106ba83b71b26546c7e44462f55f67",
+  "refs": [
+    "REF 0 \"START\"",
+    "REF 1 \"*PIC-WIDE*\"",
+    "REF 2 0.075",
+    "REF 3 0.25",
+    "REF 4 \"RAN\"",
+    "REF 5 \"ROUND_1OP_1RET\"",
+    "REF 6 \"PATH-CELL\"",
+    "REF 7 \"SAME-CELL\""
+  ],
+  "summaries": [
+    {
+      "start": "(:PT 345 651)",
+      "dir": "CW",
+      "points": 68,
+      "paintedNext": true,
+      "discarded": "(:PT 354 594)",
+      "pathHash": "6adae14e172af6f71cc4f6b270c07314dbc169f88579ba81866bb189333c5ffd"
+    },
+    {
+      "start": "(:PT 352 594)",
+      "dir": "CCW",
+      "points": 74,
+      "paintedNext": true,
+      "discarded": "(:PT 340 659)",
+      "pathHash": "0f801140ed7e3628e687d3ca385c3e8b9901d12309ec986c3dcd328f2a8fb062"
+    },
+    {
+      "start": "(:PT 337 658)",
+      "dir": "CW",
+      "points": 68,
+      "paintedNext": true,
+      "discarded": "(:PT 351 598)",
+      "pathHash": "5331cc471edb9e6a2353017b230778bed53aca931239e63c3410be646f4b1327"
+    },
+    {
+      "start": "(:PT 349 599)",
+      "dir": "CCW",
+      "points": 75,
+      "paintedNext": true,
+      "discarded": "(:PT 339 665)",
+      "pathHash": "76c02a391eadfd3559102b77fcdae4fad897f666d08106e90b0a760ae8f95db1"
+    },
+    {
+      "start": "(:PT 336 664)",
+      "dir": "CW",
+      "points": 65,
+      "paintedNext": false,
+      "discarded": "(:PT 348 603)",
+      "pathHash": "c1c75013e3334e0482187bae45904ebbcdcde720813196a106867d71733c3e9d"
+    },
+    {
+      "start": "(:PT 268 651)",
+      "dir": "CCW",
+      "points": 70,
+      "paintedNext": true,
+      "discarded": "(:PT 303 598)",
+      "pathHash": "5addf8159f3a62a3b3e7d04408216b7d76f19f1d488db4a84dcbceebfcf88127"
+    },
+    {
+      "start": "(:PT 305 598)",
+      "dir": "CW",
+      "points": 81,
+      "paintedNext": true,
+      "discarded": "(:PT 277 659)",
+      "pathHash": "358b5ba95cb6c554b26e753ba19840dd10afe01c804f274179fda0f68f83b17e"
+    }
+  ]
+}

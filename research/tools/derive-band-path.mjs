@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { verifyLocalAaronTriplet } from './verify-local-aaron-triplet.mjs';
+import { verifyScreen5678 } from './verify-screen-5678.mjs';
 
 const base = 'research/extracted/local-oracle/external-runs/';
 const evidence = 'research/introspection/evidence/';
@@ -17,26 +17,7 @@ const reference = projection(read(baseline));
 assert.equal(hash('research/oracle/run-local-scene-state-required-probe.ps1'), previous.runner);
 
 async function trace(kind, ids) {
-  const roots = ids.map(id => base + id);
-  const { runs, probeSourceHash, reportHash, sourceHashes, artifactHashes, requiredReport, endMarker } =
-    await verifyLocalAaronTriplet(...roots);
-  assert.equal(probeSourceHash, hash('research/introspection/' + kind + '-path.cl'));
-  assert.equal(requiredReport, 'aaron-band-path.txt');
-  assert.equal(endMarker, 'END band-path');
-  assert.deepEqual(sourceHashes, ref.sourceHashes);
-  for (const [i, { summary: s }] of runs.entries()) {
-    assert.equal(s.runId, ids[i]);
-    assert.equal(s.mode, 'screen-unit-seed-5678');
-    assert.equal(s.runnerSha256, previous.runner);
-    for (const k of ['installerSha256','registryPatchSha256','licensePatchSha256','smallImage'])
-      assert.equal(s[k], runs[0].summary[k]);
-    for (const name of ['aaron-screen-units.txt','aaron-writer-full.txt']) {
-      artifactHashes[name] = hash(roots[i] + '/capture/' + name);
-      assert.equal(artifactHashes[name], ref.artifactHashes[name]);
-    }
-  }
-  assert.deepEqual(artifactHashes, ref.artifactHashes);
-  const lines = read(roots[1] + '/capture/' + requiredReport);
+  const { lines, probeSourceHash, reportHash, endMarker } = await verifyScreen5678(ids, kind + '-path', 'band-path');
   assert.equal(lines.shift(), 'BEGIN band-path');
   const names = [];
   while (lines[0].startsWith('INSTALL ')) names.push(lines.shift().slice(8));

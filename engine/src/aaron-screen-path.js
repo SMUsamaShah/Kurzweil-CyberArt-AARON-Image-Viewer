@@ -168,10 +168,31 @@ export function beginObservedBand(random) {
       if (remaining <= 0) throw new RangeError('end of observed group');
       return build(pointCount);
     },
-    finishUnpainted(pointCount) {
-      if (remaining !== 0 || !(pointCount > 0)) throw new RangeError('expected one nonempty terminal path');
-      return build(pointCount);
-    },
     get complete() { return remaining <= 0; },
   };
+}
+
+/**
+ * Candidate length for BPATH when PATH-CELL continues and SAME-CELL
+ * stays false. A fresh threshold is drawn even on the discarded step.
+ * Neither the comparison at exact halves nor early closure is inferred.
+ */
+export function predictOpenBpath(random, width) {
+  return walkOpenBpath(random, width, () => null).length;
+}
+
+// The supplied PATH-CELL step owns coordinates and map access. Only
+// use this branch when traversal can continue without closing the loop.
+export function walkOpenBpath(random, width, step) {
+  const cells = [];
+  if (![320, 768].includes(width)) throw new RangeError('unmeasured BPATH width');
+  for (let n = 0; n <= width / 4 + 1; n++) {
+    const fraction = random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' });
+    const limit = Math.fround(width * fraction);
+    if (limit % 1 === 0.5) throw new RangeError('unmeasured BPATH rounding tie');
+    const cell = step();
+    if (n > Math.round(limit)) return cells.reverse();
+    cells.push(cell);
+  }
+  throw new RangeError('BPATH draw outside measured range');
 }

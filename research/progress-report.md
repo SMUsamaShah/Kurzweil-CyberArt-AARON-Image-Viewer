@@ -35,12 +35,12 @@ each call individually matches 32 intervals. The continuous test aligns once
 per recording, one draw before the first screen entry, and checks each path's
 bytes, colours and exit preview. It stops at unresolved work.
 
-| Seed and size | Consecutive matches | Matched bytes | First unresolved path |
+| Seed and size | Consecutive matches | Matched bytes | Predicted unpainted length |
 |---|---:|---:|---:|
-| 1234, 320×480 | 4 | 583 | 5 |
-| 5678, 320×480 | 5 | 585 | 6 |
-| 1234, 768×1080 | 8 | 147 | None in sample |
-| 5678, 768×1080 | 5 | 1,153 | 6 |
+| 1234, 320×480 | 8 | 1,081 | 31 |
+| 5678, 320×480 | 8 | 933 | 36 |
+| 1234, 768×1080 | 8 | 147 | No intervening fractional draws |
+| 5678, 768×1080 | 8 | 2,044 | 65 (also directly observed) |
 
 Two new 768×1080 [captures](introspection/evidence/screen-gap.json) place
 both groups inside one DO-BAND per sample. The first RAN(3,8) returns 3
@@ -61,9 +61,20 @@ alternates within each part and N points cost N+1 fractional draws. The
 second part is only observed through screen 8. Nesting alone cannot
 identify direct native callers.
 
-The separate suppliedTerminal check uses the unpainted length and predicts
-all eight strokes (2,044 bytes). Withholding it stops at stroke 6. Changing
-it to 64 breaks the next preview. Geometry and the stopping rule remain open.
+The [BPATH trace](introspection/evidence/bpath.json) matches fresh controls
+and the prior RAN sequence. All 508 steps draw a fraction and call PATH-CELL.
+From step four, SAME-CELL compares the new point to the start and returns
+false throughout. The seven results reverse the successful steps and omit
+the final cell. Run `node research/tools/derive-bpath.mjs --verify` locally
+to compare all 501 returned points using supplied PATH-CELL responses.
+
+The candidate stop rule compares the count already retained with a fresh
+rounded product of width and RAN(0.075,0.25) on every step. Stop when the
+count exceeds the limit. Equality continued at 67 in one trace. Other
+rounding rules remain possible. The checker uses this rule for unpainted
+work after a nonempty final stroke. The compact lengths are predictions
+supported by the next previews. Visible geometry remains supplied, including
+the 11-point path where this rule alone would predict 69.
 
 Run `node research/tools/derive-band-path.mjs --verify` locally. The five
 serialized runs share the middle clean control. Both observers match all
