@@ -12,7 +12,7 @@ It still uses substitute rules for composition, figures, palettes and painting.
 | Recorded paths and local fill values, seed 5678 | 4,235/4,235 stroke-start searches match, including 16,798 individual scans |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Check the early stop and empty paths in the short seed-1234 sample.
+**Next step.** Resolve the short seed-1234 path and four differing map cells.
 Then supply a form and generate its paths, paint the complete scene, and
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.

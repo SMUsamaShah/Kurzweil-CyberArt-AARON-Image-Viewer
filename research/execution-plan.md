@@ -11,9 +11,15 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Check the 11-point early stop and empty paths at 768×1080 seed 1234.
-   Test SAME-CELL and failed advances before extending the model. Reserve
-   an independent seed to distinguish competing width/rounding rules.
+1. Run `node research/tools/check-short-path.mjs` for the offline seed-1234
+   diagnostic. Of 288 retrospective starts on value-1 cells, 192 encounter
+   unsupported neighborhoods. Two clockwise candidates at (98,306), Z 0
+   and 7, reproduce all 11 points and revisit that coordinate at step 12.
+   Reusing the nine-cell mask leaves (98,307..310) at 1 where the next
+   snapshot shows 0. No caller, closure or brush rule follows from this fit.
+   Use the [unrun probe draft](introspection/short-band.cl) with fresh isolated
+   controls to inspect the actual start, SAME-CELL, brush and empty paths.
+   The original launch never started due to two approval timeouts.
 2. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then
