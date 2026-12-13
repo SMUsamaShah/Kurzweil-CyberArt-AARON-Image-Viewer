@@ -92,7 +92,7 @@ for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({mode:'small'});
 const visited = [];
 const fallbacks = [];
-const inputs = { edges, frame, edgeCore:core, followCore:core, followWidth:3, candidates:[33,34,35], previousIndex:-1, count:8 };
+const inputs = { edges, frame, edgeCore:core, followCore:core, followWidth:3, colorDex:33, count:8 };
 const result = paintOpenBand({ ...inputs, maps, writer, random,
   onFallback(start) { fallbacks.push(start); },
   onStep(before,dir,point) {

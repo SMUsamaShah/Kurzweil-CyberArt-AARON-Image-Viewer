@@ -1,3 +1,5 @@
+import { selectAaronBrushFillForm } from './aaron-brush-fill-preparation.js';
+
 /**
  * Emit the measured writer effects from SCREEN-AND-STORE path inputs.
  *
@@ -54,8 +56,7 @@ export function emitAaronScreenPath(writer, points, {
 /**
  * Derive the observed screen color events from caller-visible PICK results.
  *
- * This adapter is bounded to measured cases for candidate triples
- * (27,28,29) and (33,34,35). The caller supplies each decision boundary and
+ * The caller supplies each decision boundary and
  * selected index. The helper returns only writer color events and the final
  * previous index; it makes no random choice and models no other native side
  * effects.
@@ -109,6 +110,19 @@ export function sampleScreenPreference(random, position) {
   return { gate, position: gate <= 90 ? position : -1 };
 }
 
+// Distinct COLORDEX results from the seed-5678 painting.
+const measuredBases = new Set([3,24,27,33,36,42,45,48,51,54,57,88,97,100,103,106,145]);
+
+export function screenFormCandidates(script, cdex, sdex) {
+  const form = selectAaronBrushFillForm(script, cdex, sdex);
+  return screenCandidates(form?.colorDex);
+}
+
+export function screenCandidates(colorDex) {
+  if (!measuredBases.has(colorDex)) throw new RangeError('unmeasured COLORDEX');
+  return [colorDex, colorDex + 1, colorDex + 2];
+}
+
 /**
  * Candidate schedule for the captured SCREEN-AND-STORE paths. The caller
  * supplies an aligned Allegro501Random, a palette triple and previous index.
@@ -117,13 +131,14 @@ export function sampleScreenPreference(random, position) {
 export function sampleObservedScreenColors(random, pointCount, candidates, previousIndex) {
   if (!Number.isSafeInteger(pointCount) || pointCount < 0
       || !Array.isArray(candidates) || candidates.length !== 3
-      || ![27, 33].includes(candidates[0])
+      || !measuredBases.has(candidates[0])
       || candidates[1] !== candidates[0] + 1 || candidates[2] !== candidates[0] + 2) {
     throw new RangeError('expected a path length and a measured palette triple');
   }
   if (!Number.isSafeInteger(previousIndex) || previousIndex < -1) {
     throw new RangeError('invalid previous index');
   }
+  if (pointCount === 1) throw new RangeError('unmeasured singleton RNG schedule');
   const single = { aPrecision: 'single', bPrecision: 'single' };
   const setup = [[0.25, 0.4], [0.55, 0.75]].map(([a, b]) => {
     const fraction = random.ranFloat(a, b, single);

@@ -31,7 +31,7 @@ cannot establish standalone generation.
 
 At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)
 uses one incoming map, two oriented edge paths, frame,
-two brush masks, palette triple, previous index, RNG offset and stroke count.
+two brush masks, an indexed form with assigned colour, RNG offset and stroke count.
 JS derives seven BPATH starts and generates 436 painted points across six strokes plus an unpainted 65-point
 path. Including the two edges, all eight stroke intervals match 2,044 bytes,
 the next RNG preview and the entire 829,440-cell final map.
@@ -80,7 +80,7 @@ point. All eight intervals (147 bytes), five empty strokes, final preview
 and entire final fill map match. The [test](../engine/test/aaron-open-band.test.js)
 now computes all seven post-stroke fallback results and map changes. It
 still supplies two oriented edges, initial map, frame, brush profile,
-palette triple, previous index, stroke count and RNG alignment. Edge
+colour base 33, stroke count and RNG alignment. Edge
 preparation, including the earlier NIL fallback before edge two, is outside
 the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
 
@@ -93,15 +93,42 @@ A value-1 cell with fewer than two value-1 neighbors among eight is cleared
 immediately. Otherwise the search returns that point with Z=4. The four
 rejections at X=98 proceed from Y=310 down to 307.
 
-This is a candidate for the recorded interior cases. SCAN-TOP is referenced
-but its effect outside these inputs remains unknown. Only nine neighbor
-patterns occurred. Portable tests retain local examples. Run
-`node research/tools/derive-new-start.mjs --verify` for full frame checks.
+The [second seed](introspection/evidence/new-start-top.json) adds 120 calls
+across three frames, 34 starts, 86 NIL returns and eight removals. All
+1,864,563 output cells matched. SCAN-TOP started below TY 113 times and
+changed 20 times. It follows the last candidate inspected, including a
+rejected one, and stays unchanged on blank scans. No candidate was above
+the starting SCAN-TOP. The helper rejects that case and frame edges.
+Run `node research/tools/derive-new-start.mjs --verify` with and without
+`--second` to check full frames. Portable tests retain local neighborhoods.
+
+## Form colours at 768×1080, seed 5678
+
+Two [complete traces](introspection/evidence/form-colors.json) share the
+middle control. Each isolated comparison checks the probe, runner, sources
+and all eight reference artifacts. The separate colour tape goes beyond
+the 50,000-call limit on the general writer tape.
+
+Each of 3,697 SCREEN-AND-STORE calls read SCRIPT on MPLAN, CFLIST on
+script[sdex] and COLORDEX on cfList[cdex] twice. EQ checked object identity.
+The first read supplies each of 45 assigned form colours. All repeats agreed.
+Every one of 4,429 PICK calls received the base and its next two indices.
+The 2,090 empty paths and four singletons made no picks. Random consumption
+on singletons is unresolved. PREVDEX started at −1 and carried the last
+choice across forms. The first 256 calls also agree with the second
+NEW-START trace in group totals and previous colour.
+
+Given those picks, suppressing repeats matched all 2,888 AARGB writes by
+screen ordinal and colour. HUE wrote 69 once after screen 507 and twice
+after 1,981 outside those calls. Together the tapes account for all 2,891
+nc commands in order. This leaves the HUE triggers, colour assignment,
+point offsets and full random sequence open. Run
+`node research/tools/derive-form-colors.mjs --verify` locally.
 
 ## Consecutive paths
 
 The [aligned model](introspection/screen-store-dispatch.md) uses recorded
-points, a supplied palette triple and initial previous index −1. Aligning
+points, a supplied colour base and initial previous index −1. Aligning
 each call individually matches 32 intervals. The continuous test aligns once
 per recording, one draw before the first screen entry, and checks each path's
 bytes, colours and exit preview. It stops at unresolved work.

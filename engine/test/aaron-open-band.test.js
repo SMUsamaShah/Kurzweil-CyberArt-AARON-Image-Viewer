@@ -1,5 +1,6 @@
+import { screenFormCandidates } from '../src/aaron-screen-path.js';
 import test from 'node:test';
-import { findNewStart } from '../src/aaron-start.js';
+import { findNewStart, scanNewStart } from '../src/aaron-start.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ test('two edges and one incoming map produce six more strokes and an unpainted w
   for (let i = 0; i < inputs.offset; i++) random.nextUint32();
   const writer = new AaronStrokeWriter({ mode: 'small' });
   let steps = 0;
-  const { paths, strokes, starts } = paintOpenBand({ ...inputs, maps, random, writer, onStep() { steps++; } });
+  const { paths, strokes, starts } = paintOpenBand({ ...inputs, script:read('form-colors').script, maps, random, writer, onStep() { steps++; } });
   assert.equal(steps, 508);
   assert.deepEqual(starts, expectedStarts);
   assert.deepEqual(paths.map(p => hash(JSON.stringify(p.map(([x,y]) => [x,y])))), pathHashes);
@@ -93,8 +94,8 @@ test('seed 1234 closes on equal coordinates with differing Z and emits five empt
   assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),units.at(-1).rngAfter);
 });
 
-test('NEW-START filters the recorded local neighborhoods in order and clears rejected cells', () => {
-  const { samples, counts } = read('new-start');
+for (const name of ['new-start','new-start-top']) test(name + ' filters the recorded local neighborhoods in order and clears rejected cells', () => {
+  const { samples, counts } = read(name);
   let accepted = 0, removed = 0;
   for (const { frame, local, visits, result } of samples) {
     const [lx,rx,ly,ty] = frame;
@@ -120,4 +121,35 @@ test('NEW-START rejects unsupported edge candidates and returns null on a blank 
   maps.fillMap[0] = 1;
   assert.throws(() => findNewStart(maps,[0,3,0,3]), /frame edge/);
   assert.equal(maps.fillMap[0],1);
+});
+
+test('SCAN-TOP tracks the last inspected candidate even on a failed search', () => {
+  const maps = createAaronMaps(6,6);
+  const search = top => scanNewStart(maps,[0,5,0,5],top);
+  assert.deepEqual(search(4),{ start:null, top:4 });
+  maps.fillMap[8] = 1;
+  assert.deepEqual(search(4),{ start:null, top:2 });
+  assert.equal(maps.fillMap[8],0);
+  maps.fillMap[9] = 1;
+  assert.throws(() => search(2), /above SCAN-TOP/);
+  assert.equal(maps.fillMap[9],1);
+});
+
+test('screen palettes follow script and form indices and reject missing colours', () => {
+  const { script, counts } = read('form-colors');
+  assert.deepEqual(screenFormCandidates(script,1,0),[33,34,35]);
+  assert.deepEqual(screenFormCandidates(script,2,0),[24,25,26]);
+  let observed = 0;
+  for (const [s,{cfList}] of script.entries()) {
+    for (const [c,form] of cfList.entries()) {
+      if (!form) assert.throws(() => screenFormCandidates(script,c,s), /COLORDEX/);
+      else {
+        observed++;
+        const base = form.colorDex;
+        assert.deepEqual(screenFormCandidates(script,c,s),[base,base+1,base+2]);
+      }
+    }
+  }
+  assert.equal(observed,counts.forms);
+  assert.equal(observed,45);
 });

@@ -30,11 +30,17 @@ export function findStrokeStart(maps, path, width) {
   return searchStrokeEnd(path, point => scanForStart(read, point, width));
 }
 /**
- * Candidate NEW-START for the observed subframes. In the captured cases
- * scanning down from TY matches every visit. SCAN-TOP may constrain this
- * elsewhere. All tested candidates are interior, so boundary behavior is open.
+ * Candidate NEW-START. The observed top follows the last inspected 1,
+ * even if it was cleared. No captured frame had a 1 above SCAN-TOP.
+ * Preserve the full-frame search until the upper bound is distinguishable.
  */
-export function findNewStart({ width, height, fillMap }, [lx,rx,ly,ty], visit) {
+export function findNewStart(maps, frame, visit) {
+  return scanNewStart(maps, frame, frame[3], visit).start;
+}
+
+export function scanNewStart({ width, height, fillMap }, [lx,rx,ly,ty], top, visit) {
+  if (!Number.isSafeInteger(top) || top < ly || top > ty)
+    throw new RangeError('invalid SCAN-TOP');
   if (![lx,rx,ly,ty].every(Number.isSafeInteger) || lx > rx || ly > ty)
     throw new RangeError('invalid NEW-START frame');
   aaronMapIndex(width,height,lx,ly);
@@ -45,6 +51,8 @@ export function findNewStart({ width, height, fillMap }, [lx,rx,ly,ty], visit) {
       if (fillMap[index] !== 1) continue;
       if (x === lx || x === rx || y === ly || y === ty)
         throw new RangeError('unmeasured NEW-START frame edge');
+      if (y > top) throw new RangeError('unmeasured candidate above SCAN-TOP');
+      top = y;
       let neighbors = 0;
       for (let dx = -1; dx <= 1; dx++) {
         for (let dy = -1; dy <= 1; dy++) {
@@ -53,10 +61,10 @@ export function findNewStart({ width, height, fillMap }, [lx,rx,ly,ty], visit) {
       }
       const isolated = neighbors < 2;
       visit?.(x,y,isolated);
-      if (!isolated) return [x,y,4];
+      if (!isolated) return { start: [x,y,4], top };
       // Later tests see the removal, including on the same column.
       fillMap[index] = 0;
     }
   }
-  return null;
+  return { start: null, top };
 }

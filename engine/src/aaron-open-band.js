@@ -1,5 +1,5 @@
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
-import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from './aaron-screen-path.js';
+import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors, screenCandidates, screenFormCandidates } from './aaron-screen-path.js';
 import { findNewStart, findStrokeStart } from './aaron-start.js';
 import { generateOpenBpath } from './aaron-path-cell.js';
 
@@ -21,8 +21,10 @@ export function nearEndStart(read, [x,y]) {
 
 // Inputs include the incoming map, oriented edges, brush cores and frame.
 // Stop at the requested screen boundary before building the next path.
-export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
+export function paintOpenBand({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
   edges, frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
+  // A standalone band can also start from an already selected form's colour.
+  const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
   const strokes = [], paths = [], starts = [];

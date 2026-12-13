@@ -68,10 +68,10 @@ const random = new Allegro501Random(5678);
 for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({ mode:'small' });
 const inputs = { offset, edges, frame, edgeCore: cores[0], followCore: cores[1],
-  count:8, candidates:[33,34,35], previousIndex:-1 };
+  count:8, cdex:1, sdex:0 };
 const deltas = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
 const actual = [];
-const result = paintOpenBand({ ...inputs, maps, random, writer,
+const result = paintOpenBand({ ...inputs, script:read('form-colors').script, maps, random, writer,
   onStep([x,y,z],dir,next) {
     const ring = deltas.map(([dx,dy]) => maps.fillMap[(x+dx)*maps.height+y+dy]);
     actual.push([[x,y,z],dir,ring,next]);

@@ -9,7 +9,7 @@ import { parseAaFile, serializeAaFile } from '../../engine/src/aa-format.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 import { generateAaron } from '../../engine/src/generator.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
-import { predictOpenBpath, beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
+import { screenCandidates, predictOpenBpath, beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from '../../engine/src/aaron-screen-path.js';
 import { composeFullAa0 } from './compose-full-aa0.mjs';
 import { deriveScreenUnitEvidence } from './derive-screen-unit-evidence.mjs';
 import { parseWriterFullReport, replayFullWriter } from './replay-full-writer.mjs';
@@ -164,7 +164,7 @@ export function checkGenerator({ local = false } = {}) {
       const { summary, report, tape, image } = capture(source);
       assert.deepEqual(deriveScreenUnitEvidence(report, tape, image, summary).units, units);
     }
-    sequences.push({ run: source.runId, ...checkScreenSequence(seed, [base, base + 1, base + 2], units, width) });
+    sequences.push({ run: source.runId, ...checkScreenSequence(seed, screenCandidates(base), units, width) });
   }
   return { paintings, sequences };
 }
