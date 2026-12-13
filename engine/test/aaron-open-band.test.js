@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createAaronMaps } from '../src/aaron-maps.js';
+import { Allegro501Random } from '../src/allegro-random.js';
+import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
+import { paintOpenBand } from '../src/aaron-open-band.js';
+import { nextPathCell } from '../src/aaron-path-cell.js';
+
+const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('two edges and one incoming map produce six more strokes and an unpainted walk', () => {
+  const { width, height, runs, inputs, initialHash, finalHash, pathHashes } = read('paint-band');
+  const maps = createAaronMaps(width, height);
+  let index = 0;
+  for (const [v, length] of runs) {
+    maps.fillMap.fill(v, index, index + length);
+    index += length;
+  }
+  assert.equal(index, width * height);
+  assert.equal(hash(maps.fillMap), initialHash);
+  const random = new Allegro501Random(5678);
+  for (let i = 0; i < inputs.offset; i++) random.nextUint32();
+  const writer = new AaronStrokeWriter({ mode: 'small' });
+  let steps = 0;
+  const { paths, strokes } = paintOpenBand({ ...inputs, maps, random, writer, onStep() { steps++; } });
+  assert.equal(steps, 508);
+  assert.deepEqual(paths.map(p => hash(JSON.stringify(p.map(([x,y]) => [x,y])))), pathHashes);
+  assert.equal(hash(maps.fillMap), finalHash);
+  const { screen: { units } } = read('screen-color-pick-intervals-20261212');
+  assert.equal(strokes.length, units.length);
+  for (const [i, stroke] of strokes.entries()) {
+    assert.deepEqual(stroke.points, units[i].points.map(({ x, y }) => [x, y]));
+    assert.deepEqual(stroke.colorEvents, units[i].colorEvents);
+    assert.equal(hash(stroke.output.replaceAll('\n','\r\n')), units[i].byteSha256);
+  }
+  assert.equal(writer.output.replaceAll('\n','\r\n').length, 2044);
+  assert.deepEqual(Array.from({ length: 3 }, () => random.nextInt(100)), units.at(-1).rngAfter);
+});
+
+test('ambiguous starting priority and stranded searches remain unsupported', () => {
+  const maps = createAaronMaps(3,3);
+  assert.throws(() => nextPathCell(maps, [1,1,0], 'CW'), /continuation/);
+  maps.fillMap[7] = 1;
+  assert.throws(() => nextPathCell(maps, [1,1,0], 'CW'), /neighborhood/);
+  assert.throws(() => nextPathCell(maps, [1,1,0], 'wrong'), /direction/);
+});

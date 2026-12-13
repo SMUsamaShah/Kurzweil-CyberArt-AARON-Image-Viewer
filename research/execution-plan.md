@@ -11,9 +11,9 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Derive PATH-CELL from map, direction and point inputs. Compare against
-   the seven BPATH traversals at 768×1080 seed 5678, including the extra
-   discarded step. Use REA for native control flow.
+1. Recover END-START and any NEW-START calls for seed 5678 at 768×1080.
+   Predict the seven initial (x,y,z) triples from the map, brushes and
+   preceding strokes. Keep the open-band output and final map exact.
 2. Check the 11-point early stop and empty paths at 768×1080 seed 1234.
    Test SAME-CELL and failed advances before extending the model. Reserve
    an independent seed to distinguish competing width/rounding rules.

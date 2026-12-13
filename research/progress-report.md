@@ -27,6 +27,28 @@ uses provisional geometry and scanline painting. Exact replay separately uses
 the original writer inputs and parsed palette. Passing replay tests alone
 cannot establish standalone generation.
 
+## Generating paths from a map
+
+At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)
+uses one incoming map, two oriented edge paths, seven BPATH starts, frame,
+two brush masks, palette triple, previous index, RNG offset and stroke count.
+JS generates 436 painted points across six strokes plus an unpainted 65-point
+path. Including the two edges, all eight stroke intervals match 2,044 bytes,
+the next RNG preview and the entire 829,440-cell final map.
+
+The candidate scans the eight neighbors in the specified direction for
+value 1, skipping 0 and 3. The next Z is the selected direction shifted two
+slots against traversal. At all 508 steps the initial and preceding slots
+were blocked, so their priority remains unresolved. All visited neighborhoods
+and returned triples match, including the discarded steps. This sample does
+not cover closure, stranded paths, off-map access or other fill values.
+
+Run `node research/tools/derive-paint-band.mjs --verify` locally. The
+[fixture](introspection/evidence/paint-band.json) binds two isolated probes
+sharing a clean middle control. Both matched all eight reference outputs
+and ordinary Lisp sources. An incomplete probe assuming three slots on
+every edge point was excluded. The accepted edge capture reads X and Y.
+
 ## Consecutive paths
 
 The [aligned model](introspection/screen-store-dispatch.md) uses recorded
@@ -101,14 +123,14 @@ Incomplete launches were excluded.
 
 ## Count convention
 
-The inventory includes UI routines and accessors. The 33 bounded comparisons
+The inventory includes UI routines and accessors. The 34 bounded comparisons
 count POST-FILL twice for CFORM and SUBFORM. Some are partial adapters,
 and counting names says little about how much code the generator actually uses.
 
-The 32 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
+The 33 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
 `ANGLE-DIF`, `XYDIST`, `LOCK-WIGGLE`, `RAN-HAND`, `HOP-OR-DRAW`, `MOVE-TO`,
 `DRAW-TO`, `VECTOR`, `FILL`, `FREE-PATH`, `INIT-MAPS`, `BRUSH-STROKE`,
 `SELECT-BRUSH`, `SET-MEDIANS`, `GOOD-START`, `FILL-STRATEGY`,
 `WRITE-LIST-TO-FILL-MAP`, `CLEAR-FILL-MAP`, `PATCH-EDGE`, `LIST-FRAME`,
 `SCAN-ROW`, `NEIGHBORS`, `POST-FILL`, `FOOB`, `BUFFER-FEATURE`,
-`IN-SUB-FRAME`, `PICK` and `PREFS`.
+`IN-SUB-FRAME`, `PICK`, `PREFS` and `PATH-CELL`.
