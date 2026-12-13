@@ -1,6 +1,6 @@
 # How close is AARON to running in JavaScript?
 
-**12 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
+**13 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
 The viewer works and the provisional generator makes original AA files.
 It still uses substitute rules for composition, figures, palettes and painting.
 
@@ -8,17 +8,17 @@ It still uses substitute rules for composition, figures, palettes and painting.
 |---|---|
 | Original palette and every writer call | 2/2 complete files match byte for byte, covering 61,273 calls |
 | Recorded visible paths, candidate colours and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |
-| One fill map, two edges, seven starts, frame, brush masks, colours and aligned RNG | JS generates six additional strokes and one unpainted path. All eight strokes match 2,044 bytes and the final map matches at 768×1080, seed 5678 |
+| One fill map, two oriented edges, frame, brush masks, colours and aligned RNG | JS derives seven starts and generates six additional strokes and one unpainted path. All eight strokes match 2,044 bytes and the final map matches at 768×1080, seed 5678 |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Derive the seven starts from the preceding strokes and map.
-Check early stops separately on the short seed-1234 path.
+**Next step.** Trace how AARON searches farther along a stroke when
+there is no nearby start, then check the short seed-1234 path.
 Then supply a form and generate its paths, paint the complete scene, and
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
 One of five milestones is complete. The other four include most of the
-generative work. The 33 routine names with 34 bounded comparisons and the
+generative work. The 34 routine names with 35 bounded comparisons and the
 1,347 inventoried names cannot tell us what fraction of the engine is done.
 
 Run `node research/tools/check-generator.mjs` from the repository root.

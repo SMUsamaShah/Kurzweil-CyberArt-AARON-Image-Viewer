@@ -67,7 +67,7 @@ const offset = read('screen-gap').results.find(r => r.seed === 5678).offset;
 const random = new Allegro501Random(5678);
 for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({ mode:'small' });
-const inputs = { offset, starts, edges, frame, edgeCore: cores[0], followCore: cores[1],
+const inputs = { offset, edges, frame, edgeCore: cores[0], followCore: cores[1],
   count:8, candidates:[33,34,35], previousIndex:-1 };
 const deltas = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
 const actual = [];
@@ -77,6 +77,7 @@ const result = paintOpenBand({ ...inputs, maps, random, writer,
     actual.push([[x,y,z],dir,ring,next]);
   },
 });
+assert.deepEqual(result.starts, starts);
 const original = read('bpath').summaries;
 const pathHashes = [];
 for (let i=0; i<7; i++) {
@@ -121,7 +122,7 @@ for (let i=0; i<before.length;) {
   runs.push([before[i], end-i]);
   i = end;
 }
-const fixture = { bindings, inputs, width: maps.width, height: maps.height, runs,
+const fixture = { bindings, inputs, expectedStarts: starts, width: maps.width, height: maps.height, runs,
   initialHash: hash(before), finalHash: hash(after), pathHashes };
 const file = base + 'paint-band.json';
 const bytes = JSON.stringify(fixture) + '\n';

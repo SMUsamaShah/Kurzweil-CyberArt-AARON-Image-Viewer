@@ -5,14 +5,14 @@ import { readFileSync } from 'node:fs';
 import { createAaronMaps } from '../src/aaron-maps.js';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { paintOpenBand } from '../src/aaron-open-band.js';
+import { paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
 import { nextPathCell } from '../src/aaron-path-cell.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('two edges and one incoming map produce six more strokes and an unpainted walk', () => {
-  const { width, height, runs, inputs, initialHash, finalHash, pathHashes } = read('paint-band');
+  const { width, height, runs, inputs, expectedStarts, initialHash, finalHash, pathHashes } = read('paint-band');
   const maps = createAaronMaps(width, height);
   let index = 0;
   for (const [v, length] of runs) {
@@ -25,8 +25,9 @@ test('two edges and one incoming map produce six more strokes and an unpainted w
   for (let i = 0; i < inputs.offset; i++) random.nextUint32();
   const writer = new AaronStrokeWriter({ mode: 'small' });
   let steps = 0;
-  const { paths, strokes } = paintOpenBand({ ...inputs, maps, random, writer, onStep() { steps++; } });
+  const { paths, strokes, starts } = paintOpenBand({ ...inputs, maps, random, writer, onStep() { steps++; } });
   assert.equal(steps, 508);
+  assert.deepEqual(starts, expectedStarts);
   assert.deepEqual(paths.map(p => hash(JSON.stringify(p.map(([x,y]) => [x,y])))), pathHashes);
   assert.equal(hash(maps.fillMap), finalHash);
   const { screen: { units } } = read('screen-color-pick-intervals-20261212');
@@ -46,4 +47,15 @@ test('ambiguous starting priority and stranded searches remain unsupported', () 
   maps.fillMap[7] = 1;
   assert.throws(() => nextPathCell(maps, [1,1,0], 'CW'), /neighborhood/);
   assert.throws(() => nextPathCell(maps, [1,1,0], 'wrong'), /direction/);
+});
+
+test('near END-START predictions match the distinct measured three-cell ray patterns', () => {
+  const { cases } = read('end-start');
+  for (const [key, expected] of Object.entries(cases)) {
+    const rays = key.split('/');
+    const readCell = (x, y) => Number(rays[x < 0 ? 0 : y < 0 ? 1 : x > 0 ? 2 : 3][Math.abs(x)+Math.abs(y)-1]);
+    assert.deepEqual(nearEndStart(readCell, [0,0]), expected);
+  }
+  assert.throws(() => nearEndStart(() => 0, [0,0]), /unsupported/);
+  assert.throws(() => nearEndStart(() => 1, [0,0]), /unsupported/);
 });
