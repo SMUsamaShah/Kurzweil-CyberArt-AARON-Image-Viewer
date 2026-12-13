@@ -181,9 +181,8 @@ export function predictOpenBpath(random, width) {
   return walkOpenBpath(random, width, () => null).length;
 }
 
-// The supplied PATH-CELL step owns coordinates and map access. Only
-// use this branch when traversal can continue without closing the loop.
-export function walkOpenBpath(random, width, step) {
+// The closing step, like the first step beyond the limit, is discarded.
+export function walkOpenBpath(random, width, step, start = null) {
   const cells = [];
   if (![320, 768].includes(width)) throw new RangeError('unmeasured BPATH width');
   for (let n = 0; n <= width / 4 + 1; n++) {
@@ -191,7 +190,8 @@ export function walkOpenBpath(random, width, step) {
     const limit = Math.fround(width * fraction);
     if (limit % 1 === 0.5) throw new RangeError('unmeasured BPATH rounding tie');
     const cell = step();
-    if (n > Math.round(limit)) return cells.reverse();
+    const closed = start && n >= 3 && cell[0] === start[0] && cell[1] === start[1];
+    if (closed || n > Math.round(limit)) return cells.reverse();
     cells.push(cell);
   }
   throw new RangeError('BPATH draw outside measured range');

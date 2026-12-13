@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Resolve the two candidate starts and four map differences at seed 1234.
+3. Recover NEW-START at seed 1234. The short loop now matches with its effects supplied.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.

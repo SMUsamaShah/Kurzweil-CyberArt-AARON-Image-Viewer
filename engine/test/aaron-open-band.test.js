@@ -59,3 +59,39 @@ test('near END-START predictions match the distinct measured three-cell ray patt
   assert.throws(() => nearEndStart(() => 0, [0,0]), /unsupported/);
   assert.throws(() => nearEndStart(() => 1, [0,0]), /unsupported/);
 });
+
+test('seed 1234 closes on equal coordinates with differing Z and emits five empty paths', () => {
+  const { incoming, initialHash, finalHash, inputs, fallback, clear, steps, offset } = read('short-band');
+  const maps = createAaronMaps(768,1080);
+  let index = 0;
+  for (const [value,n] of incoming) {
+    maps.fillMap.fill(value,index,index+n);
+    index += n;
+  }
+  assert.equal(index, maps.fillMap.length);
+  assert.equal(hash(maps.fillMap), initialHash);
+  const random = new Allegro501Random(1234);
+  for (let i=0; i<offset; i++) random.nextUint32();
+  const writer = new AaronStrokeWriter({ mode:'small' });
+  const visited = [];
+  let calls = 0;
+  const result = paintOpenBand({ ...inputs, maps, random, writer,
+    newStart({fillMap,height}) {
+      const supplied = fallback[calls++];
+      if (supplied) for (const [x,y] of clear) fillMap[x*height+y] = 0;
+      return supplied;
+    },
+    onStep(from,dir,to) { visited.push(to); }
+  });
+  assert.equal(calls,7);
+  assert.deepEqual(visited,steps);
+  assert.deepEqual(result.starts,[[98,306,4]]);
+  assert.deepEqual(visited.at(-1),[98,306,3]);
+  assert.deepEqual(result.paths,[steps.slice(0,-1).reverse()]);
+  assert.deepEqual(result.strokes.map(s => s.points.length),[9,11,0,0,9,0,0,0]);
+  const { screen:{units} } = read('screen-and-store-second-call-sstore-v3-20261212');
+  for (const [i,stroke] of result.strokes.entries())
+    assert.equal(hash(stroke.output.replaceAll('\n','\r\n')),units[i].byteSha256);
+  assert.equal(hash(maps.fillMap),finalHash);
+  assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),units.at(-1).rngAfter);
+});

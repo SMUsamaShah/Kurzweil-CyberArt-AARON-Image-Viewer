@@ -68,6 +68,25 @@ and 19, and the input trace cannot establish the internal read order.
 The portable test covers representative ray combinations. The full trace
 and original paths stay local.
 
+## Short loop and empty strokes
+
+At 768×1080 seed 1234 the [isolated probe](introspection/short-band.cl)
+matched both controls and the eight archived outputs. END-START returned
+NIL after stroke 1. During NEW-START, cells (98,307..310) changed from 1
+to 0. It returned (98,306,4). This invalidates both starting directions
+fitted offline to the earlier map. On clockwise step 12 SAME-CELL accepted
+(98,306,3) against (98,306,4). The returned walk excludes the closing
+point. All eight intervals (147 bytes), five empty strokes, final preview
+and entire final fill map match with the observed fallback supplied.
+
+The [test](../engine/test/aaron-open-band.test.js) supplies two oriented
+edges, incoming map, frame, core mask, palette triple, previous index,
+RNG offset and seven post-stroke NEW-START results including the four
+writes. Edge preparation is outside the model. The trace also records
+one NIL fallback before edge two. The width-three search and coordinate
+closure rule are bounded to the observed inputs. Run
+`node research/tools/derive-short-band.mjs --verify` for the full comparison.
+
 ## Consecutive paths
 
 The [aligned model](introspection/screen-store-dispatch.md) uses recorded

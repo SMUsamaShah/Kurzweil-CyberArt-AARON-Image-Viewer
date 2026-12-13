@@ -19,11 +19,11 @@ export function nearEndStart(read, [x,y]) {
   throw new RangeError('unsupported END-START search');
 }
 
-// Bounded to open, nonempty walks. The caller supplies the incoming map,
+// The caller supplies NEW-START effects for failed searches, the incoming map,
 // ordered edge pieces, brush cores and frame. Stop at
 // the requested screen boundary without drawing the next path in advance.
 export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
-  edges, frame, edgeCore, followCore, count, onStep }) {
+  edges, frame, edgeCore, followCore, count, onStep, followWidth = 5, newStart }) {
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
   const strokes = [], paths = [], starts = [];
@@ -42,9 +42,15 @@ export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
       strokes.push({ points, colorEvents, output: writer.output.slice(offset) });
       if (strokes.length === count) return { strokes, paths, starts, previousIndex };
       direction = direction === 'CW' ? 'CCW' : 'CW';
-      // The measured band switches to the width-five brush before END-START.
-      const start = findStrokeStart(maps, points, 5);
-      if (!start) throw new RangeError('open band requires a continuing path');
+      let start = findStrokeStart(maps, points, followWidth);
+      if (!start) {
+        if (!newStart) throw new RangeError('missing NEW-START result');
+        start = newStart(maps);
+      }
+      if (!start) {
+        points = [];
+        continue;
+      }
       starts.push(start);
       const path = generateOpenBpath(random, maps, start, direction, onStep);
       paths.push(path);
