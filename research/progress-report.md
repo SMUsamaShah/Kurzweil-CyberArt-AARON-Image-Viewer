@@ -30,7 +30,7 @@ cannot establish standalone generation.
 ## Generating paths from a map
 
 At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)
-uses one incoming map, two oriented edge paths, frame,
+uses one incoming map, bottom row 653, frame,
 two brush masks, an indexed form with assigned colour, RNG offset and stroke count.
 JS derives seven BPATH starts and generates 436 painted points across six strokes plus an unpainted 65-point
 path. Including the two edges, all eight stroke intervals match 2,044 bytes,
@@ -79,10 +79,19 @@ fitted offline to the earlier map. On clockwise step 12 SAME-CELL accepted
 point. All eight intervals (147 bytes), five empty strokes, final preview
 and entire final fill map match. The [test](../engine/test/aaron-open-band.test.js)
 now computes all seven post-stroke fallback results and map changes. It
-still supplies two oriented edges, initial map, frame, brush profile,
-colour base 33, stroke count and RNG alignment. Edge
-preparation, including the earlier NIL fallback before edge two, is outside
-the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
+still supplies bottom row 306, initial map, frame, brush profile,
+colour base 33, stroke count and RNG alignment. The earlier NIL fallback
+before edge two remains outside the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
+
+Both tests compute the two oriented paths before painting mutates the map.
+From the supplied bottom row, each successive row has a single narrowing
+run of ones. The right edge steps inward before rising. The left rises
+before moving right, crossing 11 cells marked 3 in seed 5678 and one in
+1234. The final row contributes all but its leftmost point to the right
+edge. The left edge stops one row lower. All 25 + 87 and 9 + 9 points
+match the controlled traces. This reconstruction was fitted to those two
+bands. Neither the bottom row selection nor a general VERTICALISE rule
+has been recovered.
 
 The [NEW-START capture](introspection/evidence/new-start.json) covers the
 first 120 calls of this painting. Both isolated controls matched all eight

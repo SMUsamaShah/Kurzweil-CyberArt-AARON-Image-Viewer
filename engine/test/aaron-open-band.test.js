@@ -7,13 +7,13 @@ import { readFileSync } from 'node:fs';
 import { createAaronMaps } from '../src/aaron-maps.js';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
+import { bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
 import { nextPathCell } from '../src/aaron-path-cell.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('two edges and one incoming map produce six more strokes and an unpainted walk', () => {
+test('one row and an incoming map produce eight strokes and an unpainted walk', () => {
   const { width, height, runs, inputs, expectedStarts, initialHash, finalHash, pathHashes } = read('paint-band');
   const maps = createAaronMaps(width, height);
   let index = 0;
@@ -152,4 +152,14 @@ test('screen palettes follow script and form indices and reject missing colours'
   }
   assert.equal(observed,counts.forms);
   assert.equal(observed,45);
+});
+
+test('edge reconstruction rejects a split row and a truncated top', () => {
+  const maps = createAaronMaps(6,6);
+  const edges = () => bandEdges(maps,[0,5,0,5],1);
+  for (const x of [1,3]) maps.fillMap[x*6+1] = 1;
+  assert.throws(edges,/split band/);
+  maps.fillMap[2*6+1] = 1;
+  for (const x of [2,3]) maps.fillMap.fill(1,x*6+2,x*6+6);
+  assert.throws(edges,/unsupported band top/);
 });

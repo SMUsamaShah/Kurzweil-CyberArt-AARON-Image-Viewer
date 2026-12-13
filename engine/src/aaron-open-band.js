@@ -1,3 +1,4 @@
+import { aaronMapIndex } from './aaron-maps.js';
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
 import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors, screenCandidates, screenFormCandidates } from './aaron-screen-path.js';
 import { findNewStart, findStrokeStart } from './aaron-start.js';
@@ -19,17 +20,58 @@ export function nearEndStart(read, [x,y]) {
   throw new RangeError('unsupported END-START search');
 }
 
-// Inputs include the incoming map, oriented edges, brush cores and frame.
+// Bounded reconstruction for the two observed narrowing caps. The caller
+// supplies the bottom row. Read both paths before any brush mutates the map.
+export function bandEdges({ width, height, fillMap }, [lx,rx,ly,ty], bottom) {
+  aaronMapIndex(width,height,lx,ly);
+  aaronMapIndex(width,height,rx,ty);
+  if (!Number.isInteger(bottom) || bottom < ly || bottom >= ty || lx >= rx)
+    throw new RangeError('invalid band bounds');
+  const rows = [];
+  for (let y = bottom; y <= ty; y++) {
+    let left, right;
+    for (let x = lx; x <= rx; x++) {
+      if (fillMap[x*height+y] !== 1) continue;
+      if (right !== undefined && x !== right + 1) throw new RangeError('split band');
+      left ??= x;
+      right = x;
+    }
+    if (left === undefined) break;
+    const last = rows.at(-1);
+    if (left === lx || right === rx || left === right ||
+        (last && (left < last.left || right > last.right || right < last.right - 1)))
+      throw new RangeError('unsupported band shape');
+    rows.push({ left, right, y });
+  }
+  const top = rows.at(-1);
+  if (rows.length < 2 || top.y === ty || top.right - top.left > 2)
+    throw new RangeError('unsupported band top');
+
+  const ccw = [], cw = [];
+  for (const [i,{ left,right,y }] of rows.entries()) {
+    const next = rows[i+1];
+    // The right side steps inward before rising. The left side rises
+    // first, so the corner can be outside the current row's fill.
+    for (let x = right; x >= (next?.right ?? left+1); x--) ccw.push([x,y]);
+    if (!next) break;
+    const start = cw.at(-1)?.[0] ?? left;
+    const end = Math.max(left,next.left-1);
+    for (let x = start; x <= end; x++) cw.push([x,y]);
+  }
+  return [{ direction:'CCW', points:ccw }, { direction:'CW', points:cw }];
+}
+
+
 // Stop at the requested screen boundary before building the next path.
 export function paintOpenBand({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
-  edges, frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
+  bottom, frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
   // A standalone band can also start from an already selected form's colour.
   const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
+  const edges = bandEdges(maps,frame,bottom);
   const strokes = [], paths = [], starts = [];
   for (const edge of edges) {
-    if (!['CW', 'CCW'].includes(edge.direction)) throw new RangeError('invalid edge direction');
     const { followers } = beginObservedBand(random);
     let points = edge.points, direction = edge.direction;
     for (let i = 0; i <= followers; i++) {

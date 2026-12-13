@@ -11,9 +11,9 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Trace the two oriented edges that seed the matched 768×1080 bands.
-   Compare their order, direction and endpoints with the incoming form and
-   map before replacing either path. Keep both seeds as regression tests.
+1. Check the bottom row selection before DO-BAND. The first two bands now
+   require only row 653 or 306 for their edges. Trace additional bands and
+   test the narrowing-row candidate on unseen shapes before extending it.
 2. Extend the band past eight calls. Check empty and single-point paths
    against RNG previews. Determine how the form receives COLORDEX and what
    triggers the three HUE writes outside SCREEN-AND-STORE.
