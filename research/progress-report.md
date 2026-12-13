@@ -77,15 +77,26 @@ to 0. It returned (98,306,4). This invalidates both starting directions
 fitted offline to the earlier map. On clockwise step 12 SAME-CELL accepted
 (98,306,3) against (98,306,4). The returned walk excludes the closing
 point. All eight intervals (147 bytes), five empty strokes, final preview
-and entire final fill map match with the observed fallback supplied.
+and entire final fill map match. The [test](../engine/test/aaron-open-band.test.js)
+now computes all seven post-stroke fallback results and map changes. It
+still supplies two oriented edges, initial map, frame, brush profile,
+palette triple, previous index, stroke count and RNG alignment. Edge
+preparation, including the earlier NIL fallback before edge two, is outside
+the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
 
-The [test](../engine/test/aaron-open-band.test.js) supplies two oriented
-edges, incoming map, frame, core mask, palette triple, previous index,
-RNG offset and seven post-stroke NEW-START results including the four
-writes. Edge preparation is outside the model. The trace also records
-one NIL fallback before edge two. The width-three search and coordinate
-closure rule are bounded to the observed inputs. Run
-`node research/tools/derive-short-band.mjs --verify` for the full comparison.
+The [NEW-START capture](introspection/evidence/new-start.json) covers the
+first 120 calls of this painting. Both isolated controls matched all eight
+reference outputs. From each incoming frame, JS matched 28 starts, 92 NIL
+returns, all 55 ISOLATED-CELL decisions and 3,240,116 output cell comparisons
+across four frames. It scans rows downward from TY and X upward from LX.
+A value-1 cell with fewer than two value-1 neighbors among eight is cleared
+immediately. Otherwise the search returns that point with Z=4. The four
+rejections at X=98 proceed from Y=310 down to 307.
+
+This is a candidate for the recorded interior cases. SCAN-TOP is referenced
+but its effect outside these inputs remains unknown. Only nine neighbor
+patterns occurred. Portable tests retain local examples. Run
+`node research/tools/derive-new-start.mjs --verify` for full frame checks.
 
 ## Consecutive paths
 
@@ -161,14 +172,15 @@ Incomplete launches were excluded.
 
 ## Count convention
 
-The inventory includes UI routines and accessors. The 36 bounded comparisons
+The inventory includes UI routines and accessors. The 38 bounded comparisons
 count POST-FILL twice for CFORM and SUBFORM. Some are partial adapters,
 and counting names says little about how much code the generator actually uses.
 
-The 35 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
+The 37 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
 `ANGLE-DIF`, `XYDIST`, `LOCK-WIGGLE`, `RAN-HAND`, `HOP-OR-DRAW`, `MOVE-TO`,
 `DRAW-TO`, `VECTOR`, `FILL`, `FREE-PATH`, `INIT-MAPS`, `BRUSH-STROKE`,
 `SELECT-BRUSH`, `SET-MEDIANS`, `GOOD-START`, `FILL-STRATEGY`,
 `WRITE-LIST-TO-FILL-MAP`, `CLEAR-FILL-MAP`, `PATCH-EDGE`, `LIST-FRAME`,
 `SCAN-ROW`, `NEIGHBORS`, `POST-FILL`, `FOOB`, `BUFFER-FEATURE`,
-`IN-SUB-FRAME`, `PICK`, `PREFS`, `PATH-CELL`, `END-START` and `SCAN-FOR-START`.
+`IN-SUB-FRAME`, `PICK`, `PREFS`, `PATH-CELL`, `END-START`, `SCAN-FOR-START`,
+`NEW-START` and `ISOLATED-CELL`.

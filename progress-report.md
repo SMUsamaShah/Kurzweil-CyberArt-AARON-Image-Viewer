@@ -10,16 +10,17 @@ It still uses substitute rules for composition, figures, palettes and painting.
 | Recorded visible paths, candidate colours and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |
 | One fill map, two oriented edges, frame, brush masks, colours and aligned RNG | JS derives seven starts and generates six additional strokes and one unpainted path. All eight strokes match 2,044 bytes and the final map matches at 768×1080, seed 5678 |
 | Recorded paths and local fill values, seed 5678 | 4,235/4,235 stroke-start searches match, including 16,798 individual scans |
-| Two edges, map, frame, brush, colours, aligned RNG and recorded NEW-START effects | Seed 1234 closes an 11-point walk. All eight intervals match 147 bytes and the final map |
+| Two edges, map, frame, brush, colours and aligned RNG | Seed 1234 computes the fallback and closes an 11-point walk. All eight intervals match 147 bytes and the final map |
+| Incoming fill frames, seed 1234 | 120/120 fallback searches and resulting maps match |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Generate the fallback start and its four map changes from the incoming map.
+**Next step.** Check fallback searches on another painting and derive the colour choices from the scene.
 Then supply a form and generate its paths, paint the complete scene, and
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
 One of five milestones is complete. The other four include most of the
-generative work. The 35 routine names with 36 bounded comparisons and the
+generative work. The 37 routine names with 38 bounded comparisons and the
 1,347 inventoried names cannot tell us what fraction of the engine is done.
 
 Run `node research/tools/check-generator.mjs` from the repository root.

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { findNewStart } from '../src/aaron-start.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -61,7 +62,7 @@ test('near END-START predictions match the distinct measured three-cell ray patt
 });
 
 test('seed 1234 closes on equal coordinates with differing Z and emits five empty paths', () => {
-  const { incoming, initialHash, finalHash, inputs, fallback, clear, steps, offset } = read('short-band');
+  const { incoming, initialHash, finalHash, inputs, fallback, steps, offset } = read('short-band');
   const maps = createAaronMaps(768,1080);
   let index = 0;
   for (const [value,n] of incoming) {
@@ -74,16 +75,12 @@ test('seed 1234 closes on equal coordinates with differing Z and emits five empt
   for (let i=0; i<offset; i++) random.nextUint32();
   const writer = new AaronStrokeWriter({ mode:'small' });
   const visited = [];
-  let calls = 0;
+  const calls = [];
   const result = paintOpenBand({ ...inputs, maps, random, writer,
-    newStart({fillMap,height}) {
-      const supplied = fallback[calls++];
-      if (supplied) for (const [x,y] of clear) fillMap[x*height+y] = 0;
-      return supplied;
-    },
+    onFallback(start) { calls.push(start); },
     onStep(from,dir,to) { visited.push(to); }
   });
-  assert.equal(calls,7);
+  assert.deepEqual(calls,fallback);
   assert.deepEqual(visited,steps);
   assert.deepEqual(result.starts,[[98,306,4]]);
   assert.deepEqual(visited.at(-1),[98,306,3]);
@@ -94,4 +91,33 @@ test('seed 1234 closes on equal coordinates with differing Z and emits five empt
     assert.equal(hash(stroke.output.replaceAll('\n','\r\n')),units[i].byteSha256);
   assert.equal(hash(maps.fillMap),finalHash);
   assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),units.at(-1).rngAfter);
+});
+
+test('NEW-START filters the recorded local neighborhoods in order and clears rejected cells', () => {
+  const { samples, counts } = read('new-start');
+  let accepted = 0, removed = 0;
+  for (const { frame, local, visits, result } of samples) {
+    const [lx,rx,ly,ty] = frame;
+    const maps = createAaronMaps(rx-lx+1,ty-ly+1);
+    const index = (x,y) => (x-lx)*maps.height + y-ly;
+    for (const [x,y] of local) maps.fillMap[index(x,y)] = 1;
+    const actual = [];
+    const hit = findNewStart(maps,[0,rx-lx,0,ty-ly],(x,y,skip) => actual.push([x+lx,y+ly,skip]));
+    assert.deepEqual(actual,visits);
+    assert.deepEqual(hit && [hit[0]+lx,hit[1]+ly,hit[2]],result);
+    for (const [x,y,skip] of visits) {
+      assert.equal(maps.fillMap[index(x,y)],skip ? 0 : 1);
+      if (skip) removed++;
+      else accepted++;
+    }
+  }
+  assert.deepEqual([accepted,removed],[counts.hits,counts.cleared]);
+});
+
+test('NEW-START rejects unsupported edge candidates and returns null on a blank frame', () => {
+  const maps = createAaronMaps(4,4);
+  assert.equal(findNewStart(maps,[0,3,0,3]),null);
+  maps.fillMap[0] = 1;
+  assert.throws(() => findNewStart(maps,[0,3,0,3]), /frame edge/);
+  assert.equal(maps.fillMap[0],1);
 });

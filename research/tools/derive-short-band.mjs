@@ -91,27 +91,16 @@ const random = new Allegro501Random(1234);
 for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({mode:'small'});
 const visited = [];
-let index = 0;
+const fallbacks = [];
 const inputs = { edges, frame, edgeCore:core, followCore:core, followWidth:3, candidates:[33,34,35], previousIndex:-1, count:8 };
 const result = paintOpenBand({ ...inputs, maps, writer, random,
-  newStart({fillMap,height}) {
-    const start = fallback[index++];
-    if (start) {
-      const [x,y] = start;
-      for (let j=1; j<=4; j++) {
-        const cell = x*height+y+j;
-        assert.equal(fillMap[cell],1);
-        fillMap[cell] = 0;
-      }
-    }
-    return start;
-  },
+  onFallback(start) { fallbacks.push(start); },
   onStep(before,dir,point) {
     assert.equal(dir,'CW');
     visited.push(point);
   }
 });
-assert.equal(index,7);
+assert.deepEqual(fallbacks,fallback);
 assert.deepEqual(visited,steps);
 assert.deepEqual(result.paths,[returned]);
 assert.deepEqual(result.starts,[fallback[0]]);

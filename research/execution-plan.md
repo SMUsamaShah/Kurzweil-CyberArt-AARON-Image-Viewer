@@ -11,11 +11,9 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Trace NEW-START at 768×1080 seed 1234. Measure how it finds (98,306,4)
-   and clears (98,307..310). Compare its first success and subsequent NIL
-   returns, then remove the supplied fallback from the short band test.
-   The older check-short-path diagnostic searches the pre-NEW-START map
-   and excludes the real initial direction. Keep it as a negative example.
+1. Test NEW-START against an independent painting. Capture SCAN-TOP
+   before and after the search and check cases with different neighbor
+   patterns. Keep the matched short and long bands as regression tests.
 2. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then

@@ -1,6 +1,6 @@
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
 import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from './aaron-screen-path.js';
-import { findStrokeStart } from './aaron-start.js';
+import { findNewStart, findStrokeStart } from './aaron-start.js';
 import { generateOpenBpath } from './aaron-path-cell.js';
 
 // Width-five END-START candidate after painting. Search only the measured
@@ -19,11 +19,10 @@ export function nearEndStart(read, [x,y]) {
   throw new RangeError('unsupported END-START search');
 }
 
-// The caller supplies NEW-START effects for failed searches, the incoming map,
-// ordered edge pieces, brush cores and frame. Stop at
-// the requested screen boundary without drawing the next path in advance.
+// Inputs include the incoming map, oriented edges, brush cores and frame.
+// Stop at the requested screen boundary before building the next path.
 export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
-  edges, frame, edgeCore, followCore, count, onStep, followWidth = 5, newStart }) {
+  edges, frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
   const strokes = [], paths = [], starts = [];
@@ -44,8 +43,8 @@ export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
       direction = direction === 'CW' ? 'CCW' : 'CW';
       let start = findStrokeStart(maps, points, followWidth);
       if (!start) {
-        if (!newStart) throw new RangeError('missing NEW-START result');
-        start = newStart(maps);
+        start = findNewStart(maps, frame);
+        onFallback?.(start);
       }
       if (!start) {
         points = [];

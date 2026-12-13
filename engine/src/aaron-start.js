@@ -29,3 +29,34 @@ export function findStrokeStart(maps, path, width) {
   const read = (x,y) => maps.fillMap[aaronMapIndex(maps.width, maps.height, x, y)];
   return searchStrokeEnd(path, point => scanForStart(read, point, width));
 }
+/**
+ * Candidate NEW-START for the observed subframes. In the captured cases
+ * scanning down from TY matches every visit. SCAN-TOP may constrain this
+ * elsewhere. All tested candidates are interior, so boundary behavior is open.
+ */
+export function findNewStart({ width, height, fillMap }, [lx,rx,ly,ty], visit) {
+  if (![lx,rx,ly,ty].every(Number.isSafeInteger) || lx > rx || ly > ty)
+    throw new RangeError('invalid NEW-START frame');
+  aaronMapIndex(width,height,lx,ly);
+  aaronMapIndex(width,height,rx,ty);
+  for (let y = ty; y >= ly; y--) {
+    for (let x = lx; x <= rx; x++) {
+      const index = x * height + y;
+      if (fillMap[index] !== 1) continue;
+      if (x === lx || x === rx || y === ly || y === ty)
+        throw new RangeError('unmeasured NEW-START frame edge');
+      let neighbors = 0;
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          if ((dx || dy) && fillMap[index + dx * height + dy] === 1) neighbors++;
+        }
+      }
+      const isolated = neighbors < 2;
+      visit?.(x,y,isolated);
+      if (!isolated) return [x,y,4];
+      // Later tests see the removal, including on the same column.
+      fillMap[index] = 0;
+    }
+  }
+  return null;
+}
