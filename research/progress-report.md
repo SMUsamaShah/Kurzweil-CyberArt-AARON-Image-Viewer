@@ -49,17 +49,24 @@ sharing a clean middle control. Both matched all eight reference outputs
 and ordinary Lisp sources. An incomplete probe assuming three slots on
 every edge point was excluded. The accepted edge capture reads X and Y.
 
-The [END-START probe](introspection/evidence/end-start.json) matched the
-fresh isolated controls on all eight outputs. Of 4,235 calls, 2,090 had an
-empty path and returned NIL. Among 412 nonempty width-five calls, a local
-rule predicted 177 starts across 35 distinct three-cell ray patterns,
-including all seven used here. Search the four cardinal rays from the head
-for the nearest 1 at distance two or three. The observed adjacent ties
-prefer negative Y, then negative X or positive X, then positive Y. Z points
-back toward the head. Other priorities remain open. The rule declines
-the remaining 235 cases (62 starts and 173 NIL) and the analysis excludes
-1,733 nonempty calls at other widths. This is an in-sample comparison.
-Run `node research/tools/derive-end-start.mjs --verify` locally.
+The [scan capture](introspection/evidence/scan-start.json) extends the
+[head-only comparison](introspection/evidence/end-start.json). JS matches
+all 4,235 END-START calls and 16,798 nested SCAN-FOR-START results across
+six brush widths, given original paths and local fill values. There were
+785 first-point successes, 130 later successes, 1,230 exhausted searches
+and 2,090 empty paths. All 412 nonempty width-five cases match, including
+the 235 outside the earlier rule. Fresh isolated controls matched all eight
+reference outputs. Run `node research/tools/derive-scan-start.mjs --verify`
+locally to recheck each attempt and the earlier independent return log.
+
+The [candidate](../engine/src/aaron-start.js) tries path indices 0, 3, 6,
+and so on while a successor exists. It accepts a center marked 1, otherwise
+searches negative Y, negative X, positive X and positive Y, up to width
+minus two cells per direction. Earlier directions can beat nearer hits.
+This fits one painting. The exact limit remains ambiguous for widths 17
+and 19, and the input trace cannot establish the internal read order.
+The portable test covers representative ray combinations. The full trace
+and original paths stay local.
 
 ## Consecutive paths
 
@@ -135,14 +142,14 @@ Incomplete launches were excluded.
 
 ## Count convention
 
-The inventory includes UI routines and accessors. The 35 bounded comparisons
+The inventory includes UI routines and accessors. The 36 bounded comparisons
 count POST-FILL twice for CFORM and SUBFORM. Some are partial adapters,
 and counting names says little about how much code the generator actually uses.
 
-The 34 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
+The 35 compared routine names are `RANDOM`, `RAN`, `ANGLE-RANGE`, `NORM-A`,
 `ANGLE-DIF`, `XYDIST`, `LOCK-WIGGLE`, `RAN-HAND`, `HOP-OR-DRAW`, `MOVE-TO`,
 `DRAW-TO`, `VECTOR`, `FILL`, `FREE-PATH`, `INIT-MAPS`, `BRUSH-STROKE`,
 `SELECT-BRUSH`, `SET-MEDIANS`, `GOOD-START`, `FILL-STRATEGY`,
 `WRITE-LIST-TO-FILL-MAP`, `CLEAR-FILL-MAP`, `PATCH-EDGE`, `LIST-FRAME`,
 `SCAN-ROW`, `NEIGHBORS`, `POST-FILL`, `FOOB`, `BUFFER-FEATURE`,
-`IN-SUB-FRAME`, `PICK`, `PREFS`, `PATH-CELL` and `END-START`.
+`IN-SUB-FRAME`, `PICK`, `PREFS`, `PATH-CELL`, `END-START` and `SCAN-FOR-START`.

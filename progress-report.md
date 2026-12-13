@@ -9,16 +9,16 @@ It still uses substitute rules for composition, figures, palettes and painting.
 | Original palette and every writer call | 2/2 complete files match byte for byte, covering 61,273 calls |
 | Recorded visible paths, candidate colours and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |
 | One fill map, two oriented edges, frame, brush masks, colours and aligned RNG | JS derives seven starts and generates six additional strokes and one unpainted path. All eight strokes match 2,044 bytes and the final map matches at 768×1080, seed 5678 |
+| Recorded paths and local fill values, seed 5678 | 4,235/4,235 stroke-start searches match, including 16,798 individual scans |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Trace how AARON searches farther along a stroke when
-there is no nearby start, then check the short seed-1234 path.
+**Next step.** Check the early stop and empty paths in the short seed-1234 sample.
 Then supply a form and generate its paths, paint the complete scene, and
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
 One of five milestones is complete. The other four include most of the
-generative work. The 34 routine names with 35 bounded comparisons and the
+generative work. The 35 routine names with 36 bounded comparisons and the
 1,347 inventoried names cannot tell us what fraction of the engine is done.
 
 Run `node research/tools/check-generator.mjs` from the repository root.

@@ -11,14 +11,10 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Trace SCAN-FOR-START inside END-START on the isolated desktop. Begin
-   with calls 10 through 12 of seed 5678 (near, distant, NIL). Determine
-   which later path points are tried, and check the 235 unresolved
-   nonempty width-five cases without changing the seven matched starts.
-2. Check the 11-point early stop and empty paths at 768×1080 seed 1234.
+1. Check the 11-point early stop and empty paths at 768×1080 seed 1234.
    Test SAME-CELL and failed advances before extending the model. Reserve
    an independent seed to distinguish competing width/rounding rules.
-3. Remove the supplied palette triple and initial previous index. Check the
+2. Remove the supplied palette triple and initial previous index. Check the
    actual COLORDEX lookup and PREVDEX lifecycle against the
    [screen observations](introspection/screen-store-dispatch.md). Then
    generate the path from form and map inputs and compare the updated map.

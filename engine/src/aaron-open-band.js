@@ -1,6 +1,6 @@
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
 import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors } from './aaron-screen-path.js';
-import { aaronMapIndex } from './aaron-maps.js';
+import { findStrokeStart } from './aaron-start.js';
 import { generateOpenBpath } from './aaron-path-cell.js';
 
 // Width-five END-START candidate after painting. Search only the measured
@@ -42,8 +42,9 @@ export function paintOpenBand({ maps, random, writer, candidates, previousIndex,
       strokes.push({ points, colorEvents, output: writer.output.slice(offset) });
       if (strokes.length === count) return { strokes, paths, starts, previousIndex };
       direction = direction === 'CW' ? 'CCW' : 'CW';
-      const start = nearEndStart((x,y) =>
-        maps.fillMap[aaronMapIndex(maps.width, maps.height, x, y)], points[0]);
+      // The measured band switches to the width-five brush before END-START.
+      const start = findStrokeStart(maps, points, 5);
+      if (!start) throw new RangeError('open band requires a continuing path');
       starts.push(start);
       const path = generateOpenBpath(random, maps, start, direction, onStep);
       paths.push(path);
