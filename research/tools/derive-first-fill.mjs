@@ -8,20 +8,21 @@ import { getAaronBrushProfile } from '../../engine/src/aaron-brushes.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 
-const wide = process.argv.includes('--wide');
+const second = process.argv.includes('--second');
+const wide = second || process.argv.includes('--wide');
 const seed = wide ? 5678 : 1234;
-const kind = wide ? 'first-fill-wide' : 'first-fill';
-const ids = ['before','observer','after'].map(role=>(wide ? 'fill-c714a1d2-5678-' : 'fill-b30873aa-1234-')+role);
+const kind = second ? 'second-fill-wide' : wide ? 'first-fill-wide' : 'first-fill';
+const ids = second ? ['fill-c714a1d2-5678-after','fill-8601bae3-5678-observer','fill-8601bae3-5678-after'] : ['before','observer','after'].map(role=>(wide ? 'fill-c714a1d2-5678-' : 'fill-b30873aa-1234-')+role);
 const {lines,probeSourceHash,reportHash,endMarker} =
   await verifyScreenSeed(seed,ids,kind,kind,{isolated:true});
 const image = readFileSync('research/extracted/local-oracle/external-runs/'+ids[1]+'/capture/image');
 const base = 'research/introspection/evidence/';
 const read = name => JSON.parse(readFileSync(base+name+'.json'));
 const fixture = read(wide ? 'paint-band' : 'short-band');
-const {inputs,initialHash} = fixture;
+const {inputs} = fixture;
 const offset = wide ? inputs.offset : fixture.offset;
 const incoming = wide ? fixture.runs : fixture.incoming;
-const {frame,low,brush,n,start} = read('band-rows').find(r=>r.seed === seed).rows[0];
+const {frame,low,brush,n,start,last:lowRow} = read('band-rows').find(r=>r.seed === seed).rows[second ? 1 : 0];
 const hash = data => createHash('sha256').update(data).digest('hex');
 const parse = text => JSON.parse('['+text.replaceAll('NIL','null').replaceAll('(','[')
   .replaceAll(')',']').replaceAll(' ',',')+']');
@@ -30,7 +31,7 @@ function decode(line,tag) {
   const prefix = 'MAP '+tag+' (768 1080) ';
   assert(line.startsWith(prefix));
   const [runs] = parse(line.slice(prefix.length));
-  if (tag === 'BEFORE') assert.deepEqual(runs,incoming);
+  if (!second && tag === 'BEFORE') assert.deepEqual(runs,incoming);
   const data = new Uint8Array(maps.fillMap.length);
   let cursor = 0;
   for (const [v,len] of runs) {
@@ -45,8 +46,9 @@ assert.deepEqual(lines.splice(0,2),['BEGIN '+kind,'READY']);
 assert.equal(lines.pop(),endMarker);
 const footer = lines.pop();
 const events = lines.length-2-lines.filter(line=>line.startsWith('STROKE ')).length;
-maps.fillMap.set(decode(lines.shift(),'BEFORE'));
-assert.equal(hash(maps.fillMap),initialHash);
+const before = decode(lines.shift(),'BEFORE');
+const initialHash = hash(before);
+if (!second) assert.equal(initialHash,fixture.initialHash);
 const after = decode(lines.pop(),'AFTER');
 const preview = rng => {
   const copy = rng.clone();
@@ -74,11 +76,41 @@ const random = new CheckedRandom(seed);
 for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({mode:'small'});
 const options = {frame,formBottom:low,brushWidth:brush,colorDex:wide ? read('form-colors').script[inputs.sdex].cfList[inputs.cdex].colorDex : inputs.colorDex};
+const transition = {};
+if (second) {
+  const first = read('first-fill-wide');
+  let cursor = 0;
+  for (const [v,count] of incoming) {
+    maps.fillMap.fill(v,cursor,cursor+count);
+    cursor += count;
+  }
+  assert.equal(hash(maps.fillMap),first.initialHash);
+  const prior = paintObservedFill({...first.options,maps,random,writer});
+  assert.equal(hash(maps.fillMap),first.finalHash);
+  assert.deepEqual(preview(random),first.exit);
+  assert.equal(prior.previousIndex,first.previous);
+  options.previousIndex = prior.previousIndex;
+  draws.length = 0;
+  // Only the map changes are supplied between the two calls.
+  const changes = [];
+  for (let i=0; i<before.length; i++) {
+    if (maps.fillMap[i] === before[i]) continue;
+    const last = changes.at(-1);
+    if (last && last[0]+last[1] === i && last[2] === before[i]) last[1]++;
+    else changes.push([i,1,before[i]]);
+  }
+  assert.equal(changes.reduce((n,[,len])=>n+len,0),9181);
+  transition.changes = changes;
+  writer.brush(brush);
+  transition.from = first.begin;
+  assert.equal(writer.output.replaceAll('\n','\r\n').length,first.bytes+6);
+}
+maps.fillMap.set(before);
 const result = paintObservedFill({...options,maps,random,writer,onSearch:(...args)=>searches.push(args)});
 assert.equal(result.bandCount,n);
 assert.equal(hash(maps.fillMap),hash(after));
 const stack = [], lengths = [], back = [];
-let position, begin, previous = -1, draw = 0, stroke = 0, search = 0, bands = 0;
+let position, begin, previous = options.previousIndex ?? -1, draw = 0, stroke = 0, search = 0, bands = 0;
 let walk = 0, direction;
 const encoded = text => Buffer.from(text.replaceAll('\n','\r\n'));
 while (lines.length) {
@@ -149,14 +181,18 @@ assert.deepEqual(stack,[]);
 assert.equal(walk,result.paths.length);
 assert.deepEqual([draw,stroke,search,bands,previous],[draws.length,result.strokes.length,searches.length,n,result.previousIndex]);
 assert.equal(footer,'COMPLETE '+stroke+' '+events+' NIL T T');
-assert.deepEqual([draw,stroke,search],wide ? [2518,70,138] : [101,19,46]);
-const lowRow = start-n*Math.round((frame[3]-frame[2])/5);
+assert.deepEqual([draw,stroke,search],second ? [2508,58,107] : wide ? [2518,70,138] : [101,19,46]);
 assert.deepEqual(back,[[lowRow,1,0,'YELLOW'],[lowRow,1,0,'GREEN']]);
 const bytes = image.subarray(begin,position);
-assert.deepEqual(encoded(writer.output),bytes);
-const summary = {ids,probeSourceHash,reportHash,options,offset,initialHash,finalHash:hash(after),
+const combined = image.subarray(transition.from ?? begin,position);
+assert.deepEqual(encoded(writer.output),combined);
+if (second) {
+  transition.combinedHash = hash(combined);
+  transition.combinedBytes = combined.length;
+}
+const summary = {...transition,ids,probeSourceHash,reportHash,options,offset,initialHash,finalHash:hash(after),
   begin,bytes:bytes.length,outputHash:hash(bytes),lengths,previous,draw,search,bands,exit:preview(random)};
 const file = base+kind+'.json', text = JSON.stringify(summary)+'\n';
 if (process.argv.includes('--verify')) assert.equal(readFileSync(file,'utf8'),text);
 else if (process.argv.includes('--write')) writeFileSync(file,text,{flag:'wx'});
-console.log(summary);
+console.log(kind,{begin,bytes:bytes.length,draw,stroke,search,bands,previous,exit:summary.exit});

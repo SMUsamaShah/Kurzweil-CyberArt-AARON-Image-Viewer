@@ -153,6 +153,9 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
     if (position <= 0 || position >= pointCount) {
       throw new RangeError('unmeasured screen rounding boundary');
     }
+    // At length three the first cut rounds to 1. In the observed
+    // [1,-1] case only the initial PICK occurred (seed 5678, call 90).
+    if (pointCount === 3 && position === 1 && setup[1].position === -1) continue;
     positions.add(position);
   }
   const picks = Array.from(positions, beforePoint => ({ beforePoint, index: random.pick(candidates) }));

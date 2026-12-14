@@ -11,10 +11,10 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Connect the first two seed 5678 fills. Check the second map, brush
-   command and the three-point colour decision on screen call 90.
-   Run `node research/tools/derive-first-fill.mjs --verify` with and without
-   `--wide` for the two complete first fills.
+1. Trace the map transition between the first two seed 5678 fills.
+   Explain the 1,152 changed cells in the previous subframe and 8,029 in
+   the next. Verify with `node research/tools/derive-first-fill.mjs --verify`
+   in default, `--wide` and `--second` modes.
 2. Check empty and single-point paths against RNG previews. Determine how
    the form receives COLORDEX and what triggers HUE outside the screen calls.
 

@@ -59,6 +59,22 @@ Both BACK-FILL passes return NIL. The green pass uses width three and
 PREVDEX remains 34. The next preview is 25, 71, 29.
 Run `node research/tools/derive-first-fill.mjs --wide --verify` locally.
 
+## Two successive fills of one form
+
+The [second seed-5678 fill](introspection/evidence/second-fill-wide.json)
+uses the same writer, colour state and random stream. A six-byte brush
+command separates the calls. The second contributes 58 strokes, 2,230
+points and 9,221 bytes. Its 2,508 draws include one PICK at screen 90.
+For that three-point path the gates are 35 and 91. The first rounded
+position is 1 and the second is disabled. Only the initial pick occurs.
+That case is explicitly bounded pending more short-path traces.
+
+The combined test checks 17,433 consecutive bytes from offset 54,013.
+It supplies 9,181 intervening cell changes. Of these, 1,152 occur in
+the old subframe and 8,029 in the new one. Map preparation, brush
+selection and the scene colour assignment remain inputs. Verify locally
+with `node research/tools/derive-first-fill.mjs --second --verify`.
+
 ## Generating paths from a map
 
 At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)

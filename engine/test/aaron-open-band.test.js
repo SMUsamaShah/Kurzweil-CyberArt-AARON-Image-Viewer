@@ -268,3 +268,33 @@ for (const seed of [1234,5678]) test('complete first fill without a stroke limit
   assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),f.exit);
   assert.throws(()=>paintObservedFill({...f.options,brushWidth:7}),/width three/);
 });
+
+test('seed 5678 carries writer, random and colour state across the first two fills', () => {
+  const first = read('first-fill-wide'), second = read('second-fill-wide');
+  const maps = createAaronMaps(768,1080);
+  let cursor = 0;
+  for (const [v,n] of read('paint-band').runs) {
+    maps.fillMap.fill(v,cursor,cursor+n);
+    cursor += n;
+  }
+  const writer = new AaronStrokeWriter({mode:'small'});
+  const random = new Allegro501Random(5678);
+  for (let i=0; i<first.offset; i++) random.nextUint32();
+  const a = paintObservedFill({...first.options,maps,random,writer});
+  assert.equal(hash(maps.fillMap),first.finalHash);
+  for (const [start,count,value] of second.changes)
+    maps.fillMap.fill(value,start,start+count);
+  assert.equal(hash(maps.fillMap),second.initialHash);
+  writer.brush(second.options.brushWidth);
+  const b = paintObservedFill({...second.options,maps,random,writer,previousIndex:a.previousIndex});
+  assert.equal(b.previousIndex,second.previous);
+  assert.deepEqual(b.strokes.map(s=>s.points.length),second.lengths);
+  assert.deepEqual(b.strokes[19].colorEvents,[{beforePoint:0,index:35}]);
+  assert.equal(b.paths.length,32);
+  assert.equal(b.bandCount,6);
+  assert.equal(hash(maps.fillMap),second.finalHash);
+  const bytes = writer.output.replaceAll('\n','\r\n');
+  assert.equal(bytes.length,17433);
+  assert.equal(hash(bytes),second.combinedHash);
+  assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),second.exit);
+});
