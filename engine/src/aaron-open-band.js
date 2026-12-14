@@ -20,13 +20,56 @@ export function nearEndStart(read, [x,y]) {
   throw new RangeError('unsupported END-START search');
 }
 
-// Bounded reconstruction for the two observed narrowing caps. The caller
-// supplies the bottom row. Read both paths before any brush mutates the map.
+// Each measured PAINT-FILL reuses a fixed stride, even below the frame.
+// The number of requests is separate from their coordinates.
+export function nextBandRow([,,ly,ty], top) {
+  if (![ly,ty,top].every(Number.isSafeInteger) || ty - ly < 3)
+    throw new RangeError('invalid band span');
+  return top - Math.round((ty - ly) / 5);
+}
+
+// The enclosing colour form supplies the stop row, even for subframes.
+// A band starting exactly on the stop row is still processed.
+export function* bandRowPairs(frame, start, formBottom) {
+  if (![start,formBottom].every(Number.isSafeInteger) || formBottom < 0 ||
+      start < formBottom || start > frame[3]) throw new RangeError('invalid form bounds');
+  for (let top = start; top >= formBottom;) {
+    const bottom = nextBandRow(frame,top);
+    yield [top,bottom];
+    top = bottom;
+  }
+}
+
+// Initial band only. Locate the highest unfilled row before either stroke.
+export function firstBandRows({ width, height, fillMap }, frame) {
+  const [lx,rx,ly,ty] = frame;
+  aaronMapIndex(width,height,lx,ly);
+  aaronMapIndex(width,height,rx,ty);
+  for (let y = ty; y >= ly; y--) {
+    for (let x = lx; x <= rx; x++) {
+      if (fillMap[x*height+y] === 1) return [y,nextBandRow(frame,y)];
+    }
+  }
+  throw new RangeError('no unfilled band');
+}
+
+// Candidate for a single contiguous run per row. Both edges use the same
+// incoming map. The join may include a corner outside the value-1 run.
 export function bandEdges({ width, height, fillMap }, [lx,rx,ly,ty], bottom) {
   aaronMapIndex(width,height,lx,ly);
   aaronMapIndex(width,height,rx,ty);
   if (!Number.isInteger(bottom) || bottom < ly || bottom >= ty || lx >= rx)
     throw new RangeError('invalid band bounds');
+  // A split immediately below the band can add a separate horizontal path.
+  if (bottom > ly) {
+    let seen = false, gap = false;
+    for (let x = lx; x <= rx; x++) {
+      if (fillMap[x*height+bottom-1] === 1) {
+        if (gap) throw new RangeError('split band');
+        seen = true;
+      } else if (seen) gap = true;
+    }
+  }
   const rows = [];
   for (let y = bottom; y <= ty; y++) {
     let left, right;
@@ -38,37 +81,45 @@ export function bandEdges({ width, height, fillMap }, [lx,rx,ly,ty], bottom) {
     }
     if (left === undefined) break;
     const last = rows.at(-1);
-    if (left === lx || right === rx || left === right ||
-        (last && (left < last.left || right > last.right || right < last.right - 1)))
+    if (left === lx || right === rx ||
+        (last && (left > last.right || right < last.left || last.left === last.right)))
       throw new RangeError('unsupported band shape');
     rows.push({ left, right, y });
   }
   const top = rows.at(-1);
-  if (rows.length < 2 || top.y === ty || top.right - top.left > 2)
+  if (rows.length < 2 || top.y === ty)
     throw new RangeError('unsupported band top');
 
+  function extend(path, start, end, y) {
+    const step = Math.sign(end - start);
+    for (let x = start; x !== end; x += step) path.push([x,y]);
+    path.push([end,y]);
+  }
   const ccw = [], cw = [];
   for (const [i,{ left,right,y }] of rows.entries()) {
     const next = rows[i+1];
-    // The right side steps inward before rising. The left side rises
-    // first, so the corner can be outside the current row's fill.
-    for (let x = right; x >= (next?.right ?? left+1); x--) ccw.push([x,y]);
+    if (left === right) break;
+    // A one-cell tip is omitted. Stop on the preceding row.
+    let end = left + 1;
+    if (next) end = next.left === next.right
+      ? Math.min(right,next.left + 1) : Math.min(right + 1,next.right);
+    extend(ccw, ccw.at(-1)?.[0] ?? right, end, y);
     if (!next) break;
     const start = cw.at(-1)?.[0] ?? left;
-    const end = Math.max(left,next.left-1);
-    for (let x = start; x <= end; x++) cw.push([x,y]);
+    extend(cw, start, left, y);
+    if (next.left > left+1) extend(cw, left+1, next.left-1, y);
   }
   return [{ direction:'CCW', points:ccw }, { direction:'CW', points:cw }];
 }
 
-
 // Stop at the requested screen boundary before building the next path.
 export function paintOpenBand({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
-  bottom, frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
+  frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
   // A standalone band can also start from an already selected form's colour.
   const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
+  const [,bottom] = firstBandRows(maps,frame);
   const edges = bandEdges(maps,frame,bottom);
   const strokes = [], paths = [], starts = [];
   for (const edge of edges) {

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { verifyScreen5678 } from './verify-screen-5678.mjs';
 import { createAaronMaps } from '../../engine/src/aaron-maps.js';
-import { bandEdges, paintOpenBand } from '../../engine/src/aaron-open-band.js';
+import { firstBandRows, bandEdges, paintOpenBand } from '../../engine/src/aaron-open-band.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
 
@@ -67,9 +67,10 @@ const offset = read('screen-gap').results.find(r => r.seed === 5678).offset;
 const random = new Allegro501Random(5678);
 for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({ mode:'small' });
-const bottom = edges[0].points[0][1];
+const [,bottom] = firstBandRows(maps,frame);
+assert.equal(bottom,edges[0].points[0][1]);
 assert.deepEqual(bandEdges(maps,frame,bottom),edges);
-const inputs = { offset, bottom, frame, edgeCore: cores[0], followCore: cores[1],
+const inputs = { offset, frame, edgeCore: cores[0], followCore: cores[1],
   count:8, cdex:1, sdex:0 };
 const deltas = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
 const actual = [];

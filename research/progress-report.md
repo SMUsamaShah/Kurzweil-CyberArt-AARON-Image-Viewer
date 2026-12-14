@@ -30,7 +30,7 @@ cannot establish standalone generation.
 ## Generating paths from a map
 
 At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)
-uses one incoming map, bottom row 653, frame,
+uses one incoming map, frame,
 two brush masks, an indexed form with assigned colour, RNG offset and stroke count.
 JS derives seven BPATH starts and generates 436 painted points across six strokes plus an unpainted 65-point
 path. Including the two edges, all eight stroke intervals match 2,044 bytes,
@@ -79,22 +79,47 @@ fitted offline to the earlier map. On clockwise step 12 SAME-CELL accepted
 point. All eight intervals (147 bytes), five empty strokes, final preview
 and entire final fill map match. The [test](../engine/test/aaron-open-band.test.js)
 now computes all seven post-stroke fallback results and map changes. It
-still supplies bottom row 306, initial map, frame, brush profile,
+still supplies the initial map, frame, brush profile,
 colour base 33, stroke count and RNG alignment. The earlier NIL fallback
 before edge two remains outside the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
 
-Both tests compute the two oriented paths before painting mutates the map.
-From the supplied bottom row, each successive row has a single narrowing
-run of ones. The right edge steps inward before rising. The left rises
-before moving right, crossing 11 cells marked 3 in seed 5678 and one in
-1234. The final row contributes all but its leftmost point to the right
-edge. The left edge stops one row lower. All 25 + 87 and 9 + 9 points
-match the controlled traces. This reconstruction was fitted to those two
-bands. Neither the bottom row selection nor a general VERTICALISE rule
-has been recovered.
+## Band rows and initial paths
+
+The [two traces](introspection/evidence/band-rows.json) cover all 62
+PAINT-FILL calls for 5678 and 27 for 1234 at 768×1080. Each observer
+matched both fresh controls on all eight reference outputs. An earlier
+failed observer ending without a complete report was excluded. Run
+`node research/tools/derive-band-rows.mjs --verify` with the archived
+runs and [row and iris captures](introspection/brush-fill-row-iris.md).
+
+Given the PAINT-FILL top, subtract round((TY − LY) / 5) using the subframe.
+Reuse that bottom as the next top while it is at least the enclosing
+form's LY. The enclosing limit comes from the earlier CFRAME returns
+joined by script and form index, with matching image and tape hashes.
+This predicts all 1,146 + 198 EDGE-PIECES argument pairs, including seven
+bands starting exactly at the limit. Of 1,344 requests, 934 returned
+no pieces. DO-BAND received the same list object for every request.
+
+The first 80 and 160 requests respectively include incoming map snapshots
+and 293 VERTICALISE outputs. For the 30 initial bands among them, the
+highest row containing a 1 predicts every initial top. Both eight-call
+tests now compute their bottom (653 and 306) before either brush stroke.
+For contiguous rows the two edges follow the run ends, with a possible
+one-cell corner outside the run. A turn can double back on the same row.
+A one-cell tip ends both paths on the preceding row.
+
+The model fitted on six seed-5678 shapes matched eight of 24 seed-1234
+initial bands before revision. After fitting wider tops, reversals and
+single-cell tips it matches 28/30 across both seeds (3,323 points).
+The two remaining cases split on the bottom row or the row just below.
+The helper rejects both. This comparison covers initial bands only.
+Later paths can depend on the earlier outline even after painting changes
+the map. The portable tests retain row spans and hashes of ordered paths.
+
+## Fallback searches
 
 The [NEW-START capture](introspection/evidence/new-start.json) covers the
-first 120 calls of this painting. Both isolated controls matched all eight
+first 120 calls of seed 1234. Both isolated controls matched all eight
 reference outputs. From each incoming frame, JS matched 28 starts, 92 NIL
 returns, all 55 ISOLATED-CELL decisions and 3,240,116 output cell comparisons
 across four frames. It scans rows downward from TY and X upward from LX.

@@ -7,13 +7,13 @@ import { readFileSync } from 'node:fs';
 import { createAaronMaps } from '../src/aaron-maps.js';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
+import { bandRowPairs, firstBandRows, bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
 import { nextPathCell } from '../src/aaron-path-cell.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('one row and an incoming map produce eight strokes and an unpainted walk', () => {
+test('an incoming map and frame produce eight strokes and an unpainted walk', () => {
   const { width, height, runs, inputs, expectedStarts, initialHash, finalHash, pathHashes } = read('paint-band');
   const maps = createAaronMaps(width, height);
   let index = 0;
@@ -163,3 +163,39 @@ test('edge reconstruction rejects a split row and a truncated top', () => {
   for (const x of [2,3]) maps.fillMap.fill(1,x*6+2,x*6+6);
   assert.throws(edges,/unsupported band top/);
 });
+
+test('form bottom is inclusive and the last band can extend below it', () => {
+  assert.deepEqual([...bandRowPairs([0,40,20,61],36,20)],[[36,28],[28,20],[20,12]]);
+  assert.throws(() => [...bandRowPairs([0,4,1,3],2,1)], /band span/);
+  assert.throws(() => firstBandRows(createAaronMaps(5,5),[0,4,0,4]), /no unfilled/);
+});
+
+for (const {seed,counts,rows,samples} of read('band-rows')) {
+  test('band schedules and initial edge paths for seed ' + seed, () => {
+    let total = 0;
+    for (const {frame,start,low,n,last} of rows) {
+      const pairs = [...bandRowPairs(frame,start,low)];
+      assert.equal(pairs.length,n);
+      assert.equal(pairs.at(-1)[1],last);
+      total += n;
+    }
+    assert.equal(total,counts.bands);
+    for (const {id,spans,digest,status} of samples) {
+      const {frame:[lx,rx,ly,ty],start} = rows[id-1];
+      const maps = createAaronMaps(rx-lx+1,ty-ly+1);
+      const frame = [0,rx-lx,0,ty-ly];
+      const y0 = start-ly-spans.length+1;
+      for (const [i,row] of spans.entries()) {
+        for (const [l,r] of row) for (let x=l; x<=r; x++) maps.fillMap[x*maps.height+y0+i] = 1;
+      }
+      const [top,bottom] = firstBandRows(maps,frame);
+      assert.equal(top,start-ly);
+      if (status === 'split band') {
+        assert.throws(() => bandEdges(maps,frame,bottom), /split band/);
+      } else {
+        assert.equal(status,'match');
+        assert.equal(hash(JSON.stringify(bandEdges(maps,frame,bottom))),digest);
+      }
+    }
+  });
+}

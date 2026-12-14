@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync,writeFileSync } from 'node:fs';
 import { verifyScreenSeed } from './verify-screen-5678.mjs';
 import { createAaronMaps } from '../../engine/src/aaron-maps.js';
-import { bandEdges, paintOpenBand } from '../../engine/src/aaron-open-band.js';
+import { firstBandRows, bandEdges, paintOpenBand } from '../../engine/src/aaron-open-band.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
 
@@ -92,9 +92,10 @@ for (let i=0; i<offset; i++) random.nextUint32();
 const writer = new AaronStrokeWriter({mode:'small'});
 const visited = [];
 const fallbacks = [];
-const bottom = edges[0].points[0][1];
+const [,bottom] = firstBandRows(maps,frame);
+assert.equal(bottom,edges[0].points[0][1]);
 assert.deepEqual(bandEdges(maps,frame,bottom),edges);
-const inputs = { bottom, frame, edgeCore:core, followCore:core, followWidth:3, colorDex:33, count:8 };
+const inputs = { frame, edgeCore:core, followCore:core, followWidth:3, colorDex:33, count:8 };
 const result = paintOpenBand({ ...inputs, maps, writer, random,
   onFallback(start) { fallbacks.push(start); },
   onStep(before,dir,point) {
