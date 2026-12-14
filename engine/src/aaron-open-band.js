@@ -21,7 +21,7 @@ export function nearEndStart(read, [x,y]) {
 }
 
 // Each measured PAINT-FILL reuses a fixed stride, even below the frame.
-// The number of requests is separate from their coordinates.
+// The enclosing form determines how often to apply it.
 export function nextBandRow([,,ly,ty], top) {
   if (![ly,ty,top].every(Number.isSafeInteger) || ty - ly < 3)
     throw new RangeError('invalid band span');
@@ -31,7 +31,7 @@ export function nextBandRow([,,ly,ty], top) {
 // The enclosing colour form supplies the stop row, even for subframes.
 // A band starting exactly on the stop row is still processed.
 export function* bandRowPairs(frame, start, formBottom) {
-  if (![start,formBottom].every(Number.isSafeInteger) || formBottom < 0 ||
+  if (![start,formBottom].every(Number.isSafeInteger) ||
       start < formBottom || start > frame[3]) throw new RangeError('invalid form bounds');
   for (let top = start; top >= formBottom;) {
     const bottom = nextBandRow(frame,top);
@@ -53,63 +53,83 @@ export function firstBandRows({ width, height, fillMap }, frame) {
   throw new RangeError('no unfilled band');
 }
 
-// Candidate for a single contiguous run per row. Both edges use the same
-// incoming map. The join may include a corner outside the value-1 run.
-export function bandEdges({ width, height, fillMap }, [lx,rx,ly,ty], bottom) {
-  aaronMapIndex(width,height,lx,ly);
-  aaronMapIndex(width,height,rx,ty);
-  if (!Number.isInteger(bottom) || bottom < ly || bottom >= ty || lx >= rx)
-    throw new RangeError('invalid band bounds');
-  // A split immediately below the band can add a separate horizontal path.
-  if (bottom > ly) {
-    let seen = false, gap = false;
-    for (let x = lx; x <= rx; x++) {
-      if (fillMap[x*height+bottom-1] === 1) {
-        if (gap) throw new RangeError('split band');
-        seen = true;
-      } else if (seen) gap = true;
-    }
-  }
-  const rows = [];
-  for (let y = bottom; y <= ty; y++) {
-    let left, right;
-    for (let x = lx; x <= rx; x++) {
-      if (fillMap[x*height+y] !== 1) continue;
-      if (right !== undefined && x !== right + 1) throw new RangeError('split band');
-      left ??= x;
-      right = x;
-    }
-    if (left === undefined) break;
-    const last = rows.at(-1);
-    if (left === lx || right === rx ||
-        (last && (left > last.right || right < last.left || last.left === last.right)))
-      throw new RangeError('unsupported band shape');
-    rows.push({ left, right, y });
-  }
-  const top = rows.at(-1);
-  if (rows.length < 2 || top.y === ty)
-    throw new RangeError('unsupported band top');
+const offsets = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
 
-  function extend(path, start, end, y) {
-    const step = Math.sign(end - start);
-    for (let x = start; x !== end; x += step) path.push([x,y]);
-    path.push([end,y]);
+// Follow the original, unpainted map once. Subsequent bands reuse this walk.
+export function traceBandOutline(maps, frame) {
+  const [top] = firstBandRows(maps,frame);
+  return walkOutline(maps,frame,top);
+}
+
+function walkOutline(maps,frame,top) {
+  const { height, fillMap } = maps;
+  const [lx,rx,ly,ty] = frame;
+  let left = lx;
+  while (left <= rx && fillMap[left*height+top] !== 1) left++;
+  let x = left, y = top, slot = 4;
+  const points = [];
+  const limit = 8 * (rx-lx+1) * (ty-ly+1);
+  do {
+    if (x <= lx || x >= rx || y <= ly || y >= ty)
+      throw new RangeError('outline touches frame');
+    if (points.length >= limit) throw new RangeError('unclosed outline');
+    let i = 0;
+    for (; i < 8; i++) {
+      const d = (slot + i) % 8;
+      const [dx,dy] = offsets[d];
+      if (fillMap[(x+dx)*height+y+dy] !== 1) continue;
+      x += dx;
+      y += dy;
+      slot = (d + 6) % 8;
+      break;
+    }
+    if (i === 8) throw new RangeError('isolated outline start');
+    if (x !== left || y !== top) points.push([x,y]);
+  } while (x !== left || y !== top);
+  return points;
+}
+
+// Candidate EDGE-PIECES. Inclusive clipping comes before diagonal
+// expansion. More than one piece can accept the same next point.
+export function bandPieces(outline, top, bottom) {
+  if (![top,bottom].every(Number.isInteger) || bottom > top)
+    throw new RangeError('invalid clipping rows');
+  const pieces = [];
+  for (const [x,y] of outline) {
+    if (y < bottom || y > top) continue;
+    let added = false;
+    for (const piece of pieces) {
+      const [u,v] = piece.at(-1);
+      if (Math.abs(x-u) > 1 || Math.abs(y-v) > 1) continue;
+      if (x !== u && y !== v) piece.push([x,v]);
+      piece.push([x,y]);
+      added = true;
+    }
+    if (!added) pieces.push([[x,y]]);
   }
-  const ccw = [], cw = [];
-  for (const [i,{ left,right,y }] of rows.entries()) {
-    const next = rows[i+1];
-    if (left === right) break;
-    // A one-cell tip is omitted. Stop on the preceding row.
-    let end = left + 1;
-    if (next) end = next.left === next.right
-      ? Math.min(right,next.left + 1) : Math.min(right + 1,next.right);
-    extend(ccw, ccw.at(-1)?.[0] ?? right, end, y);
-    if (!next) break;
-    const start = cw.at(-1)?.[0] ?? left;
-    extend(cw, start, left, y);
-    if (next.left > left+1) extend(cw, left+1, next.left-1, y);
+  return pieces.reverse().map(piece => piece.reverse());
+}
+
+export function orientBandPiece(points) {
+  if (!points.length) throw new RangeError('empty edge piece');
+  return points[0][1] > points.at(-1)[1]
+    ? { direction:'CCW', points:points.slice().reverse() }
+    : { direction:'CW', points };
+}
+
+// Capture the boundary before the first stroke. Later requests must not
+// rescan the map after paint has removed cells from the original shape.
+export function* planFillBands(maps, frame, formBottom) {
+  const [start] = firstBandRows(maps,frame);
+  const outline = walkOutline(maps,frame,start);
+  for (const [top,bottom] of bandRowPairs(frame,start,formBottom)) {
+    const edges = bandPieces(outline,top,bottom).map(orientBandPiece);
+    yield {top,bottom,edges};
   }
-  return [{ direction:'CCW', points:ccw }, { direction:'CW', points:cw }];
+}
+
+export function bandEdges(maps, frame, bottom) {
+  return bandPieces(traceBandOutline(maps,frame),frame[3],bottom).map(orientBandPiece);
 }
 
 // Stop at the requested screen boundary before building the next path.
@@ -119,8 +139,7 @@ export function paintOpenBand({ maps, random, writer, script, cdex, sdex, colorD
   const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
-  const [,bottom] = firstBandRows(maps,frame);
-  const edges = bandEdges(maps,frame,bottom);
+  const {edges} = planFillBands(maps,frame,ly).next().value;
   const strokes = [], paths = [], starts = [];
   for (const edge of edges) {
     const { followers } = beginObservedBand(random);

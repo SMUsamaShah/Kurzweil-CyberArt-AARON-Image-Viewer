@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { createAaronMaps } from '../src/aaron-maps.js';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { bandRowPairs, firstBandRows, bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
+import { bandPieces, orientBandPiece, planFillBands, traceBandOutline, bandRowPairs, firstBandRows, bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
 import { nextPathCell } from '../src/aaron-path-cell.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
@@ -154,14 +154,39 @@ test('screen palettes follow script and form indices and reject missing colours'
   assert.equal(observed,45);
 });
 
-test('edge reconstruction rejects a split row and a truncated top', () => {
+test('clipping precedes diagonal corners and preserves level piece order', () => {
+  const track = [[1,4],[2,3],[3,2],[4,1],[5,2],[6,2]];
+  const pieces = bandPieces(track,3,2);
+  assert.deepEqual(pieces,[[[6,2],[5,2]],[[3,2],[3,3],[2,3]]]);
+  assert.deepEqual(pieces.map(orientBandPiece),[
+    {direction:'CW',points:[[6,2],[5,2]]},
+    {direction:'CW',points:[[3,2],[3,3],[2,3]]},
+  ]);
+  assert.deepEqual(orientBandPiece([[1,3],[1,2]]),{direction:'CCW',points:[[1,2],[1,3]]});
+  assert.deepEqual(bandPieces(track,0,-4),[]);
+  assert.throws(() => orientBandPiece([]),/empty edge/);
+});
+
+test('touching pieces retain both occurrences of a shared lower endpoint', () => {
+  const outline = [[2,4],[2,3],[2,2],[2,3],[3,3],[3,4]];
+  assert.deepEqual(bandPieces(outline,4,3),[[[3,4],[3,3],[2,3],[2,3],[2,4]]]);
+});
+
+test('outline rejects isolated starts and frame contacts', () => {
   const maps = createAaronMaps(6,6);
   const edges = () => bandEdges(maps,[0,5,0,5],1);
   for (const x of [1,3]) maps.fillMap[x*6+1] = 1;
-  assert.throws(edges,/split band/);
+  assert.throws(edges,/isolated outline/);
   maps.fillMap[2*6+1] = 1;
   for (const x of [2,3]) maps.fillMap.fill(1,x*6+2,x*6+6);
-  assert.throws(edges,/unsupported band top/);
+  assert.throws(edges,/touches frame/);
+});
+
+test('one diagonal step can extend two paths after clipping', () => {
+  const outline = [[2,3],[2,2],[3,2],[4,3],[3,4]];
+  assert.deepEqual(bandPieces(outline,4,3),[
+    [[3,4],[3,3],[4,3]], [[3,4],[3,3],[2,3]],
+  ]);
 });
 
 test('form bottom is inclusive and the last band can extend below it', () => {
@@ -171,7 +196,7 @@ test('form bottom is inclusive and the last band can extend below it', () => {
 });
 
 for (const {seed,counts,rows,samples} of read('band-rows')) {
-  test('band schedules and initial edge paths for seed ' + seed, () => {
+  test('band schedules and clipped edge paths for seed ' + seed, () => {
     let total = 0;
     for (const {frame,start,low,n,last} of rows) {
       const pairs = [...bandRowPairs(frame,start,low)];
@@ -180,22 +205,29 @@ for (const {seed,counts,rows,samples} of read('band-rows')) {
       total += n;
     }
     assert.equal(total,counts.bands);
-    for (const {id,spans,digest,status} of samples) {
-      const {frame:[lx,rx,ly,ty],start} = rows[id-1];
+    for (const {id,spans,digest,outline,bands,points} of samples) {
+      const {frame:[lx,rx,ly,ty],start,low} = rows[id-1];
       const maps = createAaronMaps(rx-lx+1,ty-ly+1);
       const frame = [0,rx-lx,0,ty-ly];
-      const y0 = start-ly-spans.length+1;
+      assert.equal(spans.length,maps.height);
       for (const [i,row] of spans.entries()) {
-        for (const [l,r] of row) for (let x=l; x<=r; x++) maps.fillMap[x*maps.height+y0+i] = 1;
+        for (const [l,r] of row) for (let x=l; x<=r; x++) maps.fillMap[x*maps.height+i] = 1;
       }
       const [top,bottom] = firstBandRows(maps,frame);
       assert.equal(top,start-ly);
-      if (status === 'split band') {
-        assert.throws(() => bandEdges(maps,frame,bottom), /split band/);
-      } else {
-        assert.equal(status,'match');
-        assert.equal(hash(JSON.stringify(bandEdges(maps,frame,bottom))),digest);
+      const track = traceBandOutline(maps,frame);
+      assert.equal(hash(JSON.stringify(track)),outline);
+      const first = bandEdges(maps,frame,bottom);
+      const plan = planFillBands(maps,frame,low-ly);
+      const paths = [];
+      for (const {edges} of plan) {
+        paths.push(edges);
+        if (paths.length === 1) maps.fillMap.fill(0);
+        if (paths.length === bands) break;
       }
+      assert.deepEqual(paths[0],first);
+      assert.equal(paths.flat().reduce((n,e)=>n+e.points.length,0),points);
+      assert.equal(hash(JSON.stringify(paths)),digest);
     }
   });
 }

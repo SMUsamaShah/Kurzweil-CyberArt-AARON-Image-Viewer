@@ -83,9 +83,9 @@ still supplies the initial map, frame, brush profile,
 colour base 33, stroke count and RNG alignment. The earlier NIL fallback
 before edge two remains outside the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
 
-## Band rows and initial paths
+## Band rows and clipped paths
 
-The [two traces](introspection/evidence/band-rows.json) cover all 62
+The [row and outline traces](introspection/evidence/band-rows.json) cover all 62
 PAINT-FILL calls for 5678 and 27 for 1234 at 768×1080. Each observer
 matched both fresh controls on all eight reference outputs. An earlier
 failed observer ending without a complete report was excluded. Run
@@ -100,21 +100,34 @@ This predicts all 1,146 + 198 EDGE-PIECES argument pairs, including seven
 bands starting exactly at the limit. Of 1,344 requests, 934 returned
 no pieces. DO-BAND received the same list object for every request.
 
-The first 80 and 160 requests respectively include incoming map snapshots
-and 293 VERTICALISE outputs. For the 30 initial bands among them, the
-highest row containing a 1 predicts every initial top. Both eight-call
-tests now compute their bottom (653 and 306) before either brush stroke.
-For contiguous rows the two edges follow the run ends, with a possible
-one-cell corner outside the run. A turn can double back on the same row.
-A one-cell tip ends both paths on the preceding row.
+The first row traces included 80 and 160 requests with map snapshots.
+The earlier two-edge model missed both split shapes. The full outline
+traces now cover 89 incoming maps and 31,042 EDGE-TRACK points. From
+the leftmost 1 on the highest occupied row, search the eight neighbors
+starting west in increasing direction order. Start each subsequent
+search two slots behind the last move. Stop on returning to the start
+and omit that point. This matches the observed tracks, including order.
 
-The model fitted on six seed-5678 shapes matched eight of 24 seed-1234
-initial bands before revision. After fitting wider tops, reversals and
-single-cell tips it matches 28/30 across both seeds (3,323 points).
-The two remaining cases split on the bottom row or the row just below.
-The helper rejects both. This comparison covers initial bands only.
-Later paths can depend on the earlier outline even after painting changes
-the map. The portable tests retain row spans and hashes of ordered paths.
+For each band, skip points outside its inclusive limits. Append each
+remaining point to every piece whose last point is within one cell on
+both axes. Insert the horizontal leg first for a diagonal. Start a new
+piece only if none accepts the point. Reverse piece order and point order.
+VERTICALISE reverses a piece again and returns CCW if it starts higher
+than it ends. Equal-height endpoints use CW.
+
+This candidate matches every raw piece and every oriented result across
+1,344 bands. Seed 1234 has 257 paths with 17,627 points. Seed 5678 has
+538 paths with 23,703 points. The split cases at 1234 requests 78 and
+125 produce three and five paths. Requests 31 and 32 share points.
+Seed 5678 request 318 preserves a duplicate endpoint and 725 extends
+two paths. Both seeds informed the rule. These traces cannot distinguish
+checking all earlier endpoints from checking only the two most recent.
+
+The [portable test](../engine/test/aaron-open-band.test.js) retains runs
+of ones, bounds and expected hashes. It erases the map after band one
+to check that later paths use the saved outline. This covers boundary
+paths. Generating the incoming maps, interior strokes and complete
+painting from a seed remain open.
 
 ## Fallback searches
 

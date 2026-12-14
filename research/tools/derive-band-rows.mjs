@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { bandEdges, firstBandRows, bandRowPairs } from '../../engine/src/aaron-open-band.js';
+import { traceBandOutline, bandPieces, orientBandPiece, firstBandRows, bandRowPairs } from '../../engine/src/aaron-open-band.js';
 import { verifyScreenSeed } from './verify-screen-5678.mjs';
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -36,8 +36,10 @@ function formBottoms(seed) {
   return {lows,frameSource:observed.tape.sha256};
 }
 
-async function derive(seed, limit, ids) {
-  const kind = seed === 5678 ? 'band-rows' : 'band-rows-small';
+async function derive(seed, limit, ids, full = false) {
+  const kind = full
+    ? (seed === 5678 ? 'band-outline-wide' : 'band-outline')
+    : (seed === 5678 ? 'band-rows' : 'band-rows-small');
   const { lines, probeSourceHash, reportHash, endMarker } =
     await verifyScreenSeed(seed, ids, kind, kind, { isolated:true });
   let cursor = 0, bands = 0, maps = 0, paths = 0, empty = 0;
@@ -55,14 +57,15 @@ async function derive(seed, limit, ids) {
     assert.equal(lines[cursor-1].split(' ')[0],'FILL');
     const [lx,rx,ly,ty] = frame;
     assert(lx >= 0 && rx < 768 && ly >= 0 && ty < 1080 && lx < rx && ly < ty);
-    let top = start, n = 0;
+    const outputs = [];
+    let top = start, n = 0, outline, sample;
     const low = lows.get([cdex,sdex].join());
     for (const [expectedTop,bottom] of bandRowPairs(frame,start,low)) {
       assert.equal(top,expectedTop);
       expect('ROWS ' + (++bands) + ' (' + top + ' ' + bottom + ')');
       const first = n++ === 0;
       let data;
-      if (bands <= limit) {
+      if (full ? first : bands <= limit) {
         assert(lines[cursor].startsWith('MAP '));
         const [bounds,runs] = parse(lines[cursor++].slice(4));
         assert.deepEqual(bounds,frame);
@@ -78,33 +81,21 @@ async function derive(seed, limit, ids) {
         maps++;
         data = {width,height,fillMap};
       }
-      const pieces = Number(/^PIECES (\d+)$/.exec(lines[cursor++])[1]);
-      if (!pieces) empty++;
-      expect('BAND ' + bands + ' T (' + cdex + ' ' + sdex + ')');
-      const edges = [];
-      if (data) for (let i=0; i<pieces; i++) {
-        const [,direction,text] = /^EDGE (C?CW) (.+)$/.exec(lines[cursor++]);
-        const [points] = parse(text);
-        assert(points.every(pt => pt.length === 2 && pt.every(Number.isInteger)));
-        edges.push({direction,points:points.map(([x,y]) => [x-lx,y-ly])});
-        paths++;
-      }
-      expect('END-BAND ' + bands);
-      if (data && first) {
+      if (first && data) {
         const {width,height,fillMap} = data;
         const bounds = [0,width-1,0,height-1];
-        const pair = firstBandRows(data,bounds);
-        assert.deepEqual(pair,[top-ly,bottom-ly]);
-        let status;
-        try {
-          status = hash(bandEdges(data,bounds,bottom-ly)) === hash(edges) ? 'match' : 'different';
-        } catch (error) {
-          if (!(error instanceof RangeError)) throw error;
-          status = error.message;
+        assert.deepEqual(firstBandRows(data,bounds),[top-ly,bottom-ly]);
+        outline = traceBandOutline(data,bounds);
+        if (full) {
+          assert(lines[cursor].startsWith('TRACK '));
+          const [size,track] = parse(lines[cursor++].slice(6));
+          assert.equal(size,outline.length);
+          assert(track.every(point => point.length === 2));
+          assert.deepEqual(track.map(([x,y])=>[x-lx,y-ly]),outline);
         }
-        // Include the row below the band to check for splits. Store contiguous value-1 spans.
+        // Retain only unfilled runs from the incoming map, once per fill.
         const spans = [];
-        for (let y=Math.max(0,bottom-ly-1); y<=top-ly; y++) {
+        for (let y=0; y<height; y++) {
           const row = [];
           for (let x=0; x<width; x++) if (fillMap[x*height+y] === 1) {
             if (row.at(-1)?.[1] === x-1) row.at(-1)[1] = x;
@@ -112,11 +103,39 @@ async function derive(seed, limit, ids) {
           }
           spans.push(row);
         }
-        assert(['match','split band'].includes(status),status);
-        samples.push({id,band:bands,status,spans,points:edges.map(e=>e.points.length),digest:hash(edges)});
+        sample = {id,band:bands,spans,trackLength:outline.length,outline:hash(outline),bands:0,points:0};
+        samples.push(sample);
       }
+      const pieces = Number(/^PIECES (\d+)$/.exec(lines[cursor++])[1]);
+      if (!pieces) empty++;
+      expect('BAND ' + bands + ' T (' + cdex + ' ' + sdex + ')');
+      if (full || data) {
+        const raw = bandPieces(outline,top-ly,bottom-ly);
+        assert.equal(raw.length,pieces);
+        const edges = [];
+        for (const part of raw) {
+          if (full) {
+            assert(lines[cursor].startsWith('RAW '));
+            const [points] = parse(lines[cursor++].slice(4));
+            assert(points.every(point => point.length === 2));
+            assert.deepEqual(points.map(([x,y])=>[x-lx,y-ly]),part);
+          }
+          const [,direction,text] = /^EDGE (C?CW) (.+)$/.exec(lines[cursor++]);
+          const [points] = parse(text);
+          assert(points.every(pt => pt.length === 2 && pt.every(Number.isInteger)));
+          const edge = {direction,points:points.map(([x,y]) => [x-lx,y-ly])};
+          assert.deepEqual(orientBandPiece(part),edge);
+          edges.push(edge);
+          sample.points += points.length;
+          paths++;
+        }
+        sample.bands++;
+        outputs.push(edges);
+      }
+      expect('END-BAND ' + bands);
       top = bottom;
     }
+    if (sample) sample.digest = hash(outputs);
     expect('END-FILL ' + id);
     rows.push({frame,start,low,brush,n,last:top});
   }
@@ -125,15 +144,26 @@ async function derive(seed, limit, ids) {
   assert.equal(cursor,lines.length);
   assert.equal(maps,limit);
   const counts = {fills:rows.length,bands,empty,maps,paths};
-  console.log(seed,counts,samples.map(s=>[s.band,s.status,s.points]));
+  console.log(seed,counts,samples.length,'outlines',samples.reduce((n,s)=>n+s.points,0),'points');
   return {seed,ids,frameSource,probeSourceHash,reportHash,counts,rows,samples};
 }
 
-const results = [await derive(5678,80,['rows-cf7ade09-5678-before','rows-a8125b0e-5678-observer','rows-a8125b0e-5678-after'])];
-if (!process.argv.includes('--first-only')) {
-  results.push(await derive(1234,160,['before','observer','after'].map(role=>'rows-725cd338-1234-'+role)));
-  const file = 'research/introspection/evidence/band-rows.json';
-  const text = JSON.stringify(results) + '\n';
-  if (process.argv.includes('--verify')) assert.equal(readFileSync(file,'utf8'),text);
-  else writeFileSync(file,text,{flag:'wx'});
+const triplet = name => ['before','observer','after'].map(role => name + '-' + role);
+const results = [];
+for (const [seed,limit,ids,outline] of [
+  [5678,80,['rows-cf7ade09-5678-before','rows-a8125b0e-5678-observer','rows-a8125b0e-5678-after'],'outline-68afb32c-5678'],
+  [1234,160,triplet('rows-725cd338-1234'),'outline-4fc08827-1234'],
+]) {
+  const {samples,rows,...prior} = await derive(seed,limit,ids);
+  const full = await derive(seed,rows.length,triplet(outline),true);
+  assert.deepEqual(full.rows,rows);
+  for (const {id,spans,outline} of samples) {
+    assert.deepEqual(full.samples[id-1].spans,spans);
+    assert.equal(full.samples[id-1].outline,outline);
+  }
+  results.push({...full,prior});
 }
+const file = 'research/introspection/evidence/band-rows.json';
+const text = JSON.stringify(results) + '\n';
+if (process.argv.includes('--verify')) assert.equal(readFileSync(file,'utf8'),text);
+else if (process.argv.includes('--write')) writeFileSync(file,text);
