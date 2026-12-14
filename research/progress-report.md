@@ -27,7 +27,7 @@ uses provisional geometry and scanline painting. Exact replay separately uses
 the original writer inputs and parsed palette. Passing replay tests alone
 cannot establish standalone generation.
 
-## First complete fill
+## First complete fills
 
 For seed 1234 at 768×1080 the [first PAINT-FILL](introspection/evidence/first-fill.json)
 runs from byte 16,286 up to 16,501 in the image command stream. The JS
@@ -47,6 +47,17 @@ trace matches both controls on all eight reference artifacts. The check
 covers the 101 RAN calls, 46 start searches, 19 individual byte spans,
 all 215 bytes together and the 829,440-cell output map. PREVDEX ends
 at 35 and the next three RANDOM(100) values are 58, 95 and 47.
+
+For seed 5678 the [width-five fill](introspection/evidence/first-fill-wide.json)
+matches bytes 54,013 through 62,218. The 11 edge calls use width three.
+The other 59 calls use width five, including 34 empty paths. JS matches
+2,162 painted points, 138 searches, 2,518 random draws, all 70 byte
+intervals and the final map. The 30 BPATH calls match on start, direction
+and length. Five lengths (65, 69, 62, 89 and 66) have no subsequent stroke
+in their DO-PART, so those points are not verified by output bytes.
+Both BACK-FILL passes return NIL. The green pass uses width three and
+PREVDEX remains 34. The next preview is 25, 71, 29.
+Run `node research/tools/derive-first-fill.mjs --wide --verify` locally.
 
 ## Generating paths from a map
 
