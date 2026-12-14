@@ -1,3 +1,4 @@
+import { getAaronBrushProfile } from './aaron-brushes.js';
 import { aaronMapIndex } from './aaron-maps.js';
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
 import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors, screenCandidates, screenFormCandidates } from './aaron-screen-path.js';
@@ -132,43 +133,81 @@ export function bandEdges(maps, frame, bottom) {
   return bandPieces(traceBandOutline(maps,frame),frame[3],bottom).map(orientBandPiece);
 }
 
-// Stop at the requested screen boundary before building the next path.
-export function paintOpenBand({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
-  frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback }) {
+// Prefix comparisons stop immediately after a screen call.
+export function paintOpenBand(options) {
+  return paintBands(options, false);
+}
+
+// Complete only the observed width-three case with no residual back-fill.
+export function paintObservedFill(options) {
+  if (options.brushWidth !== 3 || !Number.isInteger(options.formBottom))
+    throw new RangeError('expected width three and an enclosing form bottom');
+  const {core} = getAaronBrushProfile(1);
+  return paintBands({...options,followWidth:3,edgeCore:core,followCore:core}, true);
+}
+
+function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
+  frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback, formBottom, onSearch }, complete) {
   // A standalone band can also start from an already selected form's colour.
   const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
-  const {edges} = planFillBands(maps,frame,ly).next().value;
   const strokes = [], paths = [], starts = [];
-  for (const edge of edges) {
-    const { followers } = beginObservedBand(random);
-    let points = edge.points, direction = edge.direction;
-    for (let i = 0; i <= followers; i++) {
-      const { colorEvents, previousIndex: next } =
-        sampleObservedScreenColors(random, points.length, candidates, previousIndex);
-      previousIndex = next;
-      const offset = writer.output.length;
-      applyObservedNaturalBrushStrokeValue0(maps, { core: i ? followCore : edgeCore }, points, {
-        insideFrame, screenAndStore: path => emitAaronScreenPath(writer, path, { colorEvents }),
-      });
-      strokes.push({ points, colorEvents, output: writer.output.slice(offset) });
-      if (strokes.length === count) return { strokes, paths, starts, previousIndex };
-      direction = direction === 'CW' ? 'CCW' : 'CW';
-      let start = findStrokeStart(maps, points, followWidth);
-      if (!start) {
-        start = findNewStart(maps, frame);
-        onFallback?.(start);
+  function fallback() {
+    const result = findNewStart(maps,frame);
+    onSearch?.('NEW-START',result);
+    return result;
+  }
+  function search(points) {
+    const result = findStrokeStart(maps,points,followWidth);
+    onSearch?.('END-START',result);
+    if (result) return result;
+    const next = fallback();
+    onFallback?.(next);
+    return next;
+  }
+  const bands = planFillBands(maps,frame,complete ? formBottom : ly);
+  if (complete && !fallback()) throw new RangeError('missing initial fill start');
+  let bandCount = 0;
+  for (const {edges} of bands) {
+    bandCount++;
+    for (const edge of edges) {
+      const { followers } = beginObservedBand(random);
+      let points = edge.points, direction = edge.direction;
+      if (complete) {
+        const initial = search(points);
+        if (initial && strokes.length) throw new RangeError('unmeasured later edge start');
       }
-      if (!start) {
-        points = [];
-        continue;
+      for (let i = 0; i <= followers; i++) {
+        const { colorEvents, previousIndex: next } =
+          sampleObservedScreenColors(random, points.length, candidates, previousIndex);
+        previousIndex = next;
+        const offset = writer.output.length;
+        applyObservedNaturalBrushStrokeValue0(maps, { core: i ? followCore : edgeCore }, points, {
+          insideFrame, screenAndStore: path => emitAaronScreenPath(writer, path, { colorEvents }),
+        });
+        strokes.push({ points, colorEvents, output: writer.output.slice(offset) });
+        if (!complete && strokes.length === count) return { strokes, paths, starts, previousIndex };
+        direction = direction === 'CW' ? 'CCW' : 'CW';
+        const start = search(points);
+        if (!start) {
+          points = [];
+          continue;
+        }
+        starts.push(start);
+        const path = generateOpenBpath(random, maps, start, direction, onStep);
+        paths.push(path);
+        points = path.map(([x,y]) => [x,y]);
       }
-      starts.push(start);
-      const path = generateOpenBpath(random, maps, start, direction, onStep);
-      paths.push(path);
-      points = path.map(([x,y]) => [x,y]);
     }
+    if (!complete) break;
+  }
+  if (complete) {
+    // Both terminal BACK-FILL passes searched once and found no remaining start.
+    for (let i = 0; i < 2; i++) {
+      if (fallback()) throw new RangeError('nonempty BACK-FILL is not measured');
+    }
+    return { strokes, paths, starts, previousIndex, bandCount };
   }
   throw new RangeError('insufficient edge pieces for requested stroke count');
 }

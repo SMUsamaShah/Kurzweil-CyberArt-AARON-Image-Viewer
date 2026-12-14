@@ -27,6 +27,27 @@ uses provisional geometry and scanline painting. Exact replay separately uses
 the original writer inputs and parsed palette. Passing replay tests alone
 cannot establish standalone generation.
 
+## First complete fill
+
+For seed 1234 at 768×1080 the [first PAINT-FILL](introspection/evidence/first-fill.json)
+runs from byte 16,286 up to 16,501 in the image command stream. The JS
+painter receives the incoming map, subframe, enclosing lower bound, brush
+width three, colour base 33 and seed advanced 3,333 words. It uses the
+startup brush profile and derives the edges, path lengths, choices and
+termination. No stroke count or path is supplied.
+
+The three DO-PART calls make 4, 7 and 8 brush calls. Four paths contain
+9, 11, 9 and 15 points. The 15 empty strokes still draw the two fractions
+and two preference gates. The final five empty bands and both BACK-FILL
+searches write nothing and consume no draws. The YELLOW and GREEN passes
+each return NIL after NEW-START. Nonempty back-fills remain open.
+
+Run `node research/tools/derive-first-fill.mjs --verify`. The isolated
+trace matches both controls on all eight reference artifacts. The check
+covers the 101 RAN calls, 46 start searches, 19 individual byte spans,
+all 215 bytes together and the 829,440-cell output map. PREVDEX ends
+at 35 and the next three RANDOM(100) values are 58, 95 and 47.
+
 ## Generating paths from a map
 
 At 768×1080 seed 5678 the [open band test](../engine/test/aaron-open-band.test.js)
@@ -80,8 +101,7 @@ point. All eight intervals (147 bytes), five empty strokes, final preview
 and entire final fill map match. The [test](../engine/test/aaron-open-band.test.js)
 now computes all seven post-stroke fallback results and map changes. It
 still supplies the initial map, frame, brush profile,
-colour base 33, stroke count and RNG alignment. The earlier NIL fallback
-before edge two remains outside the model. Run `node research/tools/derive-short-band.mjs --verify` locally.
+colour base 33, stroke count and RNG alignment. The complete fill above also checks the NIL fallback before edge two. Run `node research/tools/derive-short-band.mjs --verify` locally.
 
 ## Band rows and clipped paths
 

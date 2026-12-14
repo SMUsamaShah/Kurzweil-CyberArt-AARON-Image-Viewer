@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { createAaronMaps } from '../src/aaron-maps.js';
 import { Allegro501Random } from '../src/allegro-random.js';
 import { AaronStrokeWriter } from '../src/aaron-stroke-writer.js';
-import { bandPieces, orientBandPiece, planFillBands, traceBandOutline, bandRowPairs, firstBandRows, bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
+import { paintObservedFill, bandPieces, orientBandPiece, planFillBands, traceBandOutline, bandRowPairs, firstBandRows, bandEdges, paintOpenBand, nearEndStart } from '../src/aaron-open-band.js';
 import { nextPathCell } from '../src/aaron-path-cell.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../research/introspection/evidence/' + name + '.json', import.meta.url)));
@@ -231,3 +231,35 @@ for (const {seed,counts,rows,samples} of read('band-rows')) {
     }
   });
 }
+
+test('seed 1234 paints a complete width-three fill without a stroke limit', () => {
+  const f = read('first-fill');
+  const {incoming} = read('short-band');
+  const maps = createAaronMaps(768,1080);
+  let index = 0;
+  for (const [value,length] of incoming) {
+    maps.fillMap.fill(value,index,index+length);
+    index += length;
+  }
+  assert.equal(index,maps.fillMap.length);
+  assert.equal(hash(maps.fillMap),f.initialHash);
+  const writer = new AaronStrokeWriter({mode:'small'});
+  const random = new Allegro501Random(1234);
+  for (let i=0; i<f.offset; i++) random.nextUint32();
+  const searches = [];
+  const result = paintObservedFill({...f.options,maps,random,writer,
+    onSearch:(name,point)=>searches.push([name,point])});
+  assert.equal(result.bandCount,7);
+  assert.equal(result.previousIndex,f.previous);
+  assert.deepEqual(result.strokes.map(s=>s.points.length),f.lengths);
+  assert.equal(searches.length,f.search);
+  assert.deepEqual(searches.filter(([,p])=>p),[
+    ['NEW-START',[99,314,4]], ['END-START',[100,306,2]], ['NEW-START',[98,306,4]],
+  ]);
+  const bytes = writer.output.replaceAll('\n','\r\n');
+  assert.equal(bytes.length,215);
+  assert.equal(hash(bytes),f.outputHash);
+  assert.equal(hash(maps.fillMap),f.finalHash);
+  assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),f.exit);
+  assert.throws(()=>paintObservedFill({...f.options,brushWidth:5}),/width three/);
+});

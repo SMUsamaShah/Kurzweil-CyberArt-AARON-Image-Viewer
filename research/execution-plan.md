@@ -11,13 +11,11 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Use planFillBands for seed 1234's first 768×1080 fill. Trace DO-PART
-   through all seven band requests. Check brush changes, start selection,
-   random draws and the terminal map. Keep the two eight-call regressions
-   and all 795 oriented paths as checks.
-2. Extend the band past eight calls. Check empty and single-point paths
-   against RNG previews. Determine how the form receives COLORDEX and what
-   triggers the three HUE writes outside SCREEN-AND-STORE.
+1. Compare seed 5678's first PAINT-FILL to the width-three case. Trace
+   brush transitions, pre-stroke start selection and remaining BACK-FILL
+   work. Local baseline checks include `node research/tools/derive-first-fill.mjs --verify`.
+2. Check empty and single-point paths against RNG previews. Determine how
+   the form receives COLORDEX and what triggers HUE outside the screen calls.
 
 ## Completion criteria
 
