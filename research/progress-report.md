@@ -77,7 +77,8 @@ The lower-level check uses recorded PAINT-FILL entry maps. Run
 
 The [form test](../engine/test/aaron-open-band.test.js) starts at
 BRUSH-FILL(1,0) with the [target patch](introspection/evidence/map-transition.json),
-form frame, initial count, background cells, colour and aligned RNG.
+form frame, background cells, colour and aligned RNG. JS counts 14,463
+target cells in the half-open form frame before the first scan.
 It generates both maps, chooses both width-five brushes and matches
 17,439 bytes from offset 54,007, including the initial brush command.
 The isolated observer and both controls matched the eight reference
@@ -90,11 +91,27 @@ the enclosing frame after painting and processing them leaves five ones
 in the old subframe. The old subframe changes at 1,152 positions and the
 new one at 8,029. Neither fill map nor the 9,181 changes are portable
 test inputs. The five-cell case returns 7,640 from MY-FILL. A subsequent
-CFORM-COUNT reads 7,635. JS models that extra decrement for this case
-only. The second MY-FILL returns 523 while 528 patch cells remain.
-The observer ends map comparisons at the second PAINT-FILL entry.
-Separate full-fill traces verify painting through its return. Later
-rows, other forms and patch creation remain open.
+CFORM-COUNT reads 7,635. The fifth MY-FILL returns 523 while 528 patch
+cells remain. This first observer stops comparisons at the second
+PAINT-FILL entry.
+
+The [return trace](introspection/evidence/form-return.json) extends
+through BRUSH-FILL exit. Run `node research/tools/derive-map-transition.mjs --full --verify`.
+The last 126 scans reach Y=458, one below the enclosing lower bound.
+Six further outlines yield counts 0, 33, 0, 0, 0 and 0. The nonzero
+case shows the same extra decrement as the five-cell region. Across both [row traces](introspection/brush-fill-row-iris.md),
+all 342 NIL selections show the MY-FILL result on the first following
+count read and that result minus SUBP-COUNT on the second. This includes
+113 positive counts and 229 zeros. Applying this to other skipped sizes
+within the 0–100 range remains an extrapolation. The final counter is 457 while 495
+patch cells are still unflagged. Both complete maps, the NIL return,
+writer position 71,446 and next random preview (82,84,29) match.
+
+The portable test supplies only the target patch and nonzero background,
+with unrelated patch labels omitted. The local comparison uses the
+complete original maps. This is one controlled form. The caller still
+supplies its labelled patch, frame, assigned colour and initial
+random alignment. Row jumps, iris handling and other brush widths are open.
 
 ## Generating paths from a map
 

@@ -1,4 +1,4 @@
-import { paintFormPrefix } from '../src/aaron-form-paint.js';
+import { paintObservedForm, countAfterSkippedRegion } from '../src/aaron-form-paint.js';
 import { screenFormCandidates } from '../src/aaron-screen-path.js';
 import test from 'node:test';
 import { findNewStart, scanNewStart } from '../src/aaron-start.js';
@@ -270,8 +270,8 @@ for (const seed of [1234,5678]) test('complete first fill without a stroke limit
   assert.throws(()=>paintObservedFill({...f.options,brushWidth:7}),/width three/);
 });
 
-test('seed 5678 generates both fill maps from one labelled patch', () => {
-  const source = read('map-transition');
+test('seed 5678 paints a complete form from one labelled patch', () => {
+  const source = {...read('map-transition'),...read('form-return')};
   const references = [read('first-fill-wide'),read('second-fill-wide')];
   const maps = createAaronMaps(768,1080);
   for (const [i,n] of source.patch) maps.patchMap.fill(source.options.patchId,i,i+n);
@@ -280,9 +280,14 @@ test('seed 5678 generates both fill maps from one labelled patch', () => {
   const random = new Allegro501Random(5678);
   for (let i=0;i<source.offset;i++) random.nextUint32();
   const counts = [];
-  let index = 0, previous;
-  const result = paintFormPrefix({...source.options,maps,random,writer,
-    onRow(y,count,r) { if (r) counts.push(r.subpartCount); },
+  let index = 0, previous, rows = 0;
+  const {cformCount,...input} = source.options;
+  const result = paintObservedForm({...input,maps,random,writer,
+    onRow(y,count,r) {
+      if (!rows) assert.equal(count,cformCount);
+      assert.equal(y,742-rows++);
+      if (r) counts.push(r.subpartCount);
+    },
     onPrepared() {
       assert.equal(hash(maps.fillMap),references[index].initialHash);
       if (previous) assert.equal(previous.reduce((n,v,i)=>n+Number(v!==maps.fillMap[i]),0),9181);
@@ -296,9 +301,16 @@ test('seed 5678 generates both fill maps from one labelled patch', () => {
     },
   });
   assert.equal(index,2);
-  assert.deepEqual(counts,[6818,0,5,0,7112]);
-  assert.equal(result.cformCount,523);
-  assert.equal(maps.patchMap.filter(v=>v===77).length,528);
+  assert.deepEqual(counts,[6818,0,5,0,7112,0,33,0,0,0,0]);
+  assert.equal(rows,285);
+  assert.equal(result.returnValue,null);
+  assert.equal(result.cformCount,457);
+  assert.equal(hash(maps.fillMap),source.fillHash);
+  const remaining = new Uint16Array(maps.patchMap.length);
+  for (const [i,n] of source.patch) remaining.fill(77+32768,i,i+n);
+  for (const [i,n] of source.remainingPatch) remaining.fill(77,i,i+n);
+  assert.deepEqual(maps.patchMap,remaining);
+  assert.equal(maps.patchMap.filter(v=>v===77).length,495);
   const b = result.fills[1];
   assert.deepEqual(b.strokes[19].colorEvents,[{beforePoint:0,index:35}]);
   assert.equal(b.paths.length,32);
@@ -308,4 +320,26 @@ test('seed 5678 generates both fill maps from one labelled patch', () => {
   assert.equal(hash(bytes),source.outputHash);
   assert.equal(hash(bytes.slice(6)),references[1].combinedHash);
   assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),references[1].exit);
+});
+
+test('skipped regions account for the next two form count reads in both row traces', () => {
+  for (const capture of read('brush-fill-row-iris-20261012').captures) {
+    let skipped = 0, nonzero = 0;
+    for (const fill of capture.observations.fills) {
+      const calls = fill.fillDecisionCalls;
+      for (const [i,call] of calls.entries()) {
+        if (call[0] !== 'SELECT-BRUSH' || call[6][0][0] !== 'nil') continue;
+        const size = call[5][0].value;
+        const prior = calls[i-1];
+        assert.equal(prior[0],'MY-FILL');
+        const count = Number(prior[6][0][2]);
+        const reads = fill.cformCountCallRows.filter(row=>row[1]>call[4]).slice(0,2);
+        assert.deepEqual(reads.map(row=>Number(row[3][0][2])),[count,countAfterSkippedRegion(count,size)]);
+        skipped++;
+        if (size) nonzero++;
+      }
+    }
+    assert.deepEqual([skipped,nonzero],capture.mode.endsWith('1234') ? [93,27] : [249,86]);
+  }
+  assert.throws(()=>countAfterSkippedRegion(500,101),/skipped region/);
 });

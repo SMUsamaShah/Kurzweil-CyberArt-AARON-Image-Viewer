@@ -11,10 +11,10 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Continue seed 5678 BRUSH-FILL(1,0) after its second PAINT-FILL.
-   Trace the remaining scans, skipped regions, counter changes and final maps.
-   Keep `node research/tools/derive-map-transition.mjs --verify` and the
-   three derive-first-fill comparisons as regressions.
+1. Check BRUSH-FILL(2,0) on seed 5678. The next PAINT-FILL uses width
+   13. Check its brush masks, scan order and BACK-FILL before expanding
+   the width-three and width-five painter. Keep the completed form as a
+   regression with `node research/tools/derive-map-transition.mjs --full --verify`.
 2. Check empty and single-point paths against RNG previews. Determine how
    the form receives COLORDEX and what triggers HUE outside the screen calls.
 

@@ -6,25 +6,41 @@ import { clearAaronFillMap } from './aaron-boundary-map.js';
 import { findNewStart } from './aaron-start.js';
 import { paintObservedFill } from './aaron-open-band.js';
 
+// The first CFORM-COUNT after a NIL selection still reads MY-FILL's
+// result. The following read reflects a second subtraction, without
+// flagging any more patch cells. Tested on the two row/iris captures.
+export function countAfterSkippedRegion(count, size) {
+  if (!Number.isSafeInteger(count) || !Number.isInteger(size) || size < 0 || size > 100)
+    throw new RangeError('expected a skipped region and integer form count');
+  return count - size;
+}
+
 // Measured descending row sequence for the first painted form at seed 5678.
-// Stop on the requested fill's return, before clearing the enclosing frame.
-export function paintFormPrefix({maps, frame, patchId, cformCount, colorDex, random, writer,
+// The last observed row is one below LY. Other forms can jump rows or
+// use iris handling, neither of which is covered by this adapter.
+export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, random, writer,
   fillCount, onRow, onPrepared, onPainted}) {
-  if (!Number.isInteger(fillCount) || fillCount < 1) throw new RangeError('invalid fill count');
+  if (fillCount !== undefined && (!Number.isInteger(fillCount) || fillCount < 1)) throw new RangeError('invalid fill count');
+  if (frame.ly < 1) throw new RangeError('unmeasured bottom edge');
   const scan = prepareAaronBrushFillScan(frame,patchId);
+  if (cformCount === undefined) {
+    cformCount = 0;
+    for (let x=frame.lx; x<frame.rx; x++) {
+      for (let y=frame.ly; y<frame.ty; y++) {
+        if (maps.patchMap[x*maps.height+y] === patchId) cformCount++;
+      }
+    }
+  }
   const fills = [];
   let previousIndex = -1;
-  for (let y = scan.y; y >= frame.ly; y--) {
+  for (let y = scan.y; y >= frame.ly-1; y--) {
     const region = fillAaronSubformFromRow({...scan,y,maps,cformCount,flagBit:32768});
     onRow?.(y,cformCount,region);
     if (!region) continue;
     cformCount = region.cformCount;
     const brush = selectAaronBrushProfile(region.subpartCount);
     if (!brush) {
-      // On the observed unpainted five-cell region the next count reader
-      // reports another decrement. Its cells remain flagged only once.
-      if (![0,5].includes(region.subpartCount)) throw new RangeError('unmeasured skipped region');
-      cformCount -= region.subpartCount;
+      cformCount = countAfterSkippedRegion(cformCount,region.subpartCount);
       continue;
     }
     if (brush.width !== 5) throw new RangeError('unmeasured form brush');
@@ -44,5 +60,6 @@ export function paintFormPrefix({maps, frame, patchId, cformCount, colorDex, ran
     if (fills.length === fillCount) return {fills,previousIndex,cformCount};
     clearAaronFillMap({maps,frame});
   }
-  throw new RangeError('insufficient painted regions');
+  if (fillCount !== undefined) throw new RangeError('insufficient painted regions');
+  return {fills,previousIndex,cformCount,returnValue:null};
 }

@@ -2,13 +2,15 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { verifyScreen5678 } from './verify-screen-5678.mjs';
-import { paintFormPrefix } from '../../engine/src/aaron-form-paint.js';
+import { paintObservedForm } from '../../engine/src/aaron-form-paint.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 
-const ids = ['before','observer','after'].map(role=>'fill-b7a113ce-5678-'+role);
+const full = process.argv.includes('--full');
+const kind = full ? 'form-return' : 'map-transition';
+const ids = full ? ['fill-b7a113ce-5678-after','fill-73fe29b4-5678-observer','fill-73fe29b4-5678-after'] : ['before','observer','after'].map(role=>'fill-b7a113ce-5678-'+role);
 const {lines,probeSourceHash,reportHash,endMarker} =
-  await verifyScreen5678(ids,'map-transition','map-transition',{isolated:true});
+  await verifyScreen5678(ids,kind,kind,{isolated:true});
 const root = 'research/introspection/evidence/';
 const read = name => JSON.parse(readFileSync(root+name+'.json'));
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -40,11 +42,12 @@ function ranges(map,value) {
   }
   return result;
 }
-expect('BEGIN map-transition');
+expect('BEGIN '+kind);
 expect('READY');
 const maps = {width:768,height:1080,patchMap:decode('PATCH'),fillMap:decode('FILL')};
 const options = {frame:{lx:175,rx:399,ly:459,ty:742},patchId:77,cformCount:14463,
   colorDex:read('form-colors').script[0].cfList[1].colorDex,fillCount:2};
+if (full) delete options.fillCount;
 const patch = ranges(maps.patchMap,options.patchId), background = ranges(maps.fillMap,2);
 assert(maps.fillMap.every(v=>v===0 || v===2));
 assert.equal(patch.reduce((n,[,len])=>n+len,0),options.cformCount);
@@ -63,8 +66,10 @@ function counter(count) {
 frameReader();
 const counts = [];
 let rows = 0, prepared = 0, previous, changed = 0;
-const result = paintFormPrefix({...options,maps,random,writer,
+const {cformCount:expectedCount,...input} = options;
+const result = paintObservedForm({...input,maps,random,writer,
   onRow(y,count,r) {
+    if (!rows) assert.equal(count,expectedCount);
     rows++;
     expect('IN SCAN-ROW '+tuple([175,399,y,77]));
     const point = r ? tuple(Object.values(r.seedStart)) : 'NIL';
@@ -110,7 +115,7 @@ const result = paintFormPrefix({...options,maps,random,writer,
     assert.deepEqual(fill.strokes.map(s=>s.points.length),ref.lengths);
     const copy = random.clone();
     assert.deepEqual(ref.exit.map(()=>copy.nextInt(100)),ref.exit);
-    if (prepared===1) {
+    if (full || prepared===1) {
       previous = decode('FILL');
       assert.deepEqual(maps.fillMap,previous);
       expect('OUT PAINT-FILL (NIL)');
@@ -121,14 +126,42 @@ const result = paintFormPrefix({...options,maps,random,writer,
     }
   },
 });
-assert.deepEqual(lines,['COMPLETE 2 360 NIL T T',endMarker]);
-assert.deepEqual([rows,prepared,changed,result.cformCount],[159,2,9181,523]);
+const terminal = {};
+if (full) {
+  assert.equal(result.returnValue,null);
+  expect('OUT BRUSH-FILL (NIL)');
+  assert.deepEqual(maps.fillMap,decode('FILL'));
+  assert.deepEqual(maps.patchMap,decode('PATCH'));
+  const preview = Array.from({length:3},()=>random.nextInt(100));
+  expect('EXIT '+[second.begin+second.bytes,...preview].join(' '));
+  assert.deepEqual(lines,['COMPLETE 2 650 NIL T T',endMarker]);
+  assert.deepEqual([rows,prepared,changed,result.cformCount],[285,2,9181,457]);
+  terminal.fillHash = hash(maps.fillMap);
+  terminal.remainingPatch = ranges(maps.patchMap,options.patchId);
+  terminal.cformCount = result.cformCount;
+} else {
+  assert.deepEqual(lines,['COMPLETE 2 360 NIL T T',endMarker]);
+  assert.deepEqual([rows,prepared,changed,result.cformCount],[159,2,9181,523]);
+}
 const bytes = Buffer.from(writer.output.replaceAll('\n','\r\n'));
 const end = second.begin+second.bytes;
 assert.deepEqual(bytes,image.subarray(first.begin-6,end));
 const summary = {ids,probeSourceHash,reportHash,options,patch,background,offset:first.offset,
   counts,rows,changed,bytes:bytes.length,outputHash:hash(bytes)};
-const file = root+'map-transition.json', text = JSON.stringify(summary)+'\n';
+if (full) {
+  const prefix = read('map-transition');
+  assert.deepEqual(patch,prefix.patch);
+  assert.deepEqual(background,prefix.background);
+  const {fillCount,...prefixOptions} = prefix.options;
+  assert.equal(fillCount,2);
+  assert.deepEqual(options,prefixOptions);
+  assert.equal(summary.outputHash,prefix.outputHash);
+  assert.deepEqual(counts.slice(0,5),prefix.counts);
+  delete summary.patch;
+  delete summary.background;
+  Object.assign(summary,terminal);
+}
+const file = root+kind+'.json', text = JSON.stringify(summary)+'\n';
 if (process.argv.includes('--verify')) assert.equal(readFileSync(file,'utf8'),text);
 else if (process.argv.includes('--write')) writeFileSync(file,text,{flag:'wx'});
 console.log({counts,rows,changed,bytes:bytes.length});
