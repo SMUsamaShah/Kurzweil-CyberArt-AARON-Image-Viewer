@@ -70,10 +70,31 @@ position is 1 and the second is disabled. Only the initial pick occurs.
 That case is explicitly bounded pending more short-path traces.
 
 The combined test checks 17,433 consecutive bytes from offset 54,013.
-It supplies 9,181 intervening cell changes. Of these, 1,152 occur in
-the old subframe and 8,029 in the new one. Map preparation, brush
-selection and the scene colour assignment remain inputs. Verify locally
-with `node research/tools/derive-first-fill.mjs --second --verify`.
+The lower-level check uses recorded PAINT-FILL entry maps. Run
+`node research/tools/derive-first-fill.mjs --second --verify`.
+
+## Preparing both maps from one labelled patch
+
+The [form test](../engine/test/aaron-open-band.test.js) starts at
+BRUSH-FILL(1,0) with the [target patch](introspection/evidence/map-transition.json),
+form frame, initial count, background cells, colour and aligned RNG.
+It generates both maps, chooses both width-five brushes and matches
+17,439 bytes from offset 54,007, including the initial brush command.
+The isolated observer and both controls matched the eight reference
+outputs. Run `node research/tools/derive-map-transition.mjs --verify`
+for the complete original patch maps, subsequent fill maps and trace.
+
+Across 159 descending scans, five regions yielded 6,818, 0, 5, 0 and
+7,112 accepted cells. The three middle regions select no brush. Clearing
+the enclosing frame after painting and processing them leaves five ones
+in the old subframe. The old subframe changes at 1,152 positions and the
+new one at 8,029. Neither fill map nor the 9,181 changes are portable
+test inputs. The five-cell case returns 7,640 from MY-FILL. A subsequent
+CFORM-COUNT reads 7,635. JS models that extra decrement for this case
+only. The second MY-FILL returns 523 while 528 patch cells remain.
+The observer ends map comparisons at the second PAINT-FILL entry.
+Separate full-fill traces verify painting through its return. Later
+rows, other forms and patch creation remain open.
 
 ## Generating paths from a map
 

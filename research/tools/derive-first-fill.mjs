@@ -91,16 +91,9 @@ if (second) {
   assert.equal(prior.previousIndex,first.previous);
   options.previousIndex = prior.previousIndex;
   draws.length = 0;
-  // Only the map changes are supplied between the two calls.
-  const changes = [];
-  for (let i=0; i<before.length; i++) {
-    if (maps.fillMap[i] === before[i]) continue;
-    const last = changes.at(-1);
-    if (last && last[0]+last[1] === i && last[2] === before[i]) last[1]++;
-    else changes.push([i,1,before[i]]);
-  }
-  assert.equal(changes.reduce((n,[,len])=>n+len,0),9181);
-  transition.changes = changes;
+  // Local comparison at the PAINT-FILL boundary. The form-level
+  // comparison independently generates this map in derive-map-transition.
+  assert.equal(before.reduce((n,v,i)=>n+Number(v!==maps.fillMap[i]),0),9181);
   writer.brush(brush);
   transition.from = first.begin;
   assert.equal(writer.output.replaceAll('\n','\r\n').length,first.bytes+6);
