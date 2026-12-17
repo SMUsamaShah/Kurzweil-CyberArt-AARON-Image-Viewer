@@ -138,17 +138,17 @@ export function paintOpenBand(options) {
   return paintBands(options, false);
 }
 
-// Complete only the observed width-three and width-five cases with no residual back-fill.
+// Complete only the observed width-three, five and thirteen cases with no residual back-fill.
 export function paintObservedFill(options) {
-  if (![3,5].includes(options.brushWidth) || !Number.isInteger(options.formBottom))
-    throw new RangeError('expected width three or five and an enclosing form bottom');
-  const edgeCore = getAaronBrushProfile(1).core;
-  const followCore = getAaronBrushProfile(options.brushWidth === 3 ? 1 : 2).core;
+  if (![3,5,13].includes(options.brushWidth) || !Number.isInteger(options.formBottom))
+    throw new RangeError('expected width three, five or thirteen and an enclosing form bottom');
+  const edgeCore = getAaronBrushProfile(options.brushWidth === 13 ? 2 : 1).core;
+  const followCore = getAaronBrushProfile({3:1,5:2,13:4}[options.brushWidth]).core;
   return paintBands({...options,followWidth:options.brushWidth,edgeCore,followCore},true);
 }
 
 function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previousIndex = -1,
-  frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback, formBottom, onSearch }, complete) {
+  frame, edgeCore, followCore, count, onStep, followWidth = 5, onFallback, formBottom, onSearch, onStroke }, complete) {
   // A standalone band can also start from an already selected form's colour.
   const candidates = script === undefined ? screenCandidates(colorDex) : screenFormCandidates(script, cdex, sdex);
   const [lx, rx, ly, ty] = frame;
@@ -175,8 +175,10 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
     for (const edge of edges) {
       const { followers } = beginObservedBand(random);
       let points = edge.points, direction = edge.direction;
-      if (complete) search(points,3);
+      const edgeWidth = followWidth === 13 ? 5 : 3;
+      if (complete) search(points,edgeWidth);
       for (let i = 0; i <= followers; i++) {
+        onStroke?.(points,i ? followWidth : edgeWidth,previousIndex);
         const { colorEvents, previousIndex: next } =
           sampleObservedScreenColors(random, points.length, candidates, previousIndex);
         previousIndex = next;
@@ -184,7 +186,7 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
         applyObservedNaturalBrushStrokeValue0(maps, { core: i ? followCore : edgeCore }, points, {
           insideFrame, screenAndStore: path => emitAaronScreenPath(writer, path, { colorEvents }),
         });
-        strokes.push({ points, brushWidth:i ? followWidth : 3, colorEvents, output: writer.output.slice(offset) });
+        strokes.push({ points, brushWidth:i ? followWidth : edgeWidth, colorEvents, output: writer.output.slice(offset) });
         if (!complete && strokes.length === count) return { strokes, paths, starts, previousIndex };
         direction = direction === 'CW' ? 'CCW' : 'CW';
         const start = search(points);

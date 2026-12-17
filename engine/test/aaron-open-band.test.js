@@ -44,9 +44,11 @@ test('an incoming map and frame produce eight strokes and an unpainted walk', ()
   assert.deepEqual(Array.from({ length: 3 }, () => random.nextInt(100)), units.at(-1).rngAfter);
 });
 
-test('ambiguous starting priority and stranded searches remain unsupported', () => {
+test('isolated value-one starts return NIL and ambiguous directions remain unsupported', () => {
   const maps = createAaronMaps(3,3);
   assert.throws(() => nextPathCell(maps, [1,1,0], 'CW'), /continuation/);
+  maps.fillMap[4] = 1;
+  assert.equal(nextPathCell(maps,[1,1,4],'CW'),null);
   maps.fillMap[7] = 1;
   assert.throws(() => nextPathCell(maps, [1,1,0], 'CW'), /neighborhood/);
   assert.throws(() => nextPathCell(maps, [1,1,0], 'wrong'), /direction/);
@@ -342,4 +344,32 @@ test('skipped regions account for the next two form count reads in both row trac
     assert.deepEqual([skipped,nonzero],capture.mode.endsWith('1234') ? [93,27] : [249,86]);
   }
   assert.throws(()=>countAfterSkippedRegion(500,101),/skipped region/);
+});
+
+test('two successive BRUSH-FILL calls share maps, writer, colour and RNG', () => {
+  const first = {...read('map-transition'),...read('form-return')};
+  const second = read('form-two');
+  const maps = createAaronMaps(768,1080);
+  for (const form of [first,second]) {
+    for (const [i,n] of form.patch) maps.patchMap.fill(form.options.patchId,i,i+n);
+  }
+  for (const [i,n] of first.background) maps.fillMap.fill(2,i,i+n);
+  const random = new Allegro501Random(5678);
+  for (let i=0;i<first.offset;i++) random.nextUint32();
+  const writer = new AaronStrokeWriter({mode:'small'});
+  const {cformCount,...options} = first.options;
+  const a = paintObservedForm({...options,maps,random,writer});
+  const counts = [];
+  const b = paintObservedForm({...second.options,maps,random,writer,previousIndex:a.previousIndex,
+    onRow(y,count,region) { if (region) counts.push(region.subpartCount); }});
+  assert.deepEqual(counts,second.counts);
+  assert.deepEqual(b.fills.map(fill=>fill.strokes.length),[135,41,54]);
+  assert.deepEqual(b.fills.map(fill=>fill.strokes[0].brushWidth),[5,3,3]);
+  assert.equal(b.cformCount,842);
+  assert.equal(b.previousIndex,25);
+  assert.equal(hash(maps.fillMap),second.fillHash);
+  const bytes = writer.output.replaceAll('\n','\r\n');
+  assert.equal(bytes.length,38513);
+  assert.equal(hash(bytes),second.combinedHash);
+  assert.deepEqual(second.exit.map(()=>random.nextInt(100)),second.exit);
 });

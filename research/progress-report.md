@@ -67,7 +67,7 @@ command separates the calls. The second contributes 58 strokes, 2,230
 points and 9,221 bytes. Its 2,508 draws include one PICK at screen 90.
 For that three-point path the gates are 35 and 91. The first rounded
 position is 1 and the second is disabled. Only the initial pick occurs.
-That case is explicitly bounded pending more short-path traces.
+The next form also has a three-point path with the second cut enabled.
 
 The combined test checks 17,433 consecutive bytes from offset 54,013.
 The lower-level check uses recorded PAINT-FILL entry maps. Run
@@ -112,6 +112,25 @@ with unrelated patch labels omitted. The local comparison uses the
 complete original maps. This is one controlled form. The caller still
 supplies its labelled patch, frame, assigned colour and initial
 random alignment. Row jumps, iris handling and other brush widths are open.
+
+## Second complete form
+
+The [second form](introspection/evidence/form-two.json) starts at byte
+71,446 with the exact maps from the preceding return. Both fresh controls
+match all eight artifacts. Run `node research/tools/derive-form-two.mjs --verify`
+to check 327 scan rows, 17 regions, 5,328 random draws, 230 screen calls
+and three boundary marks. All 21,074 output bytes and both final maps
+match. The portable test paints both forms from labelled patches without
+resetting state, matching 38,513 bytes. Label creation, frame bounds,
+colours and initial random alignment remain inputs.
+
+The three selected widths are 13, 3 and 5. Width 13 uses width 5 for
+its edge strokes, then width 13 for following strokes. At (290,959,4)
+the clockwise PATH-CELL returned NIL after one threshold draw and BPATH
+returned NIL. This does not cover a stranded step later in a walk.
+The short path starting at (322,910) had cuts at positions 1 and 2.
+Only the initial pick and position 2 consumed picks. The combined model
+was fitted on this painting. General short-path behavior is still open.
 
 ## Generating paths from a map
 

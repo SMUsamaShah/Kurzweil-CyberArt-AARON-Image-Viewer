@@ -153,10 +153,9 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
     if (position <= 0 || position >= pointCount) {
       throw new RangeError('unmeasured screen rounding boundary');
     }
-    // At length three the first cut rounds to 1. In the observed
-    // [1,-1] case only the initial PICK occurred (seed 5678, call 90).
-    if (pointCount === 3 && position === 1 && setup[1].position === -1) continue;
-    positions.add(position);
+    // Measured short paths omit a cut at point 1. The initial pick
+    // and a distinct cut at point 2 can both occur on a three-point path.
+    if (position > 1) positions.add(position);
   }
   const picks = Array.from(positions, beforePoint => ({ beforePoint, index: random.pick(candidates) }));
   return { setup, picks, ...deriveObservedScreenColors(previousIndex, picks) };
@@ -208,6 +207,10 @@ export function walkOpenBpath(random, width, step, start = null) {
     const limit = Math.fround(width * fraction);
     if (limit % 1 === 0.5) throw new RangeError('unmeasured BPATH rounding tie');
     const cell = step();
+    if (start && !cell) {
+      if (n) throw new RangeError('unmeasured stranded continuation');
+      return [];
+    }
     const closed = start && n >= 3 && cell[0] === start[0] && cell[1] === start[1];
     if (closed || n > Math.round(limit)) return cells.reverse();
     cells.push(cell);

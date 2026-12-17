@@ -11,10 +11,10 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Check BRUSH-FILL(2,0) on seed 5678. The next PAINT-FILL uses width
-   13. Check its brush masks, scan order and BACK-FILL before expanding
-   the width-three and width-five painter. Keep the completed form as a
-   regression with `node research/tools/derive-map-transition.mjs --full --verify`.
+1. Run `node research/tools/derive-form-two.mjs --verify` and extend from
+   form (2,0) using the original full patch map, CFRAME and scan inputs.
+   Check the next writer and random transitions and locate the first
+   unsupported brush or row transition.
 2. Check empty and single-point paths against RNG previews. Determine how
    the form receives COLORDEX and what triggers HUE outside the screen calls.
 

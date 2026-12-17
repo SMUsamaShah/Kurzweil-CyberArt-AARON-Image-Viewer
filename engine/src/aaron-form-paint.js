@@ -15,11 +15,11 @@ export function countAfterSkippedRegion(count, size) {
   return count - size;
 }
 
-// Measured descending row sequence for the first painted form at seed 5678.
+// Measured descending row sequence for the first two painted forms at seed 5678.
 // The last observed row is one below LY. Other forms can jump rows or
 // use iris handling, neither of which is covered by this adapter.
 export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, random, writer,
-  fillCount, onRow, onPrepared, onPainted}) {
+  previousIndex = -1, fillCount, onRow, onPrepared, onPainted, onSearch, onStroke}) {
   if (fillCount !== undefined && (!Number.isInteger(fillCount) || fillCount < 1)) throw new RangeError('invalid fill count');
   if (frame.ly < 1) throw new RangeError('unmeasured bottom edge');
   const scan = prepareAaronBrushFillScan(frame,patchId);
@@ -32,7 +32,6 @@ export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, r
     }
   }
   const fills = [];
-  let previousIndex = -1;
   for (let y = scan.y; y >= frame.ly-1; y--) {
     const region = fillAaronSubformFromRow({...scan,y,maps,cformCount,flagBit:32768});
     onRow?.(y,cformCount,region);
@@ -43,7 +42,7 @@ export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, r
       cformCount = countAfterSkippedRegion(cformCount,region.subpartCount);
       continue;
     }
-    if (brush.width !== 5) throw new RangeError('unmeasured form brush');
+    if (![3,5,13].includes(brush.width)) throw new RangeError('unmeasured form brush');
     writer.brush(brush.width);
     markAaronBoundaryBrush({maps,frame:region.frame,path:region.outline,
       profile:{...brush,perim:brush.perimeter}});
@@ -51,9 +50,9 @@ export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, r
     const bounds = [lx,rx,ly,ty];
     const start = findNewStart(maps,bounds);
     if (!start) throw new RangeError('unmeasured empty region');
-    onPrepared?.(region,start);
+    onPrepared?.(region,start,brush);
     const fill = paintObservedFill({maps,frame:bounds,formBottom:frame.ly,brushWidth:brush.width,
-      colorDex,previousIndex,random,writer});
+      colorDex,previousIndex,random,writer,onSearch,onStroke});
     previousIndex = fill.previousIndex;
     fills.push(fill);
     onPainted?.(fill);

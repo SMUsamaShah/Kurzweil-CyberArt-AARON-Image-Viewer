@@ -17,6 +17,8 @@ export function nextPathCell({ width, height, fillMap }, [x, y, z], direction) {
     if (value !== 1 || k < 1) throw new RangeError('unmeasured PATH-CELL neighborhood');
     return [x + ring[i][0], y + ring[i][1], (i - 2 * turn + 8) % 8];
   }
+  // Seed 5678, form 2: a value-one start with no continuation returned NIL.
+  if (fillMap[aaronMapIndex(width,height,x,y)] === 1) return null;
   throw new RangeError('no observed PATH-CELL continuation');
 }
 
