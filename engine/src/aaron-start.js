@@ -26,7 +26,7 @@ export function searchStrokeEnd(path, scan) {
 }
 
 export function findStrokeStart(maps, path, width) {
-  const read = (x,y) => maps.fillMap[aaronMapIndex(maps.width, maps.height, x, y)];
+  const read = (x,y) => x < 0 || y < 0 || x >= maps.width || y >= maps.height ? 0 : maps.fillMap[aaronMapIndex(maps.width, maps.height, x, y)];
   return searchStrokeEnd(path, point => scanForStart(read, point, width));
 }
 /**
@@ -38,14 +38,14 @@ export function findNewStart(maps, frame, visit) {
   return scanNewStart(maps, frame, frame[3], visit).start;
 }
 
-export function scanNewStart({ width, height, fillMap }, [lx,rx,ly,ty], top, visit) {
+export function scanNewStart({ width, height, fillMap }, [lx,rx,ly,ty], top, visit, resume = false) {
   if (!Number.isSafeInteger(top) || top < ly || top > ty)
     throw new RangeError('invalid SCAN-TOP');
   if (![lx,rx,ly,ty].every(Number.isSafeInteger) || lx > rx || ly > ty)
     throw new RangeError('invalid NEW-START frame');
   aaronMapIndex(width,height,lx,ly);
   aaronMapIndex(width,height,rx,ty);
-  for (let y = ty; y >= ly; y--) {
+  for (let y = resume ? top : ty; y >= ly; y--) {
     for (let x = lx; x <= rx; x++) {
       const index = x * height + y;
       if (fillMap[index] !== 1) continue;

@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Use the full seed 5678 patch map and row trace to test the next forms.
+3. Verify the [whole painter](progress-report.md#whole-scene-brushwork) and work upstream on outlines and label merges.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.

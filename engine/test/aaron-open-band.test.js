@@ -269,7 +269,7 @@ for (const seed of [1234,5678]) test('complete first fill without a stroke limit
   assert.equal(hash(bytes),f.outputHash);
   assert.equal(hash(maps.fillMap),f.finalHash);
   assert.deepEqual(Array.from({length:3},()=>random.nextInt(100)),f.exit);
-  assert.throws(()=>paintObservedFill({...f.options,brushWidth:7}),/width three/);
+  assert.throws(()=>paintObservedFill({...f.options,brushWidth:9}),/measured width/);
 });
 
 test('seed 5678 paints a complete form from one labelled patch', () => {

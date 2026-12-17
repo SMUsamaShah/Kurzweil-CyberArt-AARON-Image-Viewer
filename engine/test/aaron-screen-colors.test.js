@@ -109,7 +109,7 @@ test('PREFS matches all 101 gate values at four positions and the original follo
 
 test('screen model rejects unmeasured ties, invalid candidates and unordered decisions', () => {
   const fixed = { ranFloat: () => 0.25, integer: () => 90 };
-  assert.throws(() => sampleObservedScreenColors(fixed, 1, [27, 28, 29], -1), /singleton/);
+  assert.deepEqual(sampleObservedScreenColors(fixed, 1, [27, 28, 29], -1).picks, []);
   assert.throws(() => sampleObservedScreenColors(fixed, 10, [27, 28, 29], -1), /rounding/);
   assert.throws(() => sampleObservedScreenColors(fixed, 20, [1, 2, 3], -1), /palette/);
   assert.throws(() => deriveObservedScreenColors(1, [{ beforePoint: 1, index: 2 },

@@ -11,12 +11,9 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Run `node research/tools/derive-form-two.mjs --verify` and extend from
-   form (2,0) using the original full patch map, CFRAME and scan inputs.
-   Check the next writer and random transitions and locate the first
-   unsupported brush or row transition.
-2. Check empty and single-point paths against RNG previews. Determine how
-   the form receives COLORDEX and what triggers HUE outside the screen calls.
+1. Keep the seed 5678 full paint pass green with `node research/tools/derive-whole-scene.mjs --verify`.
+2. Generate the first outline from geometry and compare the 54,007-byte image prefix.
+3. Identify the producer of the three label aliases and verify when they apply.
 
 ## Completion criteria
 
@@ -25,7 +22,7 @@ matches all four eight-stroke samples with supplied visible paths.
 | 1. Writer replay · complete for two seeds | Retain exact full-stream state and bytes using supplied calls and palette |
 | 2. Brush and freehand rules · partial | Use the measured selector in its caller. Resolve FREE-PATH stop mismatches where they affect the reference form and verify independent cases |
 | 3. Complete drawing unit · partial | Start with form geometry and incoming state. Generate paths, colours, writer bytes and map changes for the form and a second case |
-| 4. Paint a captured scene · open | Generate an exact complete AA0 from ordered scene and form inputs without supplied strokes or writer calls. Compare the rendering as well |
+| 4. Paint a captured scene · brushwork exact on 5678, outlines supplied | Generate an exact complete AA0 from ordered scene and form inputs without supplied strokes or writer calls. Compare the rendering as well |
 | 5. Standalone generation · open | Generate palette, plan, placement, figures, plants, visibility and geometry from seed and configuration. Match files and random state on independent holdouts |
 
 ## Keep the work focused

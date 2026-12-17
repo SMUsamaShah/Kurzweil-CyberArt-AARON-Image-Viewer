@@ -2,10 +2,11 @@
 
 **17 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
 The viewer works and the provisional generator makes original AA files.
-It still uses substitute rules for composition, figures, palettes and painting.
+The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for one supplied scene.
 
 | What JavaScript receives | Verified result |
 |---|---|
+| [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. Adding the original palette and outlines gives an identical 421,562-byte AA0 |
 | Original palette and every writer call | 2/2 complete files match byte for byte, covering 61,273 calls |
 | Recorded visible paths, colour bases and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |
 | Incoming map, bounds, brush width, colour base and aligned RNG | Seed 5678 completes its first fill. All 70 stroke calls, 8,206 bytes, 2,518 draws and the final map match |
@@ -18,8 +19,7 @@ It still uses substitute rules for composition, figures, palettes and painting.
 | Assigned form colours and recorded picks, seed 5678 at 768×1080 | 2,888/2,888 screen colour writes match across 3,697 calls. Three more writes come from HUE outside those calls |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Check the remaining forms against the full labelled map.
-Then paint the complete scene and
+**Next step.** Generate the outlines from geometry and derive the patch label merges. Then
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 

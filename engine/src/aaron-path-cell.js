@@ -31,3 +31,18 @@ export function generateOpenBpath(random, maps, start, direction, onStep) {
     return pos;
   }, start);
 }
+
+export function generateBackPath(random, maps, start, direction) {
+  const single = { aPrecision:'single', bPrecision:'single' };
+  const length = Math.round(Math.fround(maps.width * random.ranFloat(0.1,0.2,single)));
+  const path = [];
+  let cell = start;
+  for (let n=0; n<=length*1.25+2; n++) {
+    const limit = Math.round(Math.fround(length * random.ranFloat(0.75,1.25,single)));
+    cell = nextPathCell(maps,cell,direction);
+    if (!cell || n > limit || (n >= 3 && cell[0] === start[0] && cell[1] === start[1]))
+      return path.reverse();
+    path.push([cell[0],cell[1]]);
+  }
+  throw new RangeError('unexpected back-fill length');
+}

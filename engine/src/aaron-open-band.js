@@ -2,8 +2,8 @@ import { getAaronBrushProfile } from './aaron-brushes.js';
 import { aaronMapIndex } from './aaron-maps.js';
 import { applyObservedNaturalBrushStrokeValue0 } from './aaron-brush-stroke.js';
 import { beginObservedBand, emitAaronScreenPath, sampleObservedScreenColors, screenCandidates, screenFormCandidates } from './aaron-screen-path.js';
-import { findNewStart, findStrokeStart } from './aaron-start.js';
-import { generateOpenBpath } from './aaron-path-cell.js';
+import { scanNewStart, findStrokeStart } from './aaron-start.js';
+import { generateBackPath, generateOpenBpath } from './aaron-path-cell.js';
 
 // Width-five END-START candidate after painting. Search only the measured
 // near-head cases. A distant or absent start may depend on later path points.
@@ -138,12 +138,13 @@ export function paintOpenBand(options) {
   return paintBands(options, false);
 }
 
-// Complete only the observed width-three, five and thirteen cases with no residual back-fill.
+const brushId = {3:1,5:2,7:3,13:4,17:5,19:6};
+const edgeBrush = {3:1,5:1,7:2,13:2,17:3,19:4};
 export function paintObservedFill(options) {
-  if (![3,5,13].includes(options.brushWidth) || !Number.isInteger(options.formBottom))
-    throw new RangeError('expected width three, five or thirteen and an enclosing form bottom');
-  const edgeCore = getAaronBrushProfile(options.brushWidth === 13 ? 2 : 1).core;
-  const followCore = getAaronBrushProfile({3:1,5:2,13:4}[options.brushWidth]).core;
+  if (!Number.isInteger(options.brushWidth) || !edgeBrush[options.brushWidth] || !Number.isInteger(options.formBottom))
+    throw new RangeError('expected measured width and an enclosing form bottom');
+  const edgeCore = getAaronBrushProfile(edgeBrush[options.brushWidth]).core;
+  const followCore = getAaronBrushProfile(brushId[options.brushWidth]).core;
   return paintBands({...options,followWidth:options.brushWidth,edgeCore,followCore},true);
 }
 
@@ -154,8 +155,8 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
   const strokes = [], paths = [], starts = [];
-  function fallback() {
-    const result = findNewStart(maps,frame);
+  function fallback(top = ty) {
+    const result = scanNewStart(maps,frame,top,undefined,true).start;
     onSearch?.('NEW-START',result);
     return result;
   }
@@ -167,6 +168,18 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
     onFallback?.(next);
     return next;
   }
+  function paint(points,width,core) {
+    if (complete && points.length > 3 * width) core = getAaronBrushProfile(brushId[width]).perimeter;
+    onStroke?.(points,width,previousIndex);
+    const { colorEvents, previousIndex: next } =
+      sampleObservedScreenColors(random, points.length, candidates, previousIndex);
+    previousIndex = next;
+    const offset = writer.output.length;
+    applyObservedNaturalBrushStrokeValue0(maps, { core }, points, {
+      insideFrame, screenAndStore: path => path.length > 1 && emitAaronScreenPath(writer, path, { colorEvents }),
+    });
+    strokes.push({ points, brushWidth:width, colorEvents, output: writer.output.slice(offset) });
+  }
   const bands = planFillBands(maps,frame,complete ? formBottom : ly);
   if (complete && !fallback()) throw new RangeError('missing initial fill start');
   let bandCount = 0;
@@ -175,18 +188,10 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
     for (const edge of edges) {
       const { followers } = beginObservedBand(random);
       let points = edge.points, direction = edge.direction;
-      const edgeWidth = followWidth === 13 ? 5 : 3;
+      const edgeWidth = getAaronBrushProfile(edgeBrush[followWidth]).width;
       if (complete) search(points,edgeWidth);
       for (let i = 0; i <= followers; i++) {
-        onStroke?.(points,i ? followWidth : edgeWidth,previousIndex);
-        const { colorEvents, previousIndex: next } =
-          sampleObservedScreenColors(random, points.length, candidates, previousIndex);
-        previousIndex = next;
-        const offset = writer.output.length;
-        applyObservedNaturalBrushStrokeValue0(maps, { core: i ? followCore : edgeCore }, points, {
-          insideFrame, screenAndStore: path => emitAaronScreenPath(writer, path, { colorEvents }),
-        });
-        strokes.push({ points, brushWidth:i ? followWidth : edgeWidth, colorEvents, output: writer.output.slice(offset) });
+        paint(points,i ? followWidth : edgeWidth,i ? followCore : edgeCore);
         if (!complete && strokes.length === count) return { strokes, paths, starts, previousIndex };
         direction = direction === 'CW' ? 'CCW' : 'CW';
         const start = search(points);
@@ -203,9 +208,32 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
     if (!complete) break;
   }
   if (complete) {
-    // Both terminal BACK-FILL passes searched once and found no remaining start.
-    for (let i = 0; i < 2; i++) {
-      if (fallback()) throw new RangeError('nonempty BACK-FILL is not measured');
+    for (const [width,core] of [[followWidth,followCore],[3,getAaronBrushProfile(1).core]]) {
+      let top = ty;
+      for (let start = fallback(top); start; start = fallback(top)) {
+        let direction = 'CW';
+        // A group builds its first path before drawing the group size.
+        // A successful final END-START can consume a discarded path.
+        let points = generateBackPath(random,maps,start,direction);
+        const count = random.integer(3,8);
+        for (let i=0; i<count; i++) {
+          paint(points,width,core);
+          const next = findStrokeStart(maps,points,width);
+          onSearch?.('END-START',next);
+          if (!next) break;
+          // The two isolated endpoints restart at their row. The
+          // second pass starts at the top again with the small brush.
+          let neighbors = 0;
+          for (const dx of [-1,0,1]) for (const dy of [-1,0,1])
+            if ((dx || dy) && maps.fillMap[(next[0]+dx)*maps.height+next[1]+dy] === 1) neighbors++;
+          if (neighbors < 2) {
+            top = next[1];
+            break;
+          }
+          direction = direction === 'CW' ? 'CCW' : 'CW';
+          points = generateBackPath(random,maps,next,direction);
+        }
+      }
     }
     return { strokes, paths, starts, previousIndex, bandCount, finalBrushWidth:3 };
   }

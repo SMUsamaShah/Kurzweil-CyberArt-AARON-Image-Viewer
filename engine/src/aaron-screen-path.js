@@ -47,7 +47,7 @@ export function emitAaronScreenPath(writer, points, {
     }
     if (index < points.length) {
       if (index === 0) writer.moveTo(points[index], { redraw });
-      else writer.drawTo(points[index], { redraw });
+      else if (points[index].some((v,i)=>v !== points[index-1][i])) writer.drawTo(points[index], { redraw });
     }
   }
   return writer;
@@ -138,7 +138,6 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
   if (!Number.isSafeInteger(previousIndex) || previousIndex < -1) {
     throw new RangeError('invalid previous index');
   }
-  if (pointCount === 1) throw new RangeError('unmeasured singleton RNG schedule');
   const single = { aPrecision: 'single', bPrecision: 'single' };
   const setup = [[0.25, 0.4], [0.55, 0.75]].map(([a, b]) => {
     const fraction = random.ranFloat(a, b, single);
@@ -147,9 +146,9 @@ export function sampleObservedScreenColors(random, pointCount, candidates, previ
     if (Math.abs(product - rounded) === 0.5) throw new RangeError('unmeasured screen rounding boundary');
     return { fraction, ...sampleScreenPreference(random, rounded) };
   });
-  const positions = new Set(pointCount ? [0] : []);
+  const positions = new Set(pointCount > 1 ? [0] : []);
   for (const { position } of setup) {
-    if (!pointCount || position === -1) continue;
+    if (pointCount < 2 || position === -1) continue;
     if (position <= 0 || position >= pointCount) {
       throw new RangeError('unmeasured screen rounding boundary');
     }
@@ -205,7 +204,7 @@ export function walkOpenBpath(random, width, step, start = null) {
   for (let n = 0; n <= width / 4 + 1; n++) {
     const fraction = random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' });
     const limit = Math.fround(width * fraction);
-    if (limit % 1 === 0.5) throw new RangeError('unmeasured BPATH rounding tie');
+    if (limit % 1 === 0.5 && n === Math.ceil(limit)) throw new RangeError('unmeasured BPATH rounding tie');
     const cell = step();
     if (start && !cell) {
       if (n) throw new RangeError('unmeasured stranded continuation');

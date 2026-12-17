@@ -2,6 +2,44 @@
 
 [Current status](../progress-report.md) · [Next test](execution-plan.md) · [Earlier log](https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer/blob/b60d441cea16f9afc7f887c6a957e0dd533b40f6/research/progress-report.md)
 
+## Whole scene brushwork
+
+17 December 2026 · Seed 5678 at 768×1080. The [painter](../engine/src/aaron-form-paint.js)
+takes one pair of maps and 77 ordered forms. Starting 2,779 draws into the
+seeded stream, it runs continuously without recorded strokes, writer calls,
+random results or per-form resets. The [test](../engine/test/aaron-whole-scene.test.js)
+checks the portable [fixture](introspection/evidence/whole-scene.json).
+
+The [local audit](tools/derive-whole-scene.mjs) verifies the [probe](introspection/whole-scene.cl)
+and both bracketing isolated controls with verifyScreen5678. All eight artifacts
+match. It compares 8,909 scan rows, 312 brush selection inputs, 62 fills,
+3,697 screen paths including empties, brush widths, previous colours, stream
+positions and random previews. All 103,413 RAN arguments and results match
+at single precision, as do both final maps and image bytes [54007,419162).
+The 18-byte trailer also matches. With 56,389 supplied prefix bytes the
+421,562-byte AA0 matches the original SHA-256. No separate raster test here.
+
+The four singleton paths consume setup draws without emitting moves. Long
+strokes use the perimeter. Residual painting draws a path length from
+0.1–0.2 times canvas width, then varies the rounded limit at each step.
+Two isolated endpoints resume scanning from that row. REA's retained
+FILL-IRIS listing at 1fe23d21 and 1fe24026–1fe240df explains the asymmetric
+vertical margins. Inward searches repeat each span until the column loop
+ends. These are bounded models of the measured scene.
+
+Still supplied are form order, frames, initial counts, patch IDs, assigned
+colour bases, iris roles and colour, 17 feature edges and initial maps.
+Label aliases 2 and 27 to 28 and 14 to 24 were inferred from the map
+difference and applied up front. Their timing and producer remain unknown.
+The prefix contains the header, palette and outlines. This seed informed
+development. Another scene is needed to test generality.
+
+```powershell
+node --test --test-isolation=none engine/test/aaron-whole-scene.test.js
+node research/tools/derive-whole-scene.mjs --verify
+node research/tools/paint-whole-scene.mjs research/extracted/local-oracle/external-runs/fill-912db624-5678-before/capture/aa0 research/extracted/repaint-new.aa0
+```
+
 ## Full paintings
 
 Run [check-generator.mjs](tools/check-generator.mjs) from the repository root
