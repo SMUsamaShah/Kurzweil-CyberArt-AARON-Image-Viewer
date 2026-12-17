@@ -2,10 +2,11 @@
 
 **17 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
 The viewer works and the provisional generator makes original AA files.
-The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for one supplied scene.
+The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for two supplied scenes.
 
 | What JavaScript receives | Verified result |
 |---|---|
+| [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. Both scenes also match their original Canvas renders exactly |
 | [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. Adding the original palette and outlines gives an identical 421,562-byte AA0 |
 | Original palette and every writer call | 2/2 complete files match byte for byte, covering 61,273 calls |
 | Recorded visible paths, colour bases and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |

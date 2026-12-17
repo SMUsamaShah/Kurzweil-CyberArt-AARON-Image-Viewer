@@ -155,8 +155,10 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
   const [lx, rx, ly, ty] = frame;
   const insideFrame = (x, y) => x >= lx && x <= rx && y >= ly && y <= ty;
   const strokes = [], paths = [], starts = [];
-  function fallback(top = ty) {
+  let scanTop = ty;
+  function fallback(top = scanTop) {
     const result = scanNewStart(maps,frame,top,undefined,true).start;
+    if (result) scanTop = result[1];
     onSearch?.('NEW-START',result);
     return result;
   }
@@ -182,6 +184,9 @@ function paintBands({ maps, random, writer, script, cdex, sdex, colorDex, previo
   }
   const bands = planFillBands(maps,frame,complete ? formBottom : ly);
   if (complete && !fallback()) throw new RangeError('missing initial fill start');
+  // Seed 1234, face. The first fallback skips four surviving cells
+  // on the initial row. Subsequent searches can reuse the same row.
+  if (complete) scanTop--;
   let bandCount = 0;
   for (const {edges} of bands) {
     bandCount++;

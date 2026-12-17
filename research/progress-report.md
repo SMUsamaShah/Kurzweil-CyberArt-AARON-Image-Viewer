@@ -17,7 +17,7 @@ match. It compares 8,909 scan rows, 312 brush selection inputs, 62 fills,
 positions and random previews. All 103,413 RAN arguments and results match
 at single precision, as do both final maps and image bytes [54007,419162).
 The 18-byte trailer also matches. With 56,389 supplied prefix bytes the
-421,562-byte AA0 matches the original SHA-256. No separate raster test here.
+421,562-byte AA0 matches the original SHA-256.
 
 The four singleton paths consume setup draws without emitting moves. Long
 strokes use the perimeter. Residual painting draws a path length from
@@ -38,6 +38,28 @@ development. Another scene is needed to test generality.
 node --test --test-isolation=none engine/test/aaron-whole-scene.test.js
 node research/tools/derive-whole-scene.mjs --verify
 node research/tools/paint-whole-scene.mjs research/extracted/local-oracle/external-runs/fill-912db624-5678-before/capture/aa0 research/extracted/repaint-new.aa0
+```
+
+The second [fixture](introspection/evidence/whole-scene-1234.json) uses the
+[seed 1234 probe](introspection/whole-scene-1234.cl) with a fresh isolated
+triplet. All 60 forms, 6,894 rows, 123 selections, 27 fills, 2,066 paths,
+104,032 draws and both final maps match. The 407,907 brushwork bytes plus
+trailer follow an 18,662-byte supplied prefix. This case uses offset 3,333,
+alias 9 to 19 and eight feature edges. Colour bases are taken from the
+candidate triples passed to PICK. Choices are generated in JS. Two more
+bases (73 and 85) and the first fallback below the initial row were needed.
+The face starts at row 1068 and resumes at 1067 despite four surviving
+cells on 1068. This is a tested model for these scenes only.
+
+The [PNG exporter](tools/render-canvas.mjs) runs the original script.js
+renderImage in headless Chrome. Set CHROME_PATH for other installations.
+Original and rebuilt PNGs matched byte for byte for each seed in the same
+browser. This comparison covers the viewer, not the Windows rasterizer.
+
+```powershell
+node research/tools/derive-whole-scene.mjs --1234 --verify
+node research/tools/paint-whole-scene.mjs research/extracted/local-oracle/external-runs/fill-e32078ad-1234-before/capture/aa0 research/extracted/portrait-new.aa0 --1234
+node research/tools/render-canvas.mjs research/extracted/portrait-new.aa0 research/extracted/portrait-new.png
 ```
 
 ## Full paintings

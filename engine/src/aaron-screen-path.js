@@ -110,8 +110,8 @@ export function sampleScreenPreference(random, position) {
   return { gate, position: gate <= 90 ? position : -1 };
 }
 
-// Distinct COLORDEX results from the seed-5678 painting.
-const measuredBases = new Set([3,24,27,33,36,42,45,48,51,54,57,88,97,100,103,106,145]);
+// Distinct COLORDEX results from the seed-5678 and seed-1234 paintings.
+const measuredBases = new Set([3,24,27,33,36,42,45,48,51,54,57,73,85,88,97,100,103,106,145]);
 
 export function screenFormCandidates(script, cdex, sdex) {
   const form = selectAaronBrushFillForm(script, cdex, sdex);

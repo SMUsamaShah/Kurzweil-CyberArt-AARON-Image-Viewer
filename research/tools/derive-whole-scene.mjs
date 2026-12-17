@@ -2,30 +2,33 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
-import { verifyScreen5678 } from './verify-screen-5678.mjs';
+import { verifyScreenSeed } from './verify-screen-5678.mjs';
 import { paintObservedScene } from '../../engine/src/aaron-form-paint.js';
 import { AaronStrokeWriter } from '../../engine/src/aaron-stroke-writer.js';
 import { Allegro501Random } from '../../engine/src/allegro-random.js';
 
-const ids = ['before','observer','after'].map(role=>'fill-912db624-5678-'+role);
+const portrait = process.argv.includes('--1234');
+const seed = portrait ? 1234 : 5678;
+const kind = portrait ? 'whole-scene-1234' : 'whole-scene';
+const ids = ['before','observer','after'].map(role=>(portrait?'fill-e32078ad-1234-':'fill-912db624-5678-')+role);
 const {lines,probeSourceHash,reportHash,endMarker} =
-  await verifyScreen5678(ids,'whole-scene','whole-scene',{isolated:true});
+  await verifyScreenSeed(seed,ids,kind,kind,{isolated:true});
 const base = 'research/introspection/evidence/';
-const fixture = base+'whole-scene.json';
+const fixture = base+kind+'.json';
 const image = readFileSync('research/extracted/local-oracle/external-runs/'+ids[1]+'/capture/image');
-const {script} = JSON.parse(readFileSync(base+'form-colors.json'));
+const {script} = portrait ? {} : JSON.parse(readFileSync(base+'form-colors.json'));
 const hash = data => createHash('sha256').update(data).digest('hex');
 const numbers = line => (line.match(/-?\d+/g) ?? []).map(Number);
-assert.deepEqual(lines.splice(0,2),['BEGIN whole-scene','READY']);
+assert.deepEqual(lines.splice(0,2),['BEGIN '+kind,'READY']);
 assert.equal(lines.pop(),endMarker);
-assert.equal(lines.pop(),'COMPLETE 62 142395 NIL 77 T');
-assert.equal(lines.filter(l=>l.startsWith('IN ')).length,142395);
+assert.equal(lines.pop(),portrait?'COMPLETE 27 129560 NIL 60 T':'COMPLETE 62 142395 NIL 77 T');
+assert.equal(lines.filter(l=>l.startsWith('IN ')).length,portrait?129560:142395);
 const groups = [];
 for (const line of lines) {
   if (line.startsWith('STATE ENTER ')) groups.push([]);
   groups.at(-1).push(line);
 }
-assert.equal(groups.length,77);
+assert.equal(groups.length,portrait?60:77);
 const decoded = lines.filter(l=>l.startsWith('MAP ')).map(line=>{
   const [width,height,...runs] = numbers(line);
   assert.deepEqual([width,height],[768,1080]);
@@ -45,18 +48,21 @@ const [patchMap,fillMap,finalFill,finalPatch] = decoded;
 const maps = {width:768,height:1080,patchMap,fillMap};
 // These scene-specific label aliases are supplied. When and how they
 // are selected is still upstream of this comparison.
-const aliases = {2:28,27:28,14:24};
+const aliases = portrait ? {9:19} : {2:28,27:28,14:24};
 for (let i=0;i<patchMap.length;i++) patchMap[i] = aliases[patchMap[i]] ?? patchMap[i];
 const forms = groups.map((g,i)=>{
   const first = key => numbers(g.find(l=>l.startsWith(key)));
   const [cdex,sdex] = first('IN BRUSH-FILL ');
   const [lx,rx,ly,ty] = first('FRAME ');
   const patchId = first('IN SCAN-ROW ')[3];
-  const colorDex = script[sdex].cfList[cdex]?.colorDex;
-  const irisColor = [7,8,45,46].includes(i) ? 69 : undefined;
-  const cformCount = i===8 ? undefined : first('OUT CFORM-COUNT ')[0];
+  // For the portrait only the candidate triple is supplied, never the choices.
+  const picks = g.filter(l=>l.startsWith('IN PICK '));
+  const colorDex = portrait ? (picks.length ? numbers(picks[0])[0] : undefined) : script[sdex].cfList[cdex]?.colorDex;
+  for (const pick of picks) assert.deepEqual(numbers(pick),[colorDex,colorDex+1,colorDex+2]);
+  const irisColor = (portrait ? [5,6,39,40] : [7,8,45,46]).includes(i) ? 69 : undefined;
+  const cformCount = !g.some(l=>l.startsWith('OUT CFORM-COUNT ')) ? undefined : first('OUT CFORM-COUNT ')[0];
   const features = g.filter(l=>l.startsWith('FEATURE ')).map(line=>{
-    const edge = Array.from(line.matchAll(/\(([\d.]+)d0 ([\d.]+)d0\)/g),
+    const edge = Array.from(line.matchAll(/\(([\d.]+)d0 ([\d.]+)(?:d0)?\)/g),
       ([,x,y])=>({x:Number(x),y:Number(y),xPrecision:'double',yPrecision:'double'}));
     assert.equal(edge.length,line.split('(').length-2);
     return edge;
@@ -83,8 +89,8 @@ class AuditRandom extends Allegro501Random {
     return value;
   }
 }
-const offset = 2779, begin = 54007;
-const random = new AuditRandom(5678);
+const offset = portrait?3333:2779, begin = portrait?16280:54007;
+const random = new AuditRandom(seed);
 for (let i=0;i<offset;i++) random.nextUint32();
 const writer = new AaronStrokeWriter({mode:'small'});
 const bytes = () => Buffer.from(writer.output.replaceAll('\n','\r\n'));
@@ -124,24 +130,24 @@ const result = paintObservedScene({forms,maps,random,writer,
     assert.deepEqual(numbers(groups[index].at(-1)),state());
   },
 });
-assert.deepEqual([rowCount,pathCount,result.fills],[8909,3697,62]);
+assert.deepEqual([rowCount,pathCount,result.fills],portrait?[6894,2066,27]:[8909,3697,62]);
 assert.deepEqual(patchMap,finalPatch);
 assert.deepEqual(fillMap,finalFill);
 const observed = lines.filter(l=>l.startsWith('IN RAN ') || l.startsWith('OUT RAN '));
-assert.equal(draws.length,103413);
+assert.equal(draws.length,portrait?104032:103413);
 assert.equal(observed.length,2*draws.length);
 for (const [i,[a,b,v]] of draws.entries()) {
   assert.equal(observed[2*i],'IN RAN ('+a+' '+b+')');
   assert.equal(Math.fround(Number(observed[2*i+1].slice(9,-1))),v);
 }
 const end = begin+bytes().length;
-assert.equal(end,419162);
+assert.equal(end,portrait?424187:419162);
 assert(bytes().equals(image.subarray(begin,end)));
 writer.end(768,1080);
 assert(bytes().equals(image.subarray(begin)));
 const aa0 = readFileSync('research/extracted/local-oracle/external-runs/'+ids[1]+'/capture/aa0');
 const prefix = aa0.subarray(0,aa0.length-image.length+begin);
-assert.equal(prefix.length,56389);
+assert.equal(prefix.length,portrait?18662:56389);
 assert(Buffer.concat([prefix,bytes()]).equals(aa0));
 const checks = {prefix:hash(prefix),aa0:hash(aa0),begin,end,draws:draws.length,rowCount,pathCount,selections,...result,
   suffix:hash(bytes()),patch:hash(Buffer.from(finalPatch.buffer)),fill:hash(finalFill)};
