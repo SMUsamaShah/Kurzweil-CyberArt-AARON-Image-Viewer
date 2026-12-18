@@ -201,6 +201,20 @@ point-to-writer calls and byte slices, then writes the compact retained
 fixture. `-Mode screen-unit-seed-5678` repeats this capture on an independent
 painting. Both completed runs preserved their respective baseline AA0 hashes.
 
+#### When does AA0 become usable?
+
+Run `node research/tools/watch-aa0.mjs` before launching a fresh isolated
+run to sample the staged files without opening a second oracle. On December
+18, geometry-d419bc-1234-after took 121.6 seconds. At roughly 150 ms polling
+intervals, image was already 424,014 bytes at +117.66 seconds from first
+observation. The first AA0 sample at +117.82 seconds was only 34,022 bytes.
+At +117.98 seconds it had the end marker and all 426,587 bytes with the
+archived control hash. No AA1 was seen before cleanup. This measures file
+availability for this runner, not display timing or other playback modes.
+The runner already checks the end marker and reports every two seconds.
+Use the committed fixtures for repeated JS tests. A partial AA0 is unsafe
+as a comparison target.
+
 #### `C:\temp` staging and permissions
 
 The archived application and its Lisp probes use absolute paths such as

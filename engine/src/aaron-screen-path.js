@@ -110,8 +110,8 @@ export function sampleScreenPreference(random, position) {
   return { gate, position: gate <= 90 ? position : -1 };
 }
 
-// Distinct COLORDEX results from the seed-5678 and seed-1234 paintings.
-const measuredBases = new Set([3,24,27,33,36,42,45,48,51,54,57,73,85,88,97,100,103,106,145]);
+// Distinct COLORDEX results from the three controlled paintings.
+const measuredBases = new Set([0,3,9,15,18,21,24,27,33,36,42,45,48,51,54,57,60,73,78,81,84,85,88,97,100,103,106,118,133,136,145]);
 
 export function screenFormCandidates(script, cdex, sdex) {
   const form = selectAaronBrushFillForm(script, cdex, sdex);
@@ -200,7 +200,7 @@ export function predictOpenBpath(random, width) {
 // The closing step, like the first step beyond the limit, is discarded.
 export function walkOpenBpath(random, width, step, start = null) {
   const cells = [];
-  if (![320, 768].includes(width)) throw new RangeError('unmeasured BPATH width');
+  if (![320, 640, 768].includes(width)) throw new RangeError('unmeasured BPATH width');
   for (let n = 0; n <= width / 4 + 1; n++) {
     const fraction = random.ranFloat(0.075, 0.25, { aPrecision: 'single', bPrecision: 'single' });
     const limit = Math.fround(width * fraction);

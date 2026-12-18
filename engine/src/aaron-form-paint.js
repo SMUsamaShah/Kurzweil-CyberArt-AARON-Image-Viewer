@@ -94,10 +94,18 @@ export function paintObservedForm({maps, frame, patchId, cformCount, colorDex, r
 
 // Input labels must already reflect the scene's patch merges. Form counts
 // come from the scene and can differ from the surviving labelled area.
-export function paintObservedScene({forms, maps, random, writer, onForm, onRow, onStroke, onExit}) {
+export function paintObservedScene({forms, alignment = {}, maps, random, writer, onForm, onRow, onStroke, onExit}) {
   let previousIndex = -1, fills = 0;
-  for (const form of forms) {
+  for (const [index,form] of forms.entries()) {
+    // Optional measured gaps outside the traced RAN calls. No inferred
+    // distribution or seed-specific decision is built into the painter.
+    const {before=0,inside=0} = alignment[index] ?? {};
+    for (const n of [before,inside]) {
+      if (!Number.isSafeInteger(n) || n < 0) throw new RangeError('invalid random gap');
+    }
+    for (let i=0; i<before; i++) random.nextUint32();
     onForm?.(form,previousIndex);
+    for (let i=0; i<inside; i++) random.nextUint32();
     const result = paintObservedForm({...form,maps,random,writer,previousIndex,onRow,onStroke});
     previousIndex = result.previousIndex;
     fills += result.fills.length;

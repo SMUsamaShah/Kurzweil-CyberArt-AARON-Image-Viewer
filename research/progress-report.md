@@ -2,7 +2,41 @@
 
 [Current status](../progress-report.md) · [Next test](execution-plan.md) · [Earlier log](https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer/blob/b60d441cea16f9afc7f887c6a957e0dd533b40f6/research/progress-report.md)
 
+## Outline geometry
+
+The [seed 1234 audit](tools/derive-outline-lines.mjs) starts with ordered
+EDGE vertices after freehand and clipping. Skipping targets in the same
+rounded pixel as the last retained vertex and wrapping to the start
+reproduces all 4,070 LINE-MAPPING pairs. Target visibility selects 3,933
+OCCL-PLOT calls. Visibility alone does not predict the final 792 vectors.
+The first form (16,1) has no further occlusion. Its 56 vertices produce
+54 vectors and 1,026 bytes. The repaint tool skips those bytes on disk.
+Run `node research/tools/derive-outline-lines.mjs --verify` locally.
+
+The earlier geometry-d419bc-1234-observer changed the drawing at offset
+15,143 and is excluded. The lighter [probe](introspection/outline-lines-1234.cl)
+records a single prepared edge per mapped form. The [fixture](introspection/evidence/outline-lines-1234.json)
+binds the report to controls and keeps only the first form's vertices.
+
 ## Whole scene brushwork
+
+18 December 2026 · [Seed 456069](introspection/evidence/whole-scene-456069.json)
+adds a 640×480 landscape with 184 colours. Two clean runs and the
+[observer](introspection/whole-scene-456069.cl) agree. All 46 forms, 5,168
+scan rows, 220 selections, 45 fills, 2,552 paths and 70,685 traced RAN calls
+match. Both final maps, the 247,454 brushwork bytes, the rebuilt 274,693-byte
+file and the original viewer PNG agree. Supply the first 27,222 bytes and
+the scene inputs as below. The aliases are 1 and 25 to 26, and 13 to 23.
+
+The 3,843-draw initial alignment and four additional draws are supplied.
+Random previews place two before zero-based form 13, one between that entry
+and its first boundary stroke, and one before form 17. Their cause remains
+open. This scene informed development and is no longer a blind test.
+
+```powershell
+node research/tools/derive-whole-scene.mjs --456069 --verify
+node research/tools/paint-whole-scene.mjs research/extracted/local-oracle/external-runs/geometry-d419bc-456069-before/capture/aa0 research/extracted/landscape-new.aa0 --456069
+```
 
 17 December 2026 · Seed 5678 at 768×1080. The [painter](../engine/src/aaron-form-paint.js)
 takes one pair of maps and 77 ordered forms. Starting 2,779 draws into the
