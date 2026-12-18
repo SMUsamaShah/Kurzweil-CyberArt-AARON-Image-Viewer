@@ -1,13 +1,14 @@
 # How close is AARON to running in JavaScript?
 
-**18 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
+**19 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
 **2 of 2 complete AA0 files match from prepared geometry, palette and scene settings.**
 [Run the offline rebuilds](research/progress-report.md#complete-drawings-from-prepared-geometry) with blank maps and no original drawing file.
 The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for three supplied scenes.
 
 | What JavaScript receives | Verified result |
 |---|---|
-| [PREMIUM subject selector](research/progress-report.md#seeded-planning) starting three random draws into the stream | 4,096/4,096 subject and variant pairs match. Three natural runs also match random choices through the first BUILD-FIGURE entry |
+| [PREMIUM subject selector](research/progress-report.md#seeded-planning) starting three random draws into the stream | 4,096/4,096 subject and variant pairs match. Three natural runs also match random choices through the first BUILD-FIGURE return |
+| [First figure](research/progress-report.md#first-figure) in those three runs | 189/189 random calls and 120/120 joint settings match. Six hand shapes pass 36 separate tests on both sides. Point coordinates remain open |
 | [Seed 456069, 640×480](research/progress-report.md#whole-scene-brushwork) with scene inputs and four additional random advances | 46 forms, 2,552 paths and 247,454 paint bytes match. All three Canvas exports match their originals |
 | [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. All 792 vectors match from geometry |
 | [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. All 2,713 vectors match from geometry |
@@ -23,7 +24,7 @@ The standalone generator still uses substitute rules. The separate JS painter no
 | Assigned form colours and recorded picks, seed 5678 at 768×1080 | 2,888/2,888 screen colour writes match across 3,697 calls. Three more writes come from HUE outside those calls |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Follow the first BUILD-FIGURE call into pose and hand geometry. Then
+**Next step.** Trace how BUILD-HAND turns joint settings into points. Then
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
