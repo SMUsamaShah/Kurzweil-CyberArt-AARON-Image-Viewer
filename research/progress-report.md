@@ -2,6 +2,42 @@
 
 [Current status](../progress-report.md) · [Next test](execution-plan.md) · [Earlier log](https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer/blob/b60d441cea16f9afc7f887c6a957e0dd533b40f6/research/progress-report.md)
 
+## Complete drawings from prepared geometry
+
+18 December 2026. [The scene renderer](../engine/src/aaron-prepared-scene.js)
+starts with blank patch and fill maps. The portable inputs are ordered
+vertices after clipping and freehand processing, per-vertex flags, palette
+hundredths, form order, colour bases, iris roles, feature references, grouping
+and label aliases, the seed and its paint-phase offset. No AA0 file, raster
+maps, per-pixel visibility, writer calls, frame bounds or area counts are
+needed to run it. The engine still needs upstream scene planning, geometry,
+clipping, palette and assignment rules and the random sequence before paint.
+
+| Seed | Mapped lines | Pixel samples | OCCL-PLOT calls | Emitted vectors | File bytes |
+|---|---:|---:|---:|---:|---:|
+| 1234 | 4,070 | 53,172 | 3,933 | 792 | 426,587 |
+| 5678 | 4,675 | 32,938 | 4,562 | 2,713 | 421,562 |
+
+[Local verification](tools/derive-prepared-scene.mjs) checks each probe
+against two fresh isolated controls and the archived reference hashes.
+It checks every mapped cell and visibility flag, every emitted span, all
+form bounds and available counts, the two incoming maps, both final maps
+and the entire AA0. The tested steep-line rule advances the minor axis one
+step early. The lower-edge re-entry case is particularly narrow. Grouping
+and relabelling were inferred from the comparison and remain supplied.
+Both scenes informed development. Seed 456069 remains a separate test at
+the brushwork boundary.
+
+```powershell
+node engine/bin/draw-prepared.js 1234 portrait.aa0
+node engine/bin/draw-prepared.js 5678 figures.aa0
+node research/tools/render-canvas.mjs portrait.aa0 portrait.png
+node research/tools/derive-prepared-scene.mjs 1234 --verify
+node research/tools/derive-prepared-scene.mjs 5678 --verify
+```
+
+Only the final two commands require local oracle archives.
+
 ## Outline geometry
 
 The [seed 1234 audit](tools/derive-outline-lines.mjs) starts with ordered

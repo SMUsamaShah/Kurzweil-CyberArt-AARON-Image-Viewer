@@ -1,7 +1,7 @@
 // DRAW-CFORM candidate after clipping and freehand preparation.
 // Skip subpixel steps without moving the source vertex. The edge wraps
 // to its first point, including when the supplied list is already closed.
-function pixel(value) {
+export function pixel(value) {
   const lo = Math.floor(value);
   return value-lo === 0.5 && lo%2 === 0 ? lo : Math.round(value);
 }

@@ -1,14 +1,15 @@
 # How close is AARON to running in JavaScript?
 
 **18 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
-The viewer works and the provisional generator makes original AA files.
+**2 of 2 complete AA0 files match from prepared geometry, palette and scene settings.**
+[Run the offline rebuilds](research/progress-report.md#complete-drawings-from-prepared-geometry) with blank maps and no original drawing file.
 The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for three supplied scenes.
 
 | What JavaScript receives | Verified result |
 |---|---|
 | [Seed 456069, 640×480](research/progress-report.md#whole-scene-brushwork) with scene inputs and four additional random advances | 46 forms, 2,552 paths and 247,454 paint bytes match. All three Canvas exports match their originals |
-| [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. The first 54 vectors also match from supplied vertices |
-| [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. Adding the original palette and outlines gives an identical 421,562-byte AA0 |
+| [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. All 792 vectors match from geometry |
+| [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. All 2,713 vectors match from geometry |
 | Original palette and every writer call | 2/2 complete files match byte for byte, covering 61,273 calls |
 | Recorded visible paths, colour bases and one random alignment per recording | 32/32 consecutive intervals match across four recordings, including 49 colour changes and 4,205 bytes. No unpainted lengths supplied |
 | Incoming map, bounds, brush width, colour base and aligned RNG | Seed 5678 completes its first fill. All 70 stroke calls, 8,206 bytes, 2,518 draws and the final map match |
@@ -21,13 +22,13 @@ The standalone generator still uses substitute rules. The separate JS painter no
 | Assigned form colours and recorded picks, seed 5678 at 768×1080 | 2,888/2,888 screen colour writes match across 3,697 calls. Three more writes come from HUE outside those calls |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Resolve outline occlusion from geometry and derive the patch label merges. Then
+**Next step.** Derive patch label merges and trace where the prepared vertices come from. Then
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
-One of five milestones is complete. The other four include most of the
-generative work. The 37 routine names with 38 bounded comparisons and the
-1,347 inventoried names cannot tell us what fraction of the engine is done.
+Writer replay, complete drawing units and captured scenes have passed bounded tests.
+Seed-only generation still requires the upstream planning, geometry and colour rules.
+The milestone count cannot tell us what fraction of that work is done.
 
 Run `node research/tools/check-generator.mjs` from the repository root.
 Add `--local` for the archived full-file replay and first differences.
