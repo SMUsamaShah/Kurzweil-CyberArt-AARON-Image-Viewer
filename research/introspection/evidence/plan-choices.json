@@ -1,0 +1,540 @@
+{
+  "runs": [
+    {
+      "seed": 1234,
+      "ids": [
+        "plan-f9a217-1234-before",
+        "plan-f9a217-1234-observer",
+        "plan-f9a217-1234-after"
+      ],
+      "probeSourceHash": "b06c517fa909e65eac3a3ac64c87236c6460d0ba57278088cfdb90483cb656b5",
+      "reportHash": "fa94ee84349b74316b9c538b81e67786383e287800c56e7ffbbbbee87dbad7eb",
+      "events": 1552,
+      "audit": {
+        "calls": 1514,
+        "gaps": 31
+      },
+      "subject": [
+        "TWO-FIGURES",
+        "PORTRAIT"
+      ],
+      "draws": 112,
+      "picks": 15,
+      "following": [
+        50,
+        15,
+        36
+      ],
+      "pose": [
+        0,
+        0.8541359901428223,
+        1.4407349824905396,
+        0.3057745099067688,
+        1.7768338918685913,
+        1.6349694728851318,
+        0.6746035218238831,
+        1.3842127323150635,
+        1.4005844593048096,
+        0.7819069623947144,
+        9,
+        86
+      ],
+      "afterPose": [
+        28,
+        57,
+        9
+      ],
+      "choices": [
+        [
+          [
+            "ON-FLOOR",
+            "ON-BLOX"
+          ],
+          "ON-BLOX"
+        ],
+        [
+          [
+            "W+F",
+            "W+F+P",
+            "P-ONLY",
+            "W+P"
+          ],
+          "W+F+P"
+        ],
+        [
+          [
+            [
+              0.35629528760910034,
+              0.646858811378479
+            ],
+            [
+              0.646858811378479,
+              0.35629528760910034
+            ]
+          ],
+          [
+            0.646858811378479,
+            0.35629528760910034
+          ]
+        ],
+        [
+          [
+            -6.852883338928223,
+            -0.24108582735061646
+          ],
+          -6.852883338928223
+        ],
+        [
+          [
+            -0.24108582735061646,
+            0.11236494779586792,
+            0.31336647272109985
+          ],
+          -0.24108582735061646
+        ],
+        [
+          [
+            -0.4461534917354584,
+            0.4071196913719177
+          ],
+          0.4071196913719177
+        ],
+        [
+          [
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "DIETLIND"
+          ],
+          "JANEDOE"
+        ],
+        [
+          [
+            0.019999999552965164,
+            0.24402205646038055
+          ],
+          0.019999999552965164
+        ],
+        [
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "RASTRA",
+            "ADAMS",
+            "BDAMS",
+            "CDAMS",
+            "SUB"
+          ],
+          "SUB"
+        ],
+        [
+          [
+            "LONG",
+            "MEDIUM",
+            "SHORT",
+            "RASTRA"
+          ],
+          "RASTRA"
+        ],
+        [
+          [
+            "DARK",
+            "BLONDE"
+          ],
+          "DARK"
+        ],
+        [
+          [
+            "PANTS",
+            "SKIRT"
+          ],
+          "SKIRT"
+        ],
+        [
+          [
+            "SHORT",
+            "KNEE",
+            "CALF",
+            "FULL"
+          ],
+          "KNEE"
+        ],
+        [
+          [
+            "SHORT",
+            "CALF",
+            "LONG"
+          ],
+          "LONG"
+        ],
+        [
+          [
+            3.3181252479553223,
+            12.191437721252441
+          ],
+          12.191437721252441
+        ]
+      ],
+      "drawHash": "f1d39397adbc3b4ed7bcd28c26f88507428a9530ee17a0685b12029903140f76"
+    },
+    {
+      "seed": 5678,
+      "ids": [
+        "plan-f9a217-5678-before",
+        "plan-f9a217-5678-observer",
+        "plan-f9a217-5678-after"
+      ],
+      "probeSourceHash": "5a90f9a76684348de569b57461a85efebf59955be878d708196fe2a40e6d0cff",
+      "reportHash": "5619d45ae6c02cff40a2ffb4da3bcf178df1f9d1e35652adc7a1b96418a9787a",
+      "events": 1286,
+      "audit": {
+        "calls": 1251,
+        "gaps": 31
+      },
+      "subject": [
+        "TWO-FIGURES",
+        "PORTRAIT"
+      ],
+      "draws": 112,
+      "picks": 15,
+      "following": [
+        82,
+        89,
+        10
+      ],
+      "pose": [
+        92,
+        0.8347504734992981,
+        1.2706667184829712,
+        0.3209761679172516,
+        1.3681062459945679,
+        1.5555968284606934,
+        0.6939654350280762,
+        1.4925508499145508,
+        1.2542821168899536,
+        0.9685007333755493,
+        7,
+        17
+      ],
+      "afterPose": [
+        33,
+        85,
+        92
+      ],
+      "choices": [
+        [
+          [
+            "ON-FLOOR",
+            "ON-BLOX"
+          ],
+          "ON-BLOX"
+        ],
+        [
+          [
+            "W+F",
+            "W+F+P",
+            "P-ONLY",
+            "W+P"
+          ],
+          "P-ONLY"
+        ],
+        [
+          [
+            [
+              0.263350248336792,
+              0.665416955947876
+            ],
+            [
+              0.665416955947876,
+              0.263350248336792
+            ]
+          ],
+          [
+            0.665416955947876,
+            0.263350248336792
+          ]
+        ],
+        [
+          [
+            -6.786744117736816,
+            -0.3733389973640442
+          ],
+          -0.3733389973640442
+        ],
+        [
+          [
+            0.11487260460853577,
+            0.3366398811340332
+          ],
+          0.11487260460853577
+        ],
+        [
+          [
+            -0.4220125675201416,
+            0.46901652216911316
+          ],
+          0.46901652216911316
+        ],
+        [
+          [
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "DIETLIND"
+          ],
+          "JANEDOE"
+        ],
+        [
+          [
+            0.019999999552965164,
+            0.06652101129293442
+          ],
+          0.019999999552965164
+        ],
+        [
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "RASTRA",
+            "ADAMS",
+            "BDAMS",
+            "CDAMS",
+            "SUB"
+          ],
+          "RASTRA"
+        ],
+        [
+          [
+            "LONG",
+            "MEDIUM",
+            "SHORT",
+            "RASTRA"
+          ],
+          "SHORT"
+        ],
+        [
+          [
+            "DARK",
+            "BLONDE"
+          ],
+          "BLONDE"
+        ],
+        [
+          [
+            "PANTS",
+            "SKIRT"
+          ],
+          "SKIRT"
+        ],
+        [
+          [
+            "SHORT",
+            "KNEE",
+            "CALF",
+            "FULL"
+          ],
+          "KNEE"
+        ],
+        [
+          [
+            "SHORT",
+            "CALF",
+            "LONG"
+          ],
+          "CALF"
+        ],
+        [
+          [
+            0.9966068267822266,
+            13.614336967468262
+          ],
+          13.614336967468262
+        ]
+      ],
+      "drawHash": "9966ec2d2b151c3e1204ba0e71168b313cfee60bb4c3da47ef62f78918f0b845"
+    },
+    {
+      "seed": 456069,
+      "ids": [
+        "plan-f9a217-456069-before",
+        "plan-f9a217-456069-observer",
+        "plan-f9a217-456069-after"
+      ],
+      "probeSourceHash": "7df3023ce4b9c9271a91b630536fbf3a8c8bf38ef16d754ff834fc58c8475ed0",
+      "reportHash": "0d1a2eabda3e692d1f168af3796bd0ab0a1fdbebf18d4c2ef211240bb6ab2fe8",
+      "events": 1345,
+      "audit": {
+        "calls": 1308,
+        "gaps": 31
+      },
+      "subject": [
+        "ONE-FIGURE",
+        "WITH-PAINTING"
+      ],
+      "draws": 123,
+      "picks": 12,
+      "following": [
+        33,
+        97,
+        13
+      ],
+      "pose": [
+        86,
+        0.9833482503890991,
+        1.0702300071716309,
+        0.21531298756599426,
+        1.7499058246612549,
+        1.6844077110290527,
+        0.4853838086128235,
+        1.659791350364685,
+        1.2982425689697266,
+        0.9362221360206604,
+        6,
+        18
+      ],
+      "afterPose": [
+        52,
+        97,
+        85
+      ],
+      "choices": [
+        [
+          [
+            "ON-FLOOR",
+            "ON-BLOX"
+          ],
+          "ON-BLOX"
+        ],
+        [
+          [
+            0,
+            0.6873779296875
+          ],
+          0.6873779296875
+        ],
+        [
+          [
+            -0.37602218985557556,
+            0.31873995065689087
+          ],
+          0.31873995065689087
+        ],
+        [
+          [
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "JANEDOE",
+            "DIETLIND"
+          ],
+          "DIETLIND"
+        ],
+        [
+          [
+            0.019999999552965164,
+            0.11269910633563995
+          ],
+          0.11269910633563995
+        ],
+        [
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "RASTRA",
+            "ADAMS",
+            "BDAMS",
+            "CDAMS",
+            "SUB"
+          ],
+          "F"
+        ],
+        [
+          [
+            "LONG",
+            "MEDIUM",
+            "SHORT",
+            "RASTRA"
+          ],
+          "LONG"
+        ],
+        [
+          [
+            "DARK",
+            "BLONDE"
+          ],
+          "DARK"
+        ],
+        [
+          [
+            "PANTS",
+            "SKIRT"
+          ],
+          "PANTS"
+        ],
+        [
+          [
+            "SHORT",
+            "KNEE",
+            "CALF",
+            "FULL"
+          ],
+          "SHORT"
+        ],
+        [
+          [
+            "SHORT",
+            "CALF",
+            "LONG"
+          ],
+          "LONG"
+        ],
+        [
+          [
+            0.8008880615234375,
+            12.487828254699707
+          ],
+          0.8008880615234375
+        ]
+      ],
+      "drawHash": "f0fd52bec3e5e81ccae66d336ee034903cdb1e6e23c83258b091b48fccb0acf2"
+    }
+  ],
+  "sweep": {
+    "totals": {
+      "ONE-FIGURE PORTRAIT": 262,
+      "THREE-FIGURES PLANT-ON-BLOX": 208,
+      "FIGURE-&-PLANT ON-PLINTH": 366,
+      "POTS-&-BLOX NOTHING": 210,
+      "PLANT-&-FIGURE ON-FLOOR": 471,
+      "ONE-FIGURE SITTING": 162,
+      "TWO-FIGURES U-&-U": 261,
+      "FIGURE-&-PLANT ON-FLOOR": 455,
+      "ONE-FIGURE WITH-PAINTING": 272,
+      "ONE-FIGURE STANDING": 161,
+      "POTTED-PLANT ON-FLOOR": 196,
+      "POTTED-PLANT ON-BLOX": 197,
+      "TWO-FIGURES PORTRAIT": 409,
+      "THREE-FIGURES STANDING": 52,
+      "THREE-FIGURES PLANT-ON-PLINTH": 210,
+      "THREE-FIGURES FAMILY-GROUP": 204
+    },
+    "sha256": "2f59c01e417f348f7619a9331ccbda740ffe2dbd508cf5e7d9d4b41353fca51c"
+  }
+}

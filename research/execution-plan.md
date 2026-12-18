@@ -11,9 +11,10 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Check all three full paint passes with `node research/tools/derive-whole-scene.mjs --verify` and repeat with `--1234` and `--456069`.
-2. Verify both prepared scenes with `node research/tools/derive-prepared-scene.mjs 1234 --verify` and repeat with `5678`. Test a fresh scene, then trace the producer of prepared EDGE inputs before clipping.
-3. Locate the four untraced random draws on seed 456069. Identify the producer of the label aliases and verify when they apply.
+1. Run `node research/tools/derive-plan-choices.mjs --verify`. Trace BUILD-FIGURE with TL-POSE. After twelve shared draws, compare the next pose and hand choices before trying to construct edges.
+2. Check all three full paint passes with `node research/tools/derive-whole-scene.mjs --verify` and repeat with `--1234` and `--456069`.
+3. Verify both prepared scenes with `node research/tools/derive-prepared-scene.mjs 1234 --verify` and repeat with `5678`. Test a fresh scene, then trace the producer of prepared EDGE inputs before clipping.
+4. Locate the four untraced random draws on seed 456069. Identify the producer of the label aliases and verify when they apply.
 
 ## Completion criteria
 

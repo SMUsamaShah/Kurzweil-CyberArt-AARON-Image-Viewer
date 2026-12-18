@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Verify the [prepared scenes](progress-report.md#complete-drawings-from-prepared-geometry) and work upstream on geometry and label merges.
+3. Start from [seeded planning](progress-report.md#seeded-planning) and follow BUILD-FIGURE toward the prepared geometry.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.

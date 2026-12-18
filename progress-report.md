@@ -7,6 +7,7 @@ The standalone generator still uses substitute rules. The separate JS painter no
 
 | What JavaScript receives | Verified result |
 |---|---|
+| [PREMIUM subject selector](research/progress-report.md#seeded-planning) starting three random draws into the stream | 4,096/4,096 subject and variant pairs match. Three natural runs also match random choices through the first BUILD-FIGURE entry |
 | [Seed 456069, 640×480](research/progress-report.md#whole-scene-brushwork) with scene inputs and four additional random advances | 46 forms, 2,552 paths and 247,454 paint bytes match. All three Canvas exports match their originals |
 | [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. All 792 vectors match from geometry |
 | [Seed 5678, 768×1080](research/progress-report.md#whole-scene-brushwork) with labelled maps, forms, feature geometry, colours and RNG offset | All 77 forms, 3,697 paths and 365,155 paint bytes match. All 2,713 vectors match from geometry |
@@ -22,7 +23,7 @@ The standalone generator still uses substitute rules. The separate JS painter no
 | Assigned form colours and recorded picks, seed 5678 at 768×1080 | 2,888/2,888 screen colour writes match across 3,697 calls. Three more writes come from HUE outside those calls |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Derive patch label merges and trace where the prepared vertices come from. Then
+**Next step.** Follow the first BUILD-FIGURE call into pose and hand geometry. Then
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 
