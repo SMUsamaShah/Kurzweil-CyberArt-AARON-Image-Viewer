@@ -1,0 +1,1707 @@
+{
+  "tolerance": 0.00001,
+  "stableGroups": 11,
+  "stableNames": 426,
+  "runs": [
+    {
+      "seed": 5678,
+      "ids": [
+        "contact-d7aa22-5678-after",
+        "inputs-4e21cb-5678-observer",
+        "inputs-4e21cb-5678-after"
+      ],
+      "probeSourceHash": "12fb0952f29dc1485a47bccf4086f60c4cab1a4c24c7e9ff240843e6d21d4a39",
+      "reportHash": "6352b928efd9ac830d83bdae8b13988a68749be39942447166d4a7ed43a1da58",
+      "pose": "MID-CLASP",
+      "references": [
+        "BUTTON",
+        "LMJ2-B",
+        "RMJ2-B",
+        "BUTTON"
+      ],
+      "button": {
+        "type": "ITRIPT",
+        "id": 0,
+        "x": -1.7823631763458252,
+        "y": 41.396467101034496,
+        "z": -2.891512870788574
+      },
+      "touch": {
+        "type": "TRIPT",
+        "id": 661,
+        "x": -1.7823631763458252,
+        "y": 41.396467101034496,
+        "z": -5.891512870788574
+      },
+      "translations": [
+        {
+          "name": "BUTTON",
+          "axis": "z",
+          "offset": -3,
+          "precision": [
+            "single",
+            "double"
+          ]
+        }
+      ],
+      "offsets": [],
+      "checks": [
+        {
+          "target": "BUTTON",
+          "keys": [
+            "LOBELT",
+            "ROBELT",
+            "PBELT"
+          ],
+          "error": 2.89158579256483e-7
+        },
+        {
+          "target": "LSHDR-S",
+          "keys": [
+            "LCSCAP",
+            "RCSCAP",
+            "SHDRS-S"
+          ],
+          "error": 3.2733104680514515e-7
+        },
+        {
+          "target": "RSHDR-S",
+          "keys": [
+            "LCSCAP",
+            "RCSCAP",
+            "SHDRS-S"
+          ],
+          "error": 2.369823152181312e-7
+        }
+      ],
+      "examples": [
+        [
+          "BUTTON",
+          {
+            "type": "ITRIPT",
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "z": -6.5
+          },
+          {
+            "type": "ITRIPT",
+            "id": 0,
+            "x": -1.7823631763458252,
+            "y": 41.396467101034496,
+            "z": -2.891512870788574
+          }
+        ],
+        [
+          "LOBELT",
+          {
+            "type": "ITRIPT",
+            "id": 281,
+            "x": 2.2184152603149414,
+            "y": -0.33120274543762207,
+            "z": -2.0183777809143066
+          },
+          {
+            "type": "ITRIPT",
+            "id": 281,
+            "x": 0.4712563753128052,
+            "y": 41.607473623213146,
+            "z": 1.5798038244247437
+          }
+        ],
+        [
+          "ROBELT",
+          {
+            "type": "ITRIPT",
+            "id": 283,
+            "x": -2.2184152603149414,
+            "y": -0.33120274543762207,
+            "z": -2.0183777809143066
+          },
+          {
+            "type": "ITRIPT",
+            "id": 283,
+            "x": -3.9643592834472656,
+            "y": 41.51121575778422,
+            "z": 1.6186672449111938
+          }
+        ],
+        [
+          "PBELT",
+          {
+            "type": "ITRIPT",
+            "id": 180,
+            "x": 0,
+            "y": 0,
+            "z": 0.5045944452285767
+          },
+          {
+            "type": "ITRIPT",
+            "id": 180,
+            "x": -1.7380510568618774,
+            "y": 42.165443297681186,
+            "z": 4.070602893829346
+          }
+        ],
+        [
+          "LCSCAP",
+          {
+            "type": "ITRIPT",
+            "id": 572,
+            "x": 4.104486465454102,
+            "y": -3.1133055686950684,
+            "z": 1.7000000476837158
+          },
+          {
+            "type": "ITRIPT",
+            "id": 572,
+            "x": 2.0296823978424072,
+            "y": 52.94624878114161,
+            "z": 2.4491286277770996
+          }
+        ],
+        [
+          "RCSCAP",
+          {
+            "type": "ITRIPT",
+            "id": 573,
+            "x": -4.104486465454102,
+            "y": -3.1133055686950684,
+            "z": 1.7000000476837158
+          },
+          {
+            "type": "ITRIPT",
+            "id": 573,
+            "x": -6.170860290527344,
+            "y": 52.627816926893566,
+            "z": 2.641355037689209
+          }
+        ],
+        [
+          "SHDRS-S",
+          {
+            "type": "ITRIPT",
+            "id": 447,
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "type": "ITRIPT",
+            "id": 447,
+            "x": -2.2309768199920654,
+            "y": 55.69541336244044,
+            "z": 0.5208234786987305
+          }
+        ],
+        [
+          "LSHDR-S",
+          {
+            "type": "ITRIPT",
+            "id": 360,
+            "x": 5.558158874511719,
+            "y": -2.3184192180633545,
+            "z": -1
+          },
+          {
+            "type": "ITRIPT",
+            "id": 360,
+            "x": 3.397653818130493,
+            "y": 53.49963713830409,
+            "z": -0.3539807200431824
+          }
+        ],
+        [
+          "RSHDR-S",
+          {
+            "type": "ITRIPT",
+            "id": 362,
+            "x": -5.558158874511719,
+            "y": -2.3184192180633545,
+            "z": -1
+          },
+          {
+            "type": "ITRIPT",
+            "id": 362,
+            "x": -7.707246780395508,
+            "y": 53.068427335676525,
+            "z": -0.09367424249649048
+          }
+        ]
+      ],
+      "covered": 428,
+      "supported": 426,
+      "groups": [
+        {
+          "names": [
+            "AFRONT",
+            "BCHIN",
+            "BEARDPT",
+            "BRIDGE",
+            "CHIN",
+            "CROWN1",
+            "CROWN2",
+            "LABEARD",
+            "LABLIP",
+            "LABLOBE",
+            "LABMUST",
+            "LABNOSE",
+            "LABOB",
+            "LACHIN",
+            "LAFRONT",
+            "LAJAW",
+            "LAMNOSE",
+            "LANOST",
+            "LATFRONT",
+            "LATLIP",
+            "LATLOBE",
+            "LATMUST",
+            "LATNOSE",
+            "LBEARAT",
+            "LBEYE",
+            "LBFRM",
+            "LBLID",
+            "LBMOUTH",
+            "LBNOSE",
+            "LBNOST",
+            "LBRIDGE",
+            "LCBEARD",
+            "LCBMUST",
+            "LCHEEK",
+            "LEAR",
+            "LFBEARD",
+            "LFHEAD",
+            "LFRINJ1",
+            "LFRINJ2",
+            "LFRINJ3",
+            "LFRINJ4",
+            "LIBEYE",
+            "LIBFRM",
+            "LIBLID",
+            "LIBMUST",
+            "LIBRIDGE",
+            "LIBROW",
+            "LIEYE",
+            "LIFHEAD",
+            "LILID",
+            "LITFRM",
+            "LITLID",
+            "LITMUST",
+            "LITNOST",
+            "LIULID",
+            "LMAS",
+            "LMOUTH",
+            "LNASBONE",
+            "LNOST",
+            "LOBEYE",
+            "LOBFRM",
+            "LOBLID",
+            "LOBMUST",
+            "LOBOB",
+            "LOBROW",
+            "LOCCIP0",
+            "LOCCIP1",
+            "LOCCIP2",
+            "LOCCIP3",
+            "LOEYE",
+            "LOFHEAD",
+            "LOFRONT1",
+            "LOFRONT2",
+            "LOLID",
+            "LOTEYE",
+            "LOTFRM",
+            "LOTLID",
+            "LOTLIP",
+            "LOTMUST",
+            "LOTNECK",
+            "LOULID",
+            "LOZYG",
+            "LPBEARD",
+            "LPBLOBE",
+            "LPBOB",
+            "LPFRONT",
+            "LPHD1",
+            "LPHD2",
+            "LPHD3",
+            "LPHD4",
+            "LPHD5",
+            "LPHD6",
+            "LPJAW",
+            "LPTLOBE",
+            "LPUPIL",
+            "LSBURN",
+            "LSCALP1",
+            "LSCALP2",
+            "LSCALP3",
+            "LSCALP4",
+            "LSCALP5",
+            "LSHINGE",
+            "LSNOSE",
+            "LTBROW",
+            "LTCHIN",
+            "LTEARAT",
+            "LTEMPLE",
+            "LTEYE",
+            "LTFRM",
+            "LTLID",
+            "LTMOUTH",
+            "LTNAPE",
+            "LTNOST",
+            "LULIP",
+            "LZYG1",
+            "LZYG2",
+            "MBLIP",
+            "MBMOUTH",
+            "MFHEAD",
+            "MTLIP",
+            "MTMOUTH",
+            "OCCIP-H",
+            "PART0",
+            "PART1",
+            "PART2",
+            "PART3",
+            "PBOB",
+            "PIVOT",
+            "POCCIP0",
+            "POCCIP1",
+            "POCCIP2",
+            "RABEARD",
+            "RABLIP",
+            "RABLOBE",
+            "RABMUST",
+            "RABNOSE",
+            "RABOB",
+            "RACHIN",
+            "RAFRONT",
+            "RAJAW",
+            "RAMNOSE",
+            "RANOST",
+            "RATFRONT",
+            "RATLIP",
+            "RATLOBE",
+            "RATMUST",
+            "RATNOSE",
+            "RBEARAT",
+            "RBEYE",
+            "RBFRM",
+            "RBLID",
+            "RBMOUTH",
+            "RBNOSE",
+            "RBNOST",
+            "RBRIDGE",
+            "RCBEARD",
+            "RCBMUST",
+            "RCHEEK",
+            "REAR",
+            "RFBEARD",
+            "RFHEAD",
+            "RFRINJ1",
+            "RFRINJ2",
+            "RFRINJ3",
+            "RFRINJ4",
+            "RIBEYE",
+            "RIBFRM",
+            "RIBLID",
+            "RIBMUST",
+            "RIBRIDGE",
+            "RIBROW",
+            "RIEYE",
+            "RIFHEAD",
+            "RILID",
+            "RITFRM",
+            "RITLID",
+            "RITMUST",
+            "RITNOST",
+            "RIULID",
+            "RMAS",
+            "RMOUTH",
+            "RNASBONE",
+            "RNOST",
+            "ROBEYE",
+            "ROBFRM",
+            "ROBLID",
+            "ROBMUST",
+            "ROBOB",
+            "ROBROW",
+            "ROCCIP0",
+            "ROCCIP1",
+            "ROCCIP2",
+            "ROCCIP3",
+            "ROEYE",
+            "ROFHEAD",
+            "ROFRONT1",
+            "ROFRONT2",
+            "ROLID",
+            "ROTEYE",
+            "ROTFRM",
+            "ROTLID",
+            "ROTLIP",
+            "ROTMUST",
+            "ROTNECK",
+            "ROULID",
+            "ROZYG",
+            "RPBEARD",
+            "RPBLOBE",
+            "RPBOB",
+            "RPFRONT",
+            "RPHD1",
+            "RPHD2",
+            "RPHD3",
+            "RPHD4",
+            "RPHD5",
+            "RPHD6",
+            "RPJAW",
+            "RPTLOBE",
+            "RPUPIL",
+            "RSBURN",
+            "RSCALP1",
+            "RSCALP2",
+            "RSCALP3",
+            "RSCALP4",
+            "RSCALP5",
+            "RSHINGE",
+            "RSNOSE",
+            "RTBROW",
+            "RTCHIN",
+            "RTEARAT",
+            "RTEMPLE",
+            "RTEYE",
+            "RTFRM",
+            "RTLID",
+            "RTMOUTH",
+            "RTNAPE",
+            "RTNOST",
+            "RULIP",
+            "RZYG1",
+            "RZYG2",
+            "SHINGE",
+            "TONG"
+          ],
+          "pairs": 29161,
+          "maxError": 0.0000010995663135560108,
+          "landmarks": [
+            "LOBOB",
+            "ROBOB",
+            "AFRONT"
+          ],
+          "tested": 242,
+          "maxResidual": 7.98636024494509e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "BSTERN",
+            "CVERT7",
+            "LARIB11",
+            "LARIB12",
+            "LARIB6",
+            "LARIB9",
+            "LATPECT",
+            "LNIPPLE",
+            "LOBPECT",
+            "LORIB10",
+            "LORIB12",
+            "LORIB5",
+            "LPRIB7",
+            "MBACK-H",
+            "RARIB11",
+            "RARIB12",
+            "RARIB6",
+            "RARIB9",
+            "RATPECT",
+            "RNECK",
+            "RNIPPLE",
+            "ROBPECT",
+            "RORIB10",
+            "RORIB12",
+            "RORIB5",
+            "RPRIB7",
+            "SHDRS-H",
+            "TSTERN",
+            "TVERT12"
+          ],
+          "pairs": 406,
+          "maxError": 0.0000014429738133259207,
+          "landmarks": [
+            "LPRIB7",
+            "RNIPPLE",
+            "LORIB12"
+          ],
+          "tested": 29,
+          "maxResidual": 0.0000014206944431879594,
+          "complete": true
+        },
+        {
+          "names": [
+            "BUM",
+            "CROTCH",
+            "LBACK-P",
+            "LHIP-P",
+            "LPGLUT1",
+            "LPGLUT3",
+            "LPRIDGE1",
+            "LPRIDGE4",
+            "LPRIDGE5",
+            "LPRIDGE6",
+            "LUCROTCH",
+            "LVERT2",
+            "MHIP",
+            "PCROTCH",
+            "PUBIS",
+            "RHIP-P",
+            "RPGLUT1",
+            "RPGLUT3",
+            "RPRIDGE1",
+            "RPRIDGE4",
+            "RPRIDGE5",
+            "RPRIDGE6",
+            "RUCROTCH",
+            "SAC1",
+            "TGRAV",
+            "VENUS"
+          ],
+          "pairs": 325,
+          "maxError": 0.0000012274764298325636,
+          "landmarks": [
+            "BUM",
+            "TGRAV",
+            "LPRIDGE4"
+          ],
+          "tested": 26,
+          "maxResidual": 0.0000012748260846371287,
+          "complete": true
+        },
+        {
+          "names": [
+            "LANECK",
+            "LCLAVAT",
+            "LCSCAP",
+            "LIBSCAP",
+            "LITSCAP",
+            "LMTSCAP",
+            "LOBNECK",
+            "LOBSCAP",
+            "LPNECK",
+            "LSHDR-S",
+            "LSTMAS",
+            "RANECK",
+            "RCLAVAT",
+            "RCSCAP",
+            "RIBSCAP",
+            "RITSCAP",
+            "RMTSCAP",
+            "ROBNECK",
+            "ROBSCAP",
+            "RPNECK",
+            "RSHDR-S",
+            "RSTMAS",
+            "SHDRS-N",
+            "SHDRS-S"
+          ],
+          "pairs": 276,
+          "maxError": 8.664730297702761e-7,
+          "landmarks": [
+            "LSHDR-S",
+            "RSHDR-S",
+            "LIBSCAP"
+          ],
+          "tested": 24,
+          "maxResidual": 5.598341422769746e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "ABELT",
+            "AWAIST",
+            "BUTTON",
+            "CG",
+            "LBACK-L",
+            "LOAABDOM",
+            "LOABELT",
+            "LOAWAIST",
+            "LOBELLY",
+            "LOBELT",
+            "LOPBELT",
+            "LOPWAIST",
+            "LOWAIST",
+            "MBACK-L",
+            "PBELT",
+            "PWAIST",
+            "ROAABDOM",
+            "ROABELT",
+            "ROAWAIST",
+            "ROBELT",
+            "ROPBELT",
+            "ROPWAIST",
+            "ROWAIST"
+          ],
+          "pairs": 253,
+          "maxError": 0.000001223991674237368,
+          "landmarks": [
+            "CG",
+            "LOBELLY",
+            "MBACK-L"
+          ],
+          "tested": 23,
+          "maxResidual": 0.000001532077815512829,
+          "complete": true
+        },
+        {
+          "names": [
+            "LHIP-T",
+            "LIHAM",
+            "LIHAMTEN",
+            "LIKNEE",
+            "LITHEXT1",
+            "LITHEXT2",
+            "LKNEE-T",
+            "LOHAM",
+            "LOHAMTEN",
+            "LOKNEE",
+            "LOTHEXT1",
+            "LOTHEXT2",
+            "LPHAM1",
+            "LPHAM2",
+            "LPIKNEE-T",
+            "LPOKNEE-T",
+            "LTHATHI",
+            "LTHATLO",
+            "LTTROCH"
+          ],
+          "pairs": 171,
+          "maxError": 1.1894769791354065e-7,
+          "landmarks": [
+            "LPIKNEE-T",
+            "LTTROCH",
+            "LHIP-T"
+          ],
+          "tested": 19,
+          "maxResidual": 1.0159753671967704e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "RHIP-T",
+            "RIHAM",
+            "RIHAMTEN",
+            "RIKNEE",
+            "RITHEXT1",
+            "RITHEXT2",
+            "RKNEE-T",
+            "ROHAM",
+            "ROHAMTEN",
+            "ROKNEE",
+            "ROTHEXT1",
+            "ROTHEXT2",
+            "RPHAM1",
+            "RPHAM2",
+            "RPIKNEE-T",
+            "RPOKNEE-T",
+            "RTHATHI",
+            "RTHATLO",
+            "RTTROCH"
+          ],
+          "pairs": 171,
+          "maxError": 8.448389898774167e-8,
+          "landmarks": [
+            "RPIKNEE-T",
+            "RTTROCH",
+            "RHIP-T"
+          ],
+          "tested": 19,
+          "maxResidual": 8.430863571542608e-8,
+          "complete": true
+        },
+        {
+          "names": [
+            "LANKLE-C",
+            "LFOOTAT",
+            "LIANKLE",
+            "LICALF",
+            "LKNEE-C",
+            "LOANKLE",
+            "LOCALF",
+            "LOSHIN",
+            "LPIKNEE-C",
+            "LPOKNEE-C",
+            "LSHIN"
+          ],
+          "pairs": 55,
+          "maxError": 1.1668894622784975e-7,
+          "landmarks": [
+            "LOANKLE",
+            "LPIKNEE-C",
+            "LOCALF"
+          ],
+          "tested": 11,
+          "maxResidual": 1.7195010216361135e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "LATARS",
+            "LATOE",
+            "LBTARS",
+            "LBTOE",
+            "LCTARS",
+            "LCTOE",
+            "LDTARS",
+            "LDTOE",
+            "LETARS",
+            "LETOE",
+            "LFBALL-T"
+          ],
+          "pairs": 55,
+          "maxError": 3.0364897807277913e-7,
+          "landmarks": [
+            "LATOE",
+            "LETARS",
+            "LATARS"
+          ],
+          "tested": 11,
+          "maxResidual": 2.408952436571894e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "RANKLE-C",
+            "RFOOTAT",
+            "RIANKLE",
+            "RICALF",
+            "RKNEE-C",
+            "ROANKLE",
+            "ROCALF",
+            "ROSHIN",
+            "RPIKNEE-C",
+            "RPOKNEE-C",
+            "RSHIN"
+          ],
+          "pairs": 55,
+          "maxError": 2.2997078552577932e-7,
+          "landmarks": [
+            "ROANKLE",
+            "RPIKNEE-C",
+            "ROCALF"
+          ],
+          "tested": 11,
+          "maxResidual": 2.3556520855887585e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "RATARS",
+            "RATOE",
+            "RBTARS",
+            "RBTOE",
+            "RCTARS",
+            "RCTOE",
+            "RDTARS",
+            "RDTOE",
+            "RETARS",
+            "RETOE",
+            "RFBALL-T"
+          ],
+          "pairs": 55,
+          "maxError": 9.350233853844259e-8,
+          "landmarks": [
+            "RATOE",
+            "RETARS",
+            "RATARS"
+          ],
+          "tested": 11,
+          "maxResidual": 8.449338306927558e-8,
+          "complete": true
+        },
+        {
+          "names": [
+            "ADDAPPLE",
+            "OCCIP-N",
+            "SHDRS-N",
+            "SHDRS-S"
+          ],
+          "pairs": 6,
+          "maxError": 2.7870548979791465e-8,
+          "landmarks": [
+            "OCCIP-N",
+            "SHDRS-N",
+            "ADDAPPLE"
+          ],
+          "tested": 2,
+          "maxResidual": 0,
+          "complete": false
+        }
+      ],
+      "callNames": [
+        "PLACE-ARM",
+        "RAN",
+        "MAKE-TRIPT",
+        "BUILD-HAND"
+      ],
+      "traceHash": "14d734ab1cf8aa2a326e6d224d9fa1ea37bb68c8f6e23070c9cbe499a9758698"
+    },
+    {
+      "seed": 1234,
+      "ids": [
+        "inputs-4e21cb-1234-before",
+        "inputs-4e21cb-1234-observer",
+        "inputs-4e21cb-1234-after"
+      ],
+      "probeSourceHash": "9538cb2dddc577ccde3824dffcd8f86df21fdaccfc3c4608354c6e55c83c9232",
+      "reportHash": "4ed9619278652c1b1ac66d5bed7f65441b9f06456e09c05e8583c6196735d8a3",
+      "pose": "SELF-CUDDLE",
+      "references": [
+        "RSHDR-S",
+        "LMJ3-C",
+        "LSHDR-S",
+        "RMJ3-C"
+      ],
+      "button": {
+        "type": "ITRIPT",
+        "id": 0,
+        "x": 0.2884630560874939,
+        "y": 42.66469677381176,
+        "z": -2.244898796081543
+      },
+      "touch": {
+        "type": "TRIPT",
+        "id": 661,
+        "x": -4.414403915405273,
+        "y": 50.66692080192227,
+        "z": 2.9950108528137207
+      },
+      "translations": [],
+      "offsets": [
+        {
+          "name": "RSHDR-S",
+          "offsets": {
+            "x": [
+              {
+                "index": 1,
+                "sign": 1,
+                "precision": [
+                  "single"
+                ]
+              }
+            ],
+            "y": [
+              {
+                "index": 2,
+                "sign": -1,
+                "precision": [
+                  "double"
+                ]
+              }
+            ],
+            "z": [
+              {
+                "index": 3,
+                "sign": -1,
+                "precision": [
+                  "single"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks": [
+        {
+          "target": "BUTTON",
+          "keys": [
+            "LOBELT",
+            "ROBELT",
+            "PBELT"
+          ],
+          "error": 1.371286922086614e-7
+        },
+        {
+          "target": "LSHDR-S",
+          "keys": [
+            "LCSCAP",
+            "RCSCAP",
+            "SHDRS-S"
+          ],
+          "error": 4.474820459059848e-7
+        },
+        {
+          "target": "RSHDR-S",
+          "keys": [
+            "LCSCAP",
+            "RCSCAP",
+            "SHDRS-S"
+          ],
+          "error": 4.215495683745306e-7
+        }
+      ],
+      "examples": [
+        [
+          "BUTTON",
+          {
+            "type": "ITRIPT",
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "z": -6.5
+          },
+          {
+            "type": "ITRIPT",
+            "id": 0,
+            "x": 0.2884630560874939,
+            "y": 42.66469677381176,
+            "z": -2.244898796081543
+          }
+        ],
+        [
+          "LOBELT",
+          {
+            "type": "ITRIPT",
+            "id": 281,
+            "x": 2.0888655185699463,
+            "y": -0.32085996866226196,
+            "z": -1.5129848718643188
+          },
+          {
+            "type": "ITRIPT",
+            "id": 281,
+            "x": 2.322032928466797,
+            "y": 42.64743324212689,
+            "z": 2.775153636932373
+          }
+        ],
+        [
+          "ROBELT",
+          {
+            "type": "ITRIPT",
+            "id": 283,
+            "x": -2.0888655185699463,
+            "y": -0.32085996866226196,
+            "z": -1.5129848718643188
+          },
+          {
+            "type": "ITRIPT",
+            "id": 283,
+            "x": -1.852500081062317,
+            "y": 42.491160264536326,
+            "z": 2.7273032665252686
+          }
+        ],
+        [
+          "PBELT",
+          {
+            "type": "ITRIPT",
+            "id": 180,
+            "x": 0,
+            "y": 0,
+            "z": 0.3782462179660797
+          },
+          {
+            "type": "ITRIPT",
+            "id": 180,
+            "x": 0.19809608161449432,
+            "y": 42.974897865503614,
+            "z": 4.6257548332214355
+          }
+        ],
+        [
+          "LCSCAP",
+          {
+            "type": "ITRIPT",
+            "id": 572,
+            "x": 3.902113914489746,
+            "y": -3.0160834789276123,
+            "z": 1.7000000476837158
+          },
+          {
+            "type": "ITRIPT",
+            "id": 572,
+            "x": 3.3975870609283447,
+            "y": 53.615121027752345,
+            "z": 4.218965530395508
+          }
+        ],
+        [
+          "RCSCAP",
+          {
+            "type": "ITRIPT",
+            "id": 573,
+            "x": -3.902113914489746,
+            "y": -3.0160834789276123,
+            "z": 1.7000000476837158
+          },
+          {
+            "type": "ITRIPT",
+            "id": 573,
+            "x": -4.388562202453613,
+            "y": 53.142178198620265,
+            "z": 3.9777774810791016
+          }
+        ],
+        [
+          "SHDRS-S",
+          {
+            "type": "ITRIPT",
+            "id": 447,
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          {
+            "type": "ITRIPT",
+            "id": 447,
+            "x": -0.6167920231819153,
+            "y": 56.31175150565762,
+            "z": 2.262899160385132
+          }
+        ],
+        [
+          "LSHDR-S",
+          {
+            "type": "ITRIPT",
+            "id": 360,
+            "x": 5.284112453460693,
+            "y": -2.2460198402404785,
+            "z": -1
+          },
+          {
+            "type": "ITRIPT",
+            "id": 360,
+            "x": 4.821531295776367,
+            "y": 54.34840204410214,
+            "z": 1.5305463075637817
+          }
+        ],
+        [
+          "RSHDR-S",
+          {
+            "type": "ITRIPT",
+            "id": 362,
+            "x": -5.284112453460693,
+            "y": -2.2460198402404785,
+            "z": -1
+          },
+          {
+            "type": "ITRIPT",
+            "id": 362,
+            "x": -5.722212314605713,
+            "y": 53.70795907668728,
+            "z": 1.2039371728897095
+          }
+        ]
+      ],
+      "covered": 428,
+      "supported": 426,
+      "groups": [
+        {
+          "names": [
+            "AFRONT",
+            "BCHIN",
+            "BEARDPT",
+            "BRIDGE",
+            "CHIN",
+            "CROWN1",
+            "CROWN2",
+            "LABEARD",
+            "LABLIP",
+            "LABLOBE",
+            "LABMUST",
+            "LABNOSE",
+            "LABOB",
+            "LACHIN",
+            "LAFRONT",
+            "LAJAW",
+            "LAMNOSE",
+            "LANOST",
+            "LATFRONT",
+            "LATLIP",
+            "LATLOBE",
+            "LATMUST",
+            "LATNOSE",
+            "LBEARAT",
+            "LBEYE",
+            "LBFRM",
+            "LBLID",
+            "LBMOUTH",
+            "LBNOSE",
+            "LBNOST",
+            "LBRIDGE",
+            "LCBEARD",
+            "LCBMUST",
+            "LCHEEK",
+            "LEAR",
+            "LFBEARD",
+            "LFHEAD",
+            "LFRINJ1",
+            "LFRINJ2",
+            "LFRINJ3",
+            "LFRINJ4",
+            "LIBEYE",
+            "LIBFRM",
+            "LIBLID",
+            "LIBMUST",
+            "LIBRIDGE",
+            "LIBROW",
+            "LIEYE",
+            "LIFHEAD",
+            "LILID",
+            "LITFRM",
+            "LITLID",
+            "LITMUST",
+            "LITNOST",
+            "LIULID",
+            "LMAS",
+            "LMOUTH",
+            "LNASBONE",
+            "LNOST",
+            "LOBEYE",
+            "LOBFRM",
+            "LOBLID",
+            "LOBMUST",
+            "LOBOB",
+            "LOBROW",
+            "LOCCIP0",
+            "LOCCIP1",
+            "LOCCIP2",
+            "LOCCIP3",
+            "LOEYE",
+            "LOFHEAD",
+            "LOFRONT1",
+            "LOFRONT2",
+            "LOLID",
+            "LOTEYE",
+            "LOTFRM",
+            "LOTLID",
+            "LOTLIP",
+            "LOTMUST",
+            "LOTNECK",
+            "LOULID",
+            "LOZYG",
+            "LPBEARD",
+            "LPBLOBE",
+            "LPBOB",
+            "LPFRONT",
+            "LPHD1",
+            "LPHD2",
+            "LPHD3",
+            "LPHD4",
+            "LPHD5",
+            "LPHD6",
+            "LPJAW",
+            "LPTLOBE",
+            "LPUPIL",
+            "LSBURN",
+            "LSCALP1",
+            "LSCALP2",
+            "LSCALP3",
+            "LSCALP4",
+            "LSCALP5",
+            "LSHINGE",
+            "LSNOSE",
+            "LTBROW",
+            "LTCHIN",
+            "LTEARAT",
+            "LTEMPLE",
+            "LTEYE",
+            "LTFRM",
+            "LTLID",
+            "LTMOUTH",
+            "LTNAPE",
+            "LTNOST",
+            "LULIP",
+            "LZYG1",
+            "LZYG2",
+            "MBLIP",
+            "MBMOUTH",
+            "MFHEAD",
+            "MTLIP",
+            "MTMOUTH",
+            "OCCIP-H",
+            "PART0",
+            "PART1",
+            "PART2",
+            "PART3",
+            "PBOB",
+            "PIVOT",
+            "POCCIP0",
+            "POCCIP1",
+            "POCCIP2",
+            "RABEARD",
+            "RABLIP",
+            "RABLOBE",
+            "RABMUST",
+            "RABNOSE",
+            "RABOB",
+            "RACHIN",
+            "RAFRONT",
+            "RAJAW",
+            "RAMNOSE",
+            "RANOST",
+            "RATFRONT",
+            "RATLIP",
+            "RATLOBE",
+            "RATMUST",
+            "RATNOSE",
+            "RBEARAT",
+            "RBEYE",
+            "RBFRM",
+            "RBLID",
+            "RBMOUTH",
+            "RBNOSE",
+            "RBNOST",
+            "RBRIDGE",
+            "RCBEARD",
+            "RCBMUST",
+            "RCHEEK",
+            "REAR",
+            "RFBEARD",
+            "RFHEAD",
+            "RFRINJ1",
+            "RFRINJ2",
+            "RFRINJ3",
+            "RFRINJ4",
+            "RIBEYE",
+            "RIBFRM",
+            "RIBLID",
+            "RIBMUST",
+            "RIBRIDGE",
+            "RIBROW",
+            "RIEYE",
+            "RIFHEAD",
+            "RILID",
+            "RITFRM",
+            "RITLID",
+            "RITMUST",
+            "RITNOST",
+            "RIULID",
+            "RMAS",
+            "RMOUTH",
+            "RNASBONE",
+            "RNOST",
+            "ROBEYE",
+            "ROBFRM",
+            "ROBLID",
+            "ROBMUST",
+            "ROBOB",
+            "ROBROW",
+            "ROCCIP0",
+            "ROCCIP1",
+            "ROCCIP2",
+            "ROCCIP3",
+            "ROEYE",
+            "ROFHEAD",
+            "ROFRONT1",
+            "ROFRONT2",
+            "ROLID",
+            "ROTEYE",
+            "ROTFRM",
+            "ROTLID",
+            "ROTLIP",
+            "ROTMUST",
+            "ROTNECK",
+            "ROULID",
+            "ROZYG",
+            "RPBEARD",
+            "RPBLOBE",
+            "RPBOB",
+            "RPFRONT",
+            "RPHD1",
+            "RPHD2",
+            "RPHD3",
+            "RPHD4",
+            "RPHD5",
+            "RPHD6",
+            "RPJAW",
+            "RPTLOBE",
+            "RPUPIL",
+            "RSBURN",
+            "RSCALP1",
+            "RSCALP2",
+            "RSCALP3",
+            "RSCALP4",
+            "RSCALP5",
+            "RSHINGE",
+            "RSNOSE",
+            "RTBROW",
+            "RTCHIN",
+            "RTEARAT",
+            "RTEMPLE",
+            "RTEYE",
+            "RTFRM",
+            "RTLID",
+            "RTMOUTH",
+            "RTNAPE",
+            "RTNOST",
+            "RULIP",
+            "RZYG1",
+            "RZYG2",
+            "SHINGE",
+            "TONG"
+          ],
+          "pairs": 29161,
+          "maxError": 0.0000010346045646869584,
+          "landmarks": [
+            "BEARDPT",
+            "CROWN2",
+            "LPBOB"
+          ],
+          "tested": 242,
+          "maxResidual": 8.318484399416187e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "BSTERN",
+            "CVERT7",
+            "LARIB11",
+            "LARIB12",
+            "LARIB6",
+            "LARIB9",
+            "LATPECT",
+            "LNIPPLE",
+            "LOBPECT",
+            "LORIB10",
+            "LORIB12",
+            "LORIB5",
+            "LPRIB7",
+            "MBACK-H",
+            "RARIB11",
+            "RARIB12",
+            "RARIB6",
+            "RARIB9",
+            "RATPECT",
+            "RNECK",
+            "RNIPPLE",
+            "ROBPECT",
+            "RORIB10",
+            "RORIB12",
+            "RORIB5",
+            "RPRIB7",
+            "SHDRS-H",
+            "TSTERN",
+            "TVERT12"
+          ],
+          "pairs": 406,
+          "maxError": 9.898882362691097e-7,
+          "landmarks": [
+            "LPRIB7",
+            "RNIPPLE",
+            "LORIB12"
+          ],
+          "tested": 29,
+          "maxResidual": 0.0000010933035766578278,
+          "complete": true
+        },
+        {
+          "names": [
+            "BUM",
+            "CROTCH",
+            "LBACK-P",
+            "LHIP-P",
+            "LPGLUT1",
+            "LPGLUT3",
+            "LPRIDGE1",
+            "LPRIDGE4",
+            "LPRIDGE5",
+            "LPRIDGE6",
+            "LUCROTCH",
+            "LVERT2",
+            "MHIP",
+            "PCROTCH",
+            "PUBIS",
+            "RHIP-P",
+            "RPGLUT1",
+            "RPGLUT3",
+            "RPRIDGE1",
+            "RPRIDGE4",
+            "RPRIDGE5",
+            "RPRIDGE6",
+            "RUCROTCH",
+            "SAC1",
+            "TGRAV",
+            "VENUS"
+          ],
+          "pairs": 325,
+          "maxError": 8.766660548609195e-7,
+          "landmarks": [
+            "BUM",
+            "TGRAV",
+            "VENUS"
+          ],
+          "tested": 26,
+          "maxResidual": 6.003100159888934e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "LANECK",
+            "LCLAVAT",
+            "LCSCAP",
+            "LIBSCAP",
+            "LITSCAP",
+            "LMTSCAP",
+            "LOBNECK",
+            "LOBSCAP",
+            "LPNECK",
+            "LSHDR-S",
+            "LSTMAS",
+            "RANECK",
+            "RCLAVAT",
+            "RCSCAP",
+            "RIBSCAP",
+            "RITSCAP",
+            "RMTSCAP",
+            "ROBNECK",
+            "ROBSCAP",
+            "RPNECK",
+            "RSHDR-S",
+            "RSTMAS",
+            "SHDRS-N",
+            "SHDRS-S"
+          ],
+          "pairs": 276,
+          "maxError": 8.82016744085945e-7,
+          "landmarks": [
+            "LSHDR-S",
+            "RSHDR-S",
+            "LIBSCAP"
+          ],
+          "tested": 24,
+          "maxResidual": 8.940818670501545e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "ABELT",
+            "AWAIST",
+            "BUTTON",
+            "CG",
+            "LBACK-L",
+            "LOAABDOM",
+            "LOABELT",
+            "LOAWAIST",
+            "LOBELLY",
+            "LOBELT",
+            "LOPBELT",
+            "LOPWAIST",
+            "LOWAIST",
+            "MBACK-L",
+            "PBELT",
+            "PWAIST",
+            "ROAABDOM",
+            "ROABELT",
+            "ROAWAIST",
+            "ROBELT",
+            "ROPBELT",
+            "ROPWAIST",
+            "ROWAIST"
+          ],
+          "pairs": 253,
+          "maxError": 7.615136610183981e-7,
+          "landmarks": [
+            "CG",
+            "LOBELLY",
+            "MBACK-L"
+          ],
+          "tested": 23,
+          "maxResidual": 0.0000018496792574528048,
+          "complete": true
+        },
+        {
+          "names": [
+            "LHIP-T",
+            "LIHAM",
+            "LIHAMTEN",
+            "LIKNEE",
+            "LITHEXT1",
+            "LITHEXT2",
+            "LKNEE-T",
+            "LOHAM",
+            "LOHAMTEN",
+            "LOKNEE",
+            "LOTHEXT1",
+            "LOTHEXT2",
+            "LPHAM1",
+            "LPHAM2",
+            "LPIKNEE-T",
+            "LPOKNEE-T",
+            "LTHATHI",
+            "LTHATLO",
+            "LTTROCH"
+          ],
+          "pairs": 171,
+          "maxError": 8.117909189309103e-8,
+          "landmarks": [
+            "LPIKNEE-T",
+            "LTTROCH",
+            "LHIP-T"
+          ],
+          "tested": 19,
+          "maxResidual": 8.253601275958297e-8,
+          "complete": true
+        },
+        {
+          "names": [
+            "RHIP-T",
+            "RIHAM",
+            "RIHAMTEN",
+            "RIKNEE",
+            "RITHEXT1",
+            "RITHEXT2",
+            "RKNEE-T",
+            "ROHAM",
+            "ROHAMTEN",
+            "ROKNEE",
+            "ROTHEXT1",
+            "ROTHEXT2",
+            "RPHAM1",
+            "RPHAM2",
+            "RPIKNEE-T",
+            "RPOKNEE-T",
+            "RTHATHI",
+            "RTHATLO",
+            "RTTROCH"
+          ],
+          "pairs": 171,
+          "maxError": 9.505838938217437e-8,
+          "landmarks": [
+            "RPIKNEE-T",
+            "RTTROCH",
+            "RHIP-T"
+          ],
+          "tested": 19,
+          "maxResidual": 1.04507628800497e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "LANKLE-C",
+            "LFOOTAT",
+            "LIANKLE",
+            "LICALF",
+            "LKNEE-C",
+            "LOANKLE",
+            "LOCALF",
+            "LOSHIN",
+            "LPIKNEE-C",
+            "LPOKNEE-C",
+            "LSHIN"
+          ],
+          "pairs": 55,
+          "maxError": 2.3618855321538845e-7,
+          "landmarks": [
+            "LOANKLE",
+            "LPIKNEE-C",
+            "LOCALF"
+          ],
+          "tested": 11,
+          "maxResidual": 1.5679601011023452e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "LATARS",
+            "LATOE",
+            "LBTARS",
+            "LBTOE",
+            "LCTARS",
+            "LCTOE",
+            "LDTARS",
+            "LDTOE",
+            "LETARS",
+            "LETOE",
+            "LFBALL-T"
+          ],
+          "pairs": 55,
+          "maxError": 2.970982564409752e-7,
+          "landmarks": [
+            "LATOE",
+            "LETARS",
+            "LATARS"
+          ],
+          "tested": 11,
+          "maxResidual": 2.389987366296352e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "RANKLE-C",
+            "RFOOTAT",
+            "RIANKLE",
+            "RICALF",
+            "RKNEE-C",
+            "ROANKLE",
+            "ROCALF",
+            "ROSHIN",
+            "RPIKNEE-C",
+            "RPOKNEE-C",
+            "RSHIN"
+          ],
+          "pairs": 55,
+          "maxError": 2.3069054955193735e-7,
+          "landmarks": [
+            "ROANKLE",
+            "RPIKNEE-C",
+            "ROCALF"
+          ],
+          "tested": 11,
+          "maxResidual": 2.3166532993262706e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "RATARS",
+            "RATOE",
+            "RBTARS",
+            "RBTOE",
+            "RCTARS",
+            "RCTOE",
+            "RDTARS",
+            "RDTOE",
+            "RETARS",
+            "RETOE",
+            "RFBALL-T"
+          ],
+          "pairs": 55,
+          "maxError": 1.943723730857272e-7,
+          "landmarks": [
+            "RATOE",
+            "RETARS",
+            "RATARS"
+          ],
+          "tested": 11,
+          "maxResidual": 1.8419783135840755e-7,
+          "complete": true
+        },
+        {
+          "names": [
+            "ADDAPPLE",
+            "OCCIP-N",
+            "SHDRS-N",
+            "SHDRS-S"
+          ],
+          "pairs": 6,
+          "maxError": 1.6853600737221086e-8,
+          "landmarks": [
+            "OCCIP-N",
+            "SHDRS-N",
+            "ADDAPPLE"
+          ],
+          "tested": 2,
+          "maxResidual": 0,
+          "complete": false
+        }
+      ],
+      "callNames": [
+        "PLACE-ARM",
+        "RAN",
+        "RAN",
+        "RAN",
+        "RAN",
+        "RAN",
+        "MAKE-TRIPT",
+        "RAN",
+        "BUILD-HAND"
+      ],
+      "traceHash": "1043d8690598b3029887f958f2e40ad706368c17c2fc05c4258043e8cb77fa46"
+    }
+  ]
+}

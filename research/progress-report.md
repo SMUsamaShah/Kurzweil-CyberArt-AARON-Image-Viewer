@@ -76,6 +76,37 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Contact inputs and moving point groups
+
+Run `node research/tools/derive-contact-inputs.mjs --verify` with the local
+archives to reproduce the [group and contact report](introspection/evidence/contact-inputs.json).
+The two [probes](introspection/contact-inputs-5678.cl) include inherited
+point symbols and capture the first figure before construction and at arm
+placement. Each observer is bracketed by fresh no-probe controls. The
+closing control from the narrower 5678 experiment doubles as the opening
+control here. The detailed helper trace covers PLACE-ARM entry through
+BUILD-HAND entry, then records both returns. Constants are read after MAIN.
+
+The old package filter missed COMMON-GRAPHICS:BUTTON. In seed 5678 the
+left MID-CLASP method lists BUTTON, X, Y, Z and MAKE-TRIPT in sequence.
+Of 661 named points at PLACE-ARM entry, only BUTTON matched the constructor
+arguments under the tested single-axis translations (−10 to 10 in 0.5 steps).
+Copy X and Y and subtract 3 from Z. With this supplied body point, the
+[JS placement](../engine/src/aaron-hand-placement.js) matches all 77 placed
+points exactly. This single example leaves the origin and generality of the
+offset open. The method constants also name LMJ2-B for MID-CLASP and
+LMJ3-C and RMJ3-C for SELF-CUDDLE. Coincident joint pairs remain numerically
+indistinguishable.
+
+The [search](tools/geometry-search.mjs) groups moved points whose pairwise
+distances change by at most 0.00001 model units. It chooses a long baseline
+and a third point far from that line in the starting frame. Each prediction
+uses three other landmarks in both frames. Group selection uses both frames,
+so this is a consistency check. It cannot recover the original rotations by
+itself. The belt and shoulder triangles selected on 5678 were also checked
+on 1234. Eleven complete groups share identical membership across both
+poses, covering 426 distinct point names. A four-name group with coincident landmarks failed the full check.
+
 ## Automated geometry search
 
 21 December 2026. From the repository root, run these offline against the
@@ -101,7 +132,7 @@ The mirrored prediction matched the [right capture](introspection/evidence/right
 with (−draw 2, −draw 3, −draw 4). LSHDR-S and LSHDR-U coincide here.
 The first draw's role remains unknown. Neither the underlying symbol choice
 nor a general rule for other poses is established. MID-CLASP on 5678
-has no matching offset model.
+has no matching random offset model. The inherited point search above found a fixed translation.
 
 The initial right template reflects X, and the palm rotates by −1.6.
 Both hands use their own seeded joints. In the right capture RMJ3-B and

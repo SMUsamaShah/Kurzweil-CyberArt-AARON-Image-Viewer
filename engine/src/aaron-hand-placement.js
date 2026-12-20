@@ -62,3 +62,13 @@ export function selfCuddleContact(oppositeShoulder, arm) {
   if (![x,y,z,dx,dy,dz].every(Number.isFinite)) throw new TypeError('Invalid shoulder or offset');
   return {x:single(x + (arm.side === 'LSIDE' ? dx : -dx)), y:y-dy, z:single(z-dz)};
 }
+
+// Observed on seed 5678. BUTTON is a world-space point inherited from
+// COMMON-GRAPHICS. Only the final Z translation has been measured.
+export function midClaspContact(button, arm) {
+  if (arm?.side !== 'LSIDE' || arm.pose !== 'MID-CLASP' || arm.shape !== 'BCURL-HAND')
+    throw new RangeError('Unmeasured clasp contact');
+  if (!button || ![button.x,button.y,button.z].every(Number.isFinite))
+    throw new TypeError('Invalid BUTTON coordinates');
+  return {x:button.x, y:button.y, z:single(button.z - 3)};
+}

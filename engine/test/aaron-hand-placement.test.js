@@ -4,7 +4,7 @@ import test from 'node:test';
 import {beginObservedPlan} from '../src/aaron-plan.js';
 import {sampleObservedFigure} from '../src/aaron-figure.js';
 import {aaronLeftHandPoints} from '../src/aaron-hand-points.js';
-import {placeHandPoint, placeLeftHand} from '../src/aaron-hand-placement.js';
+import {midClaspContact, placeHandPoint, placeLeftHand} from '../src/aaron-hand-placement.js';
 
 const runs = JSON.parse(readFileSync(new URL(
   '../../research/introspection/evidence/hand-points.json', import.meta.url,
@@ -33,4 +33,20 @@ test('placement subtracts the anchor and validates its inputs', () => {
   assert.throws(() => placeHandPoint([0, 0, 0], [0, 0, 0], touch, [0, NaN]), TypeError);
   assert.throws(() => placeLeftHand({}, {side: 'RSIDE', pose: 'MID-CLASP'}, touch), RangeError);
   assert.throws(() => placeLeftHand({}, {side: 'LSIDE', pose: 'OTHER'}, touch), RangeError);
+});
+
+test('MID-CLASP from the incoming BUTTON point places all 77 points',()=>{
+  const {runs:contacts}=JSON.parse(readFileSync(new URL(
+    '../../research/introspection/evidence/contact-inputs.json',import.meta.url)));
+  const {button,touch}=contacts.find(r=>r.seed===5678);
+  const {random}=beginObservedPlan(5678);
+  const arm=sampleObservedFigure(random).arms[0];
+  const contact=midClaspContact(button,arm);
+  assert.deepEqual(contact,{x:touch.x,y:touch.y,z:touch.z});
+  const placed=placeLeftHand(aaronLeftHandPoints(arm.joints),arm,contact);
+  const expected=runs.find(r=>r.seed===5678).changed;
+  assert.equal(expected.length,77);
+  for (const [name,,,p] of expected) assert.deepEqual(placed[name],[p.x,p.y,p.z],name);
+  assert.throws(()=>midClaspContact(button,{...arm,side:'RSIDE'}),RangeError);
+  assert.throws(()=>midClaspContact({},arm),TypeError);
 });
