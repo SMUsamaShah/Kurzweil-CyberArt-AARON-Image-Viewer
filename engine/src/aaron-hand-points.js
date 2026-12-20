@@ -25,14 +25,14 @@ function add(a, b) {
 }
 
 /**
- * Construct the articulated left hand in its local frame. Point coordinates
+ * Construct the articulated hand in its local frame. Point coordinates
  * are triples. J1-P and the three palm points are anchors. The other points
  * initially hold offsets in their joint frames. Distal offsets are rotated
  * and added before the next proximal rotation, preserving single-float rounding.
  * The final Y rotation is supplied by the caller.
  */
 export function aaronHandPoints(points, joints, side, { palmAngle } = {}) {
-  const prefix = side === 'LSIDE' ? 'L' : null;
+  const prefix = side === 'LSIDE' ? 'L' : side === 'RSIDE' ? 'R' : null;
   if (!prefix || !Number.isFinite(palmAngle)) {
     throw new RangeError('Hand points require a side and finite palmAngle');
   }
@@ -88,4 +88,13 @@ export function aaronHandPoints(points, joints, side, { palmAngle } = {}) {
 /** Construct the measured left hand from its joint angles in radians. */
 export function aaronLeftHandPoints(joints) {
   return aaronHandPoints(LEFT_HAND_POINTS, joints, 'LSIDE', { palmAngle: LEFT_HAND_PALM_ANGLE });
+}
+
+// Reflect the template before articulation. The two hands use independent draws.
+const rightPoints = Object.fromEntries(Object.entries(LEFT_HAND_POINTS).map(
+  ([name,[x,y,z]]) => ['R' + name.slice(1), [x === 0 ? 0 : -x,y,z]],
+));
+
+export function aaronRightHandPoints(joints) {
+  return aaronHandPoints(rightPoints, joints, 'RSIDE', { palmAngle: -LEFT_HAND_PALM_ANGLE });
 }

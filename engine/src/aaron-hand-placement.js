@@ -32,20 +32,33 @@ export function placeHandPoint(point, anchor, touch, after) {
   ];
 }
 
-const leftAnchors = Object.freeze({
-  'SELF-CUDDLE': 'LMJ3-B',
-  'MID-CLASP': 'LMJ2-A',
-});
-
-/** Place the measured left-hand poses at their selected contact. */
-export function placeLeftHand(points, arm, touch) {
-  const cuddle = arm?.pose === 'SELF-CUDDLE';
-  if (arm?.side !== 'LSIDE' || !Object.hasOwn(leftAnchors, arm.pose)
-      || (cuddle && arm.direction !== 'UP') || arm.after?.length !== (cuddle ? 3 : 2)) {
-    throw new RangeError('Unmeasured left-hand placement ' + arm?.pose);
+/** Place the measured poses at a supplied contact. */
+export function placeObservedHand(points, arm, touch) {
+  const cuddle = arm?.pose === 'SELF-CUDDLE' && arm.direction === 'UP';
+  const left = arm?.side === 'LSIDE';
+  const clasp = left && arm.pose === 'MID-CLASP';
+  if ((!left && arm?.side !== 'RSIDE') || !(cuddle || clasp) ||
+      arm.after?.length !== (cuddle ? 3 : 2)) {
+    throw new RangeError('Unmeasured hand placement ' + arm?.pose);
   }
-  const anchor = points[leftAnchors[arm.pose]];
+  const anchor = points[(left ? 'L' : 'R') + (cuddle ? 'MJ3-B' : 'MJ2-A')];
   return Object.fromEntries(Object.entries(points).map(([name, point]) => [
     name, placeHandPoint(point, anchor, touch, arm.after),
   ]));
+}
+
+export function placeLeftHand(points, arm, touch) {
+  if (arm?.side !== 'LSIDE') throw new RangeError('Expected a left hand');
+  return placeObservedHand(points, arm, touch);
+}
+
+// First SELF-CUDDLE UP contact. The first draw has no established role here.
+export function selfCuddleContact(oppositeShoulder, arm) {
+  if (arm?.pose !== 'SELF-CUDDLE' || arm.direction !== 'UP' ||
+      !['LSIDE','RSIDE'].includes(arm.side) || arm.before?.length !== 4)
+    throw new RangeError('Unmeasured contact branch');
+  const {x,y,z} = oppositeShoulder;
+  const [,dx,dy,dz] = arm.before;
+  if (![x,y,z,dx,dy,dz].every(Number.isFinite)) throw new TypeError('Invalid shoulder or offset');
+  return {x:single(x + (arm.side === 'LSIDE' ? dx : -dx)), y:y-dy, z:single(z-dz)};
 }

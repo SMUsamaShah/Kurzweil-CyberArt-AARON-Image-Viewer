@@ -40,6 +40,6 @@ test('zero joint angles leave each finger in its original frame', () => {
 });
 
 test('rejects unsupported sides and incomplete joint values', () => {
-  assert.throws(() => aaronHandPoints(LEFT_HAND_POINTS, {}, 'RSIDE', { palmAngle: 1.6 }), RangeError);
+  assert.throws(() => aaronHandPoints(LEFT_HAND_POINTS, {}, 'OTHER', { palmAngle: 1.6 }), RangeError);
   assert.throws(() => aaronLeftHandPoints({}), /TJ1Z/);
 });

@@ -253,6 +253,87 @@
       "y": 50.66692080192227,
       "z": 2.9950108528137207
     },
+    "shoulder": {
+      "type": "ITRIPT",
+      "id": 363,
+      "x": -5.722212314605713,
+      "y": 53.70795907668728,
+      "z": 1.2039371728897095
+    },
+    "offsets": [
+      {
+        "name": "RSHDR-S",
+        "offsets": {
+          "x": [
+            {
+              "index": 1,
+              "sign": 1,
+              "precision": [
+                "single"
+              ]
+            }
+          ],
+          "y": [
+            {
+              "index": 2,
+              "sign": -1,
+              "precision": [
+                "double"
+              ]
+            }
+          ],
+          "z": [
+            {
+              "index": 3,
+              "sign": -1,
+              "precision": [
+                "single"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "placements": [
+      {
+        "anchor": "LMJ3-B",
+        "rotations": [
+          "+x",
+          "-y",
+          "+z"
+        ],
+        "precision": [
+          [
+            "single"
+          ],
+          [
+            "double"
+          ],
+          [
+            "single"
+          ]
+        ]
+      },
+      {
+        "anchor": "LMJ3-C",
+        "rotations": [
+          "+x",
+          "-y",
+          "+z"
+        ],
+        "precision": [
+          [
+            "single"
+          ],
+          [
+            "double"
+          ],
+          [
+            "single"
+          ]
+        ]
+      }
+    ],
     "states": [
       {
         "tag": "PLACE-ARM-IN",
@@ -577,6 +658,52 @@
       "y": 41.396467101034496,
       "z": -5.891512870788574
     },
+    "shoulder": {
+      "type": "ITRIPT",
+      "id": 363,
+      "x": -7.707246780395508,
+      "y": 53.068427335676525,
+      "z": -0.09367424249649048
+    },
+    "offsets": [],
+    "placements": [
+      {
+        "anchor": "LMJ2-A",
+        "rotations": [
+          "+x",
+          "-y"
+        ],
+        "precision": [
+          [
+            "single"
+          ],
+          [
+            "double"
+          ],
+          [
+            "single"
+          ]
+        ]
+      },
+      {
+        "anchor": "LMJ2-B",
+        "rotations": [
+          "+x",
+          "-y"
+        ],
+        "precision": [
+          [
+            "single"
+          ],
+          [
+            "double"
+          ],
+          [
+            "single"
+          ]
+        ]
+      }
+    ],
     "states": [
       {
         "tag": "PLACE-ARM-IN",

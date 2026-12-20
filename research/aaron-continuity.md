@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Continue from [left hand coordinates](progress-report.md#left-hand-coordinates) to the source of LTOUCHPT and the right hand.
+3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Use the [automated geometry search](progress-report.md#automated-geometry-search) before manually fitting placements. Continue with MID-CLASP and shoulder origins.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.

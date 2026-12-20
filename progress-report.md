@@ -1,6 +1,6 @@
 # How close is AARON to running in JavaScript?
 
-**20 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
+**21 December 2026 · 0 of 2 reference paintings match from a seed and configuration.**
 **2 of 2 complete AA0 files match from prepared geometry, palette and scene settings.**
 [Run the offline rebuilds](research/progress-report.md#complete-drawings-from-prepared-geometry) with blank maps and no original drawing file.
 The standalone generator still uses substitute rules. The separate JS painter now reproduces all brushwork for three supplied scenes.
@@ -9,6 +9,7 @@ The standalone generator still uses substitute rules. The separate JS painter no
 |---|---|
 | [PREMIUM subject selector](research/progress-report.md#seeded-planning) starting three random draws into the stream | 4,096/4,096 subject and variant pairs match. Three natural runs also match random choices through the first BUILD-FIGURE return |
 | [First figure](research/progress-report.md#first-figure) in those three runs | 189/189 random calls and 120/120 joint settings match. Six hand shapes pass 36 separate tests on both sides. |
+| [Self-hug geometry](research/progress-report.md#automated-geometry-search) for 1234 | Both hands match all 154 placed 3D points from the seed and two supplied shoulder positions. The left hand overlaps the check below. |
 | [Left hand geometry](research/progress-report.md#left-hand-coordinates) for 1234 and 5678 | 154/154 local 3D points match from the seeds. All 154 placed points match with one supplied contact point per scene. |
 | [Seed 456069, 640×480](research/progress-report.md#whole-scene-brushwork) with scene inputs and four additional random advances | 46 forms, 2,552 paths and 247,454 paint bytes match. All three Canvas exports match their originals |
 | [Seed 1234, 768×1080](research/progress-report.md#whole-scene-brushwork) with scene inputs | All 60 forms, 2,066 paths and 407,907 paint bytes match. All 792 vectors match from geometry |
@@ -25,7 +26,7 @@ The standalone generator still uses substitute rules. The separate JS painter no
 | Assigned form colours and recorded picks, seed 5678 at 768×1080 | 2,888/2,888 screen colour writes match across 3,697 calls. Three more writes come from HUE outside those calls |
 | Seed and fixed 320×480, 148-colour profile | 0/2 complete files match. Both differ at palette entry 0 and outline command 0 |
 
-**Next step.** Recover how AARON selects the contact point and test right hands. Then
+**Next step.** Recover the clasp contact and shoulder positions. Then
 replace the captured scene with the original planning and geometry rules.
 The final test is generation from fresh seeds without any recorded decisions.
 

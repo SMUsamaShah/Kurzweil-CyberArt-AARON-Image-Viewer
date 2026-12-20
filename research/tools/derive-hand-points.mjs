@@ -1,10 +1,21 @@
+import {findOffsets,findPlacement} from './geometry-search.mjs';
+import {beginObservedPlan} from '../../engine/src/aaron-plan.js';
+import {sampleObservedFigure} from '../../engine/src/aaron-figure.js';
 import {isDeepStrictEqual} from 'node:util';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {capture,dir,hash} from './planning-capture.mjs';
 import {RAN_HAND_JOINTS} from '../../engine/src/aaron-hand.js';
 
-const path=dir+'hand-points.json';
+const flags=process.argv.slice(2);
+const right=flags.includes('--right');
+const selected=flags.filter(v=>v.startsWith('--seed='));
+if (selected.length>1 || (right && selected.includes('--seed=5678')) ||
+    flags.some(v=>!['--right','--verify','--seed=1234','--seed=5678'].includes(v)))
+  throw new Error('Usage: derive-hand-points.mjs [--right | --seed=1234 | --seed=5678] [--verify]');
+const report=right?'right-hand-points':'hand-points';
+const path=dir+report+'.json';
+const side=right?'R':'L';
 
 // Parse complete Lisp forms without dropping trailing input. Preserve the
 // identity and coordinates printed at each observation of a mutable point.
@@ -39,8 +50,8 @@ function forms(text) {
 }
 
 function check(lines) {
-  assert.equal(lines.shift(),'BEGIN hand-points');
-  assert.equal(lines.pop(),'END hand-points');
+  assert.equal(lines.shift(),'BEGIN '+report);
+  assert.equal(lines.pop(),'END '+report);
   const complete=lines.pop();
   const stack=[],calls=[],states=[],installed=[];
   const names=['BUILD-HAND','HAND-SPECS','RAN-HAND','XROTATE','YROTATE','ZROTATE','PLACE-ARM'];
@@ -142,8 +153,8 @@ function check(lines) {
 }
 
 async function derive(seed) {
-  const ids=['before','observer','after'].map(role=>'hand-33aa20-'+seed+'-'+role);
-  const {lines,probeSourceHash,reportHash}=await capture(seed,ids,'hand-points');
+  const ids=['before','observer','after'].map(role=>(right?'right-c3b421-':'hand-33aa20-')+seed+'-'+role);
+  const {lines,probeSourceHash,reportHash}=await capture(seed,ids,report);
   const {calls,states}=check(lines);
   const counts={};
   for (const {name} of calls) counts[name]=(counts[name]??0)+1;
@@ -155,15 +166,12 @@ async function derive(seed) {
   assert.deepEqual(initial,byTag['HAND-SPECS-OUT']);
   assert.deepEqual([...initial.keys()],[...built.keys()]);
   assert.deepEqual([...built.keys()],[...placed.keys()]);
-  const touch=initial.get('LTOUCHPT');
+  const touch=initial.get(side+'TOUCHPT');
   assert(touch);
-  assert.deepEqual(touch,built.get('LTOUCHPT'));
-  assert.deepEqual(touch,placed.get('LTOUCHPT'));
-  const contactJoint=placed.get(seed===1234?'LMJ3-B':'LMJ2-A');
-  assert(contactJoint);
+  assert.deepEqual(touch,built.get(side+'TOUCHPT'));
+  assert.deepEqual(touch,placed.get(side+'TOUCHPT'));
   const xyz=({x,y,z})=>[x,y,z];
-  assert.deepEqual(xyz(touch),xyz(contactJoint));
-  const previous=JSON.parse(readFileSync(dir+'figure-hands.json')).find(r=>r.seed===seed).hands[0];
+  const previous=JSON.parse(readFileSync(dir+'figure-hands.json')).find(r=>r.seed===seed).hands[Number(right)];
   const arg=name=>calls.find(c=>c.name===name).args?.[1];
   assert.deepEqual(arg('PLACE-ARM'),[previous.side,previous.pose,1]);
   assert.deepEqual(arg('BUILD-HAND'),[previous.side,previous.shape]);
@@ -175,16 +183,27 @@ async function derive(seed) {
     if (b && q && (JSON.stringify(p)!==JSON.stringify(b) || JSON.stringify(b)!==JSON.stringify(q)))
       changed.push([name,p,b,q]);
   }
+  assert.equal(changed.length,77);
   assert.equal(changed.filter(([,p,b])=>!isDeepStrictEqual(xyz(p),xyz(b))).length,75);
   assert.equal(changed.filter(([,p,b,q])=>!isDeepStrictEqual(xyz(b),xyz(q))).length,77);
-  const palm='LMJ1-P';
+  const arm=sampleObservedFigure(beginObservedPlan(seed).random).arms[Number(right)];
+  const sources=byTag['PLACE-ARM-IN'];
+  const offsets=findOffsets(sources,touch,arm.before);
+  const placements=findPlacement(changed,touch,arm.after);
+  console.log(JSON.stringify({seed,side,points:sources.size,offsets,placements}));
+  assert(placements.length,'No exact placement recovered');
+  const shoulderName=(right?'L':'R')+'SHDR-S';
+  const shoulder=sources.get(shoulderName);
+  assert(shoulder);
+  if (arm.pose==='SELF-CUDDLE') assert(offsets.some(m=>m.name===shoulderName));
+  const palm=side+'MJ1-P';
   assert(changed.some(([name])=>name===palm));
   return {seed,ids,probeSourceHash,reportHash,counts,
-    observations,changed,palm,touch,states:states.map(({tag,points,joints,state})=>({tag,pointCount:points.length,
+    observations,changed,palm,touch,shoulder,offsets,placements,states:states.map(({tag,points,joints,state})=>({tag,pointCount:points.length,
       pointHash:hash(JSON.stringify(points)),jointHash:hash(JSON.stringify(joints)),state})),traceHash:hash(JSON.stringify(calls))};
 }
 
-const seeds=process.argv.includes('--seed=1234')?[1234]:process.argv.includes('--seed=5678')?[5678]:[1234,5678];
+const seeds=selected.length?[Number(selected[0].slice(7))]:right?[1234]:[1234,5678];
 const evidence=[];
 for (const seed of seeds) evidence.push(await derive(seed));
 if (evidence.length===2) {
@@ -193,8 +212,8 @@ if (evidence.length===2) {
 }
 if (process.argv.includes('--verify')) {
   const saved=JSON.parse(readFileSync(path));
-  assert.deepEqual(seeds.length===1?saved.filter(r=>r.seed===seeds[0]):saved,evidence);
-} else if (seeds.length===2) {
+  assert.deepEqual(selected.length?saved.filter(r=>r.seed===seeds[0]):saved,evidence);
+} else if (right || seeds.length===2) {
   const stringify=(v,space)=>JSON.stringify(v,(_,n)=>Object.is(n,-0)?'__NEGATIVE_ZERO__':n,space)
     .replaceAll('"__NEGATIVE_ZERO__"','-0');
   let formatted=stringify(evidence,2);

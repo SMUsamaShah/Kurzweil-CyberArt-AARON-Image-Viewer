@@ -1,4 +1,4 @@
-import {aaronLeftHandPoints} from '../src/aaron-hand-points.js';
+import {aaronLeftHandPoints,aaronRightHandPoints} from '../src/aaron-hand-points.js';
 import {sampleObservedFigure} from '../src/aaron-figure.js';
 import {beginObservedPlan} from '../src/aaron-plan.js';
 
@@ -23,7 +23,10 @@ for (const input of args) {
     const {arms} = sampleObservedFigure(random);
     result.firstFigure.arms = arms.map(({side,pose,direction,shape,joints})=>
       ({side,pose,direction,shape,...(process.argv.includes('--joints') ? {joints} : {})}));
-    if (points) result.firstFigure.arms[0].localPoints = aaronLeftHandPoints(arms[0].joints);
+    if (points) {
+      result.firstFigure.arms[0].localPoints = aaronLeftHandPoints(arms[0].joints);
+      if (seed===1234) result.firstFigure.arms[1].localPoints = aaronRightHandPoints(arms[1].joints);
+    }
   }
   result.scope = measured
     ? 'Checked against natural planning calls'

@@ -76,6 +76,40 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Automated geometry search
+
+21 December 2026. From the repository root, run these offline against the
+archived controls and observers. Omit `--verify` to rebuild the fixtures.
+
+```powershell
+node research/tools/derive-hand-points.mjs --verify
+node research/tools/derive-hand-points.mjs --right --verify
+```
+
+[The search](tools/geometry-search.mjs) tries every named point at PLACE-ARM
+entry as a possible contact source. For each coordinate it adds or subtracts
+one pre-hand draw, checking both single and double precision. Separately it
+finds all placed points coinciding with the target, tries every signed choice
+of distinct rotation axes in draw order and checks every point after subtracting
+the local anchor. It rounds rotation arithmetic to single precision and
+tests translation precision separately per axis. Empty results mean the
+search space missed the rule. Equal candidates stay visible.
+
+For seed 1234 SELF-CUDDLE UP the left contact matches RSHDR-S plus
+(+draw 2, −draw 3, −draw 4), counting the four pre-hand floats from one.
+The mirrored prediction matched the [right capture](introspection/evidence/right-hand-points.json)
+with (−draw 2, −draw 3, −draw 4). LSHDR-S and LSHDR-U coincide here.
+The first draw's role remains unknown. Neither the underlying symbol choice
+nor a general rule for other poses is established. MID-CLASP on 5678
+has no matching offset model.
+
+The initial right template reflects X, and the palm rotates by −1.6.
+Both hands use their own seeded joints. In the right capture RMJ3-B and
+RMJ3-C coincide at contact. All 77 local and 77 placed triples match exactly.
+Fresh controls bracket the complete right observer. The JS tests supply
+the opposite shoulder from PLACE-ARM entry for each hand. Generating
+those shoulders from the seed and projecting the figure remain open.
+
 ## Left hand coordinates
 
 20 December 2026. Run `node engine/bin/inspect-plan.js --points 1234 5678`.
@@ -111,7 +145,7 @@ Recheck the [evidence](introspection/evidence/hand-points.json) with
 `node research/tools/derive-hand-points.mjs --verify`. Each isolated observer
 has a fresh uninstrumented control on either side. The [audit](tools/derive-hand-points.mjs)
 checks the source, drawing, scene, call nesting, state records and prior
-joint settings. Right hands, other poses and the source of LTOUCHPT remain open.
+joint settings. See the automated search above for the later right-hand test.
 
 ## Complete drawings from prepared geometry
 
