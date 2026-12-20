@@ -76,6 +76,43 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Left hand coordinates
+
+20 December 2026. Run `node engine/bin/inspect-plan.js --points 1234 5678`.
+For the first left hand in each portrait, the [builder](../engine/src/aaron-hand-points.js)
+produces all 77 local triples exactly from the seeded joint settings and one
+[shared template](../engine/src/aaron-left-hand.js). These are 3D coordinates
+before arm placement and projection. The two examples use CCURL and BCURL.
+
+The first PLACE-ARM enclosed BUILD-HAND → HAND-SPECS → RAN-HAND. No point
+coordinates changed during HAND-SPECS. By BUILD-HAND return, 75 of the 77
+hand points had moved. The wrist and LMJ1-P stayed fixed until placement.
+The probe recorded no calls through the wrapped XROTATE, YROTATE or ZROTATE
+bindings. The rotation sequence is a numerical reconstruction.
+
+Work from the fingertip toward the palm. Rotate the distal offset around X,
+add the next joint offset, then repeat at the next joint. At the base,
+the four fingers rotate around X then Z. The thumb rotates around Z then
+Y with the Y sign reversed. Add the palm anchor, then rotate around Y by
+1.6 radians. Rounding products, sums and trigonometric values to single
+precision matters. Combining the rotations in advance lost exact matches.
+
+The [placement step](../engine/src/aaron-hand-placement.js) uses LTOUCHPT,
+a 3D target present at BUILD-HAND entry. For SELF-CUDDLE UP the contact
+coincides with LMJ3-B and LMJ3-C. For MID-CLASP it coincides with LMJ2-A
+and LMJ2-B. Each pair shares coordinates, so the exact binding used is
+undetermined. Subtract the local contact joint first, rotate around X,
+Y (negated second draw), then Z (third draw for SELF-CUDDLE only). Finally
+add LTOUCHPT, keeping Y double and X and Z single. This gives all 462
+placed components exactly, including the wrist. The two contact choices
+were inferred from these same runs. New poses and seeds need separate tests.
+
+Recheck the [evidence](introspection/evidence/hand-points.json) with
+`node research/tools/derive-hand-points.mjs --verify`. Each isolated observer
+has a fresh uninstrumented control on either side. The [audit](tools/derive-hand-points.mjs)
+checks the source, drawing, scene, call nesting, state records and prior
+joint settings. Right hands, other poses and the source of LTOUCHPT remain open.
+
 ## Complete drawings from prepared geometry
 
 18 December 2026. [The scene renderer](../engine/src/aaron-prepared-scene.js)

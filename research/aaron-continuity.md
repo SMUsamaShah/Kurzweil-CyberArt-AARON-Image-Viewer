@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Follow BUILD-HAND from joint settings to point coordinates.
+3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Continue from [left hand coordinates](progress-report.md#left-hand-coordinates) to the source of LTOUCHPT and the right hand.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.
@@ -26,7 +26,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 - Raw captures, tools, binaries and generated paintings stay local. Keep
   the normalized comparisons and reproducible scripts. Historical derivations
   can depend on exact local source revisions, including the scene parser.
-- Delegate bounded implementation and cross-checks to Luna. Keep evidence
+- Use Luna by default for routine investigations, implementation and cross-checks. Keep evidence
   review and integration with the primary agent. Avoid concurrent oracle runs.
 
 [Evidence index](progress-report.md) · [Earlier handoff](https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer/blob/b60d441cea16f9afc7f887c6a957e0dd533b40f6/research/aaron-continuity.md)

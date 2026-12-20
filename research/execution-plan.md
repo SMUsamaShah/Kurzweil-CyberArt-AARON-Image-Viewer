@@ -11,7 +11,7 @@ also covers normal startup, supported configurations and the viewer.
 Run `node research/tools/check-generator.mjs --local`. The [baseline](progress-report.md)
 matches all four eight-stroke samples with supplied visible paths.
 
-1. Run `node research/tools/derive-plan-choices.mjs --verify`. Then run `node research/tools/derive-figure-hands.mjs --verify`. Trace point coordinates inside BUILD-HAND before and after HAND-SPECS, then at PLACE-ARM exit. Check whether XROTATE, YROTATE or ZROTATE consume the observed settings.
+1. Run `node research/tools/derive-plan-choices.mjs --verify`. Then run `node research/tools/derive-figure-hands.mjs --verify`. Check `node research/tools/derive-hand-points.mjs --verify`. Trace how PLACE-ARM computes LTOUCHPT before BUILD-HAND. The wrist follows from joint placement. Capture the right hand independently before extending the left-hand model.
 2. Check all three full paint passes with `node research/tools/derive-whole-scene.mjs --verify` and repeat with `--1234` and `--456069`.
 3. Verify both prepared scenes with `node research/tools/derive-prepared-scene.mjs 1234 --verify` and repeat with `5678`. Test a fresh scene, then trace the producer of prepared EDGE inputs before clipping.
 4. Locate the four untraced random draws on seed 456069. Identify the producer of the label aliases and verify when they apply.

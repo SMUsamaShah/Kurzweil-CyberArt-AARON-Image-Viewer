@@ -1,12 +1,17 @@
+import {aaronLeftHandPoints} from '../src/aaron-hand-points.js';
 import {sampleObservedFigure} from '../src/aaron-figure.js';
 import {beginObservedPlan} from '../src/aaron-plan.js';
 
-const args = process.argv.slice(2).filter(arg=>arg!=='--joints');
+const flags = ['--joints','--points'];
+const args = process.argv.slice(2).filter(arg=>!flags.includes(arg));
 if (!args.length || args.some(x=>!/^\d+$/.test(x) || Number(x)>0xffffffff))
-  throw new Error('Usage: node engine/bin/inspect-plan.js [--joints] 1234 5678 456069');
+  throw new Error('Usage: node engine/bin/inspect-plan.js [--joints] [--points] 1234 5678 456069');
 
 for (const input of args) {
   const seed = Number(input);
+  const points = process.argv.includes('--points');
+  if (points && seed!==1234 && seed!==5678)
+    throw new Error('Local left hand points have been checked only for seeds 1234 and 5678');
   const {subject,figure,random} = beginObservedPlan(seed);
   const result = {seed,subject};
   if (figure) {
@@ -18,6 +23,7 @@ for (const input of args) {
     const {arms} = sampleObservedFigure(random);
     result.firstFigure.arms = arms.map(({side,pose,direction,shape,joints})=>
       ({side,pose,direction,shape,...(process.argv.includes('--joints') ? {joints} : {})}));
+    if (points) result.firstFigure.arms[0].localPoints = aaronLeftHandPoints(arms[0].joints);
   }
   result.scope = measured
     ? 'Checked against natural planning calls'
