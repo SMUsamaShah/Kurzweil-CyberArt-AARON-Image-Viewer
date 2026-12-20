@@ -4,7 +4,7 @@ import {capture,dir,hash} from './planning-capture.mjs';
 import {forms} from './geometry-forms.mjs';
 import {beginObservedPlan,samplePosePrefix} from '../../engine/src/aaron-plan.js';
 import {exactOrders,sharedFactor} from './exact-transforms.mjs';
-import {transformBody,torsoRotations} from '../../engine/src/aaron-body-transforms.js';
+import {transformBody,plannedUpperBody} from '../../engine/src/aaron-body-transforms.js';
 
 const target=dir+'body-transforms.json';
 const contacts=JSON.parse(readFileSync(dir+'contact-inputs.json'));
@@ -87,37 +87,40 @@ function parse(lines,seed) {
     if (id===2) calls[0].output=input;
   }
   assert.deepEqual(snapshot('STOP'),[]);
-  assert.deepEqual(forms(lines.shift().match(/^STOP (.*)$/)[1]),[hand.observations[0].args,hand.observations[0].before]);
+  assert.deepEqual(forms(lines.shift().match(/^STOP (.*)$/)[1]),seed===456069
+    ? [list(['LSIDE','LO-CLASP',1]),[97,85,11]]
+    : [hand.observations[0].args,hand.observations[0].before]);
   assert.deepEqual(lines,['COMPLETE 10 0 T T 0 NIL','END body-transforms']);
   return {initial,calls,state};
 }
 
 async function derive(seed) {
-  const ids=['before','observer','after'].map(role=>'trans-78bc23-'+seed+'-'+role);
+  const ids=['before','observer','after'].map(role=>(seed===456069?'trans-b71424-':'trans-78bc23-')+seed+'-'+role);
   const {lines,probeSourceHash,reportHash}=await capture(seed,ids,'body-transforms');
   const {initial,calls,state}=parse(lines,seed);
   const reference=contacts.runs.find(r=>r.seed===seed);
-  for (const [key,a,b] of reference.examples) {
+  for (const [key,a,b] of reference?.examples??[]) {
     assert.deepEqual(xyz(initial[key]),xyz(a));
     assert.deepEqual(xyz(state[key]),xyz(b));
   }
   const names=[...new Set(calls.flatMap(c=>c.keys))].sort();
-  const groups=reference.groups.filter(g=>g.complete);
+  const groups=reference?.groups.filter(g=>g.complete)??[];
   const covered=new Set(groups.flatMap(g=>g.names));
-  assert.equal(covered.size,contacts.stableNames);
+  if (reference) assert.equal(covered.size,contacts.stableNames);
   for (const key of covered) assert(names.includes(key));
   const height=calls[0].output.TGRAV.y;
   const model=Object.fromEntries(names.map(k=>[k,xyz(initial[k])]));
   const stages=calls.map(({keys,steps,origin})=>({keys,steps,origin}));
-  const prefix=samplePosePrefix(beginObservedPlan(seed).random);
+  const {figure,random}=beginObservedPlan(seed);
+  const prefix=samplePosePrefix(random);
   const factors=[0,1,2].map(j=>{
     const {count,first}=sharedFactor([1,4,7].map(i=>prefix[i+j]),
       [5,6,7].map(i=>stages[i].steps[j].angle));
     assert.equal(count,1);
     return first;
   });
-  const torso=torsoRotations(prefix,factors);
-  assert.deepEqual(torso,stages.slice(5,8).map(s=>s.steps));
+  const upper=plannedUpperBody(figure.parameters,prefix);
+  assert.deepEqual(upper,stages.slice(5).map(s=>s.steps));
   const checks=[];
   const result=transformBody(model,height,stages,(i,inputs,offset,outputs)=>{
     const {keys,steps,origin,input,output}=calls[i];
@@ -135,7 +138,7 @@ async function derive(seed) {
     covered:covered.size,model,finalHash:digest(names.map(k=>[k,xyz(state[k])]))};
 }
 
-const runs=await Promise.all([5678,1234].map(derive));
+const runs=await Promise.all([5678,1234,456069].map(derive));
 const layout=stages=>stages.map(({keys,origin})=>({keys,origin}));
 const structure=layout(runs[0].stages);
 for (const run of runs) {

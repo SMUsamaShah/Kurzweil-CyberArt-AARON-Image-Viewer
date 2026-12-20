@@ -76,6 +76,37 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Seeded upper body
+
+Run `node research/tools/body-parameters.mjs` for the offline search.
+Add `--rules` to print all candidate coordinate expressions. The search
+uses JANEDOE seeds 5678 and 1234 for discovery and DIETLIND seed 456069
+for a transfer check. This third seed was already used for planning.
+Its [new probe](introspection/body-transforms-456069.cl) and both fresh
+controls matched the AA0, writer tape and scene checks. The same ten steps
+reproduce all 436 points on this pose as well. LO-CLASP remains untested
+for hand placement.
+
+The search tests each planning slot counting back from the end with
+multipliers ±1, ±0.5 and ±2. Each inferred torso factor and neck/head
+angle has one match. For Z,X,Y use half the third-last, half the fourth-last
+and the eleventh-last parameter. The ninth-last supplies both neck and head Y.
+Use the eighth-last for head Z and tenth-last for head X. All 13 arguments
+per pose, including the nine scaled by seeded draws, match on all three
+poses. [plannedUpperBody](../engine/src/aaron-body-transforms.js) calculates
+them without reading measured angles. Height and the seven lower-body
+arguments have no match in that limited search.
+
+For each varying coordinate try a base rounded to the nearest thousandth
+from the first example (magnitude at most 100), times one or two positive,
+varying parameters among the first 50. Try both orders and rounding the
+combined scale first. A ratio filter skips gross mismatches, then require
+exact single-precision equality on both examples. 801 of 940 varying
+coordinates fit, 673 with one candidate. None of the 801 transfer to
+DIETLIND using the same parameter slots. The [search](tools/body-parameters.mjs)
+retains ties. Keep these hypotheses out of generation pending an independent
+JANEDOE test and investigation of model-specific scale overrides.
+
 ## Exact body transforms
 
 21 December 2026. Run `node --test --test-isolation=none engine/test/aaron-body-transforms.test.js`
@@ -117,11 +148,11 @@ finds the first factor reaching all three targets for an axis and the first
 overshooting any. Apply the observed sign. Each of six intervals contains
 exactly one float. All 18 angles match and the offline test uses those
 computed angles in the chain. These factors were inferred from the outputs.
-Their source and whether AARON uses this expression are still open.
+The later [parameter search](#seeded-upper-body) identifies matching planning values. The original expression remains unknown.
 
 The resulting shoulders feed both SELF-CUDDLE hands on 1234 and BUTTON
 feeds the left MID-CLASP on 5678. All 231 placed points match. Both seeds
-informed development. The angle producers, height and starting models still
+informed development. The lower-body angles, height and starting models still
 need recovery before this can run from the seeds alone.
 
 ## Contact inputs and moving point groups

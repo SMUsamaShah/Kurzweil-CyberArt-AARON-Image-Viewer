@@ -7,7 +7,7 @@ viewer and unrelated edits. Follow [AGENTS.md](../AGENTS.md), including
 1. Read the [current result](../progress-report.md) and [work order](execution-plan.md).
 2. Check `git status -sb`. Run `node research/tools/check-generator.mjs --local`
    for the controlled comparisons, or omit `--local` on a fresh checkout.
-3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Use the [automated geometry search](progress-report.md#automated-geometry-search) before manually fitting placements. Recheck [contact inputs and moving point groups](progress-report.md#contact-inputs-and-moving-point-groups) and [exact body transforms](progress-report.md#exact-body-transforms). Follow the producers of the angles, height and unposed model.
+3. Start from [seeded planning](progress-report.md#seeded-planning) and [the first figure](progress-report.md#first-figure). Use the [automated geometry search](progress-report.md#automated-geometry-search) before manually fitting placements. Recheck [contact inputs and moving point groups](progress-report.md#contact-inputs-and-moving-point-groups) and [exact body transforms](progress-report.md#exact-body-transforms). Check the [seeded upper body](progress-report.md#seeded-upper-body) and follow the lower-body angles, height and unposed model.
    The [evidence index](progress-report.md) covers the longer walks and start search.
 4. Test the changed boundary and report what the EXE still supplies.
    Commit and push verified work on this branch. Keep the hourly job off.

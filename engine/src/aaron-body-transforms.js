@@ -97,3 +97,14 @@ export function torsoRotations(prefix,factors) {
     axis,angle:f(f(factors[i])*f(prefix[start+i])),double:false,
   })));
 }
+
+// The tail is aligned from the end because DIETLIND adds planning draws.
+export function plannedUpperBody(parameters,prefix) {
+  if (![64,78].includes(parameters.length) || !parameters.every(Number.isFinite))
+    throw new RangeError('Expected measured figure parameters');
+  const factors=[f(parameters.at(-3)/2),f(parameters.at(-4)/2),parameters.at(-11)];
+  const y={axis:'Y',angle:parameters.at(-9),double:false};
+  const head=[{...y},{axis:'Z',angle:parameters.at(-8),double:false},
+    {axis:'X',angle:parameters.at(-10),double:false}];
+  return [...torsoRotations(prefix,factors),[y],head];
+}
