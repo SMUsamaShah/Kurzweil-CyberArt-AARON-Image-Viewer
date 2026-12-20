@@ -76,6 +76,54 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Exact body transforms
+
+21 December 2026. Run `node --test --test-isolation=none engine/test/aaron-body-transforms.test.js`
+on any checkout. With local archives, `node research/tools/derive-body-transforms.mjs --verify`
+rechecks the [fixture](introspection/evidence/body-transforms.json) against the
+complete [1234](introspection/body-transforms-1234.cl) and
+[5678](introspection/body-transforms-5678.cl) observations. Each had its own
+fresh controls before and after, with matching AA0 and scene reports.
+
+The [search](tools/exact-transforms.mjs) tries every signed permutation of
+the recorded axis and angle pairs, up to 48 candidates per call. It retains
+all exact matches. On both first TL-POSE figures each of ten stages has a
+unique match in this family. Keep argument order and reverse Y. The
+[JS replay](../engine/src/aaron-body-transforms.js) applies that fixed rule
+using only the starting points, height and call layout with typed angles.
+Every later origin comes from a computed point. It matches 488 stage outputs
+per pose and all 436 distinct final points, including the 426 in the eleven
+complete groups below. Those groups overlap successive operations.
+
+The first check spans pelvic ZROTATE through the next TRANS entry, including
+vertical placement by the observed TGRAV height. The intervening foot offsets
+are inferred from the state changes. Add the ball then ankle to toe landmarks,
+add the ankle to the ball, heel and Achilles points, and subtract the positioned
+hip from the ankle for ANKLE-F. Each leg then uses X at the knee and X,Y at
+the hip. The waist, upper torso and shoulders use Z,X,Y at SAC1, MBACK-L
+and SHDRS-H. The neck uses Y at SHDRS-S and the head uses Y,Z,X at OCCIP-N.
+
+Round products separately, retaining double coordinates even at zero.
+For the observed double leg angles JS evaluates sine and cosine with 128
+fractional bits. Node's Math.cos at 0.2963635613090408 differed by one
+binary64 step and broke 35 left leg points. This establishes a numerical
+match on these examples. The original trig implementation remains unknown.
+
+The nine torso arguments also fit a smaller model. Take the nine consecutive
+single draws after the first integer in samplePosePrefix. Multiply each
+triple by the same Z,X,Y factors, component by component, rounding each
+product to single. Binary search over all finite positive float magnitudes
+finds the first factor reaching all three targets for an axis and the first
+overshooting any. Apply the observed sign. Each of six intervals contains
+exactly one float. All 18 angles match and the offline test uses those
+computed angles in the chain. These factors were inferred from the outputs.
+Their source and whether AARON uses this expression are still open.
+
+The resulting shoulders feed both SELF-CUDDLE hands on 1234 and BUTTON
+feeds the left MID-CLASP on 5678. All 231 placed points match. Both seeds
+informed development. The angle producers, height and starting models still
+need recovery before this can run from the seeds alone.
+
 ## Contact inputs and moving point groups
 
 Run `node research/tools/derive-contact-inputs.mjs --verify` with the local
