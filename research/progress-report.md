@@ -76,11 +76,46 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Starting height
+
+Run `node research/tools/derive-stance-height.mjs --verify` with the local
+archives. Two isolated seed 5678 observations share the intervening
+no-probe control. Both triplets passed drawing, scene and source checks.
+The [first probe](introspection/stance-height-5678.cl) recorded 57 calls
+and the [second](introspection/pelvis-height-5678.cl) added LIFT-PELVIS
+and pose slots. Both [observations](introspection/evidence/stance-height.json)
+show TGRAV at zero before ZROTATE and 52.91825367158351 at the first DIST3.
+Six half-unit reductions give 49.91825367158351. The last two DIST3 calls
+in SET-STANDING-PELVIS repeat the accepted distances.
+
+The second probe shows RIGHT, radius 13.606247901916504 and reach
+34.253997802734375 entering LIFT-PELVIS. HALF-HIP is 3.3, LEG-LEN is 34.6
+and CGH is 0.99. Compute radius from HALF-HIP and the original MHIP Y
+using the Euclidean norm. Compute reach as LEG-LEN times CGH, rounding
+the operands and product to single. The earlier decimal shortcut rounded
+only the product and differs by one single-precision step.
+
+For rotated weight-side hip X and ankle coordinates AX and AY, the
+matching expression is `sqrt(radius² + X²) + sqrt(reach² + (X − AX)²) + AY`.
+Round the first root and its arithmetic to single. Square reach in single,
+then use double for the second sum, root and final additions. The
+[search](tools/leg-search.mjs) kept one of 32 sign and precision variants.
+The ankle offset uses a single-precision difference before adding the
+double toe rotation. This corrected a 5678 intermediate without changing
+its final angles.
+
+Only 5678 directly measured the lift arguments. For 1234 and 456069,
+the first hip heights and adjustment counts constrain the starting
+heights to 51.955261608883326 and 52.446549674034955. The same constants
+and calculation reproduce them. All three poses informed development.
+The JS replay now computes starting and final height without recorded
+height inputs. Test another stance and model before generalizing.
+
 ## Leg angles and height adjustment
 
 The [leg code](../engine/src/aaron-legs.js) and seeded upper body now supply
 all 20 rotations for each of the three measured first figures. With the
-original unposed points, stage layout and final TGRAV height, all 436
+original unposed points and stage layout, all 436
 points per pose match. The first pose roll selects between the observed
 stances only. Zero reverses the span and assigns turns of 0.25 and −0.85.
 Rolls 86 and 92 use 0.85 and −0.25. The boundary between them is unknown.
@@ -113,9 +148,7 @@ expression or rule out unequal lengths.
 The right hip descends by 0.5 twice on 1234 and five times on 456069
 before the first left check. Both distances are then repeated. A common
 upper limit accepting equality would lie in [34.20038604736328, 34.30609130859375).
-Using 99% of 34.6 reproduces both sequences. The test reconstructs each
-starting height from the observed count and final height. The producer of
-that starting height, the exact limit and a left-side rejection remain open.
+Using 99% of 34.6 reproduces both sequences. The [starting height](#starting-height) test now compares computed heights against the observed count and final height. A left-side rejection remains untested.
 
 Run `node --test --test-isolation=none engine/test/aaron-body-transforms.test.js research/tools/test/leg-search.test.mjs`
 to repeat the checks offline with the [compact observations](introspection/evidence/leg-inputs.json).

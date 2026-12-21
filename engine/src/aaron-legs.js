@@ -20,8 +20,8 @@ export function stance(parameters,roll) {
   const ankles=turns.map((turn,i)=>{
     const direction=Math.PI/2+f(turn);
     const far=reverse?i===1:i===0;
-    const x=far?end[0]-center[0]:-center[0];
-    const z=far?end[2]-center[2]:-center[2];
+    const x=far?f(end[0]-center[0]):-center[0];
+    const z=far?f(end[2]-center[2]):-center[2];
     return [x+f(2.4)*Math.cos(direction),f(3.7),z+f(2.4)*Math.sin(direction)];
   });
   return {end,center,tilt,turns,ankles};
@@ -56,9 +56,27 @@ export function plannedLegs(model,height,parameters,roll) {
   return stages;
 }
 
-// Candidate reach limit. The two traces bound the cutoff but cannot
-// distinguish nearby values. Require a supplied starting height.
-export function settleHeight(model,start,parameters,roll,limit=Math.fround(0.99*34.6)) {
+// Measured LIFT-PELVIS argument on 5678. Round the operands first.
+const reach=f(f(0.99)*f(34.6));
+
+export function initialHeight(model,parameters,roll) {
+  const {tilt,ankles}=stance(parameters,roll);
+  const side=roll===0?0:1;
+  const hip=bodyPoint(model['LR'[side]+'HIP-P']);
+  const [x]=transformBodyPoint(hip,[tilt],bodyPoint([0,0,0])).values;
+  const [ax,ay]=ankles[side];
+  const radius=f(Math.sqrt(f(square(f(3.3))+square(model.MHIP[1]))));
+  // The first root is single. Double ankle X promotes the second root.
+  return f(Math.sqrt(f(square(radius)+square(x))))+
+    Math.sqrt(square(reach)+(x-ax)**2)+ay;
+}
+
+export function plannedHeight(model,parameters,roll) {
+  const start=initialHeight(model,parameters,roll);
+  return settleHeight(model,start,parameters,roll).height;
+}
+
+export function settleHeight(model,start,parameters,roll,limit=reach) {
   const {tilt,ankles}=stance(parameters,roll);
   if (!Number.isFinite(start) || !Number.isFinite(limit)) throw new TypeError('Invalid height or reach');
   const rows=[];

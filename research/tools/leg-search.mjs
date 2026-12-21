@@ -38,3 +38,23 @@ export function reachInterval(observations) {
   const rejected=observations.flatMap(o=>o.rows.slice(0,-4));
   return [Math.max(...accepted.map(r=>r.distance)),Math.min(...rejected.map(r=>r.distance))];
 }
+
+// Test signs and rounding choices for the two roots suggested by the
+// LIFT-PELVIS constants. Treat the measured lift arguments as inputs.
+export function heightFits(rows) {
+  if (!rows.length) throw new RangeError('Expected height observations');
+  const fits=[];
+  for(const hipSign of [-1,1]) for(const legSign of [-1,1]) {
+    for(const hipRoot of [Number,f]) for(const reachSquare of [Number,f]) {
+      for(const sum of [Number,f]) {
+        if(rows.every(({radius,reach,x,ax,ay,start})=>{
+          const hip=hipRoot(Math.sqrt(f(f(radius*radius)+hipSign*f(x*x))));
+          const leg=Math.sqrt(reachSquare(reach*reach)+legSign*(x-ax)**2);
+          return sum(hip+ay)+leg===start;
+        })) fits.push({hipSign,legSign,singleHip:hipRoot===f,
+          singleReachSquare:reachSquare===f,singleSubtotal:sum===f});
+      }
+    }
+  }
+  return fits;
+}
