@@ -76,6 +76,50 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## Leg angles and height adjustment
+
+The [leg code](../engine/src/aaron-legs.js) and seeded upper body now supply
+all 20 rotations for each of the three measured first figures. With the
+original unposed points, stage layout and final TGRAV height, all 436
+points per pose match. The first pose roll selects between the observed
+stances only. Zero reverses the span and assigns turns of 0.25 and −0.85.
+Rolls 86 and 92 use 0.85 and −0.25. The boundary between them is unknown.
+The pelvic angle is preference minus 0.5, negated for the reversed stance.
+
+Run `node research/tools/derive-leg-inputs.mjs --verify` with the archives.
+The [456069 probe](introspection/leg-inputs-456069.cl) reused the preceding
+same-profile closing control as its opening control. The [1234 probe](introspection/leg-inputs-1234.cl)
+had two new controls. Both triplets passed source, drawing, writer and
+scene checks. The 71 and 65 nested calls through first PLACE-ARM entry
+include two ATTACH-LEG calls per pose, each enclosing two TRANS calls.
+The earlier 5678 capture checks rotations and points only.
+
+Reconstruct the endpoint and center by projecting span and stride via
+single-precision polar coordinates. Reverse the span before atan2.
+Subtract the center and add the ankle offset at the toe angle plus π/2.
+The [search](tools/leg-search.mjs) retained 24 of 96 rounding and addition
+orders for the 15 hip-to-ankle distances. JS rounds each difference to
+single, sums its squares in double and rounds the square root to single.
+
+Among equal segment lengths 15 to 20 by tenths and three cosine-law
+numerators, only 17.3 with addition before subtraction matched all four
+directly traced bends at both joints. Keep intermediate single rounding
+even when two squared lengths algebraically cancel. The hip angle adds
+an arcsine correction using the rotated ankle Z. The method constants
+include THIGH-LEN, CALF-LEN, ACOS and ASIN. This search assumes equal
+lengths and the measured ankle offset. It cannot establish the original
+expression or rule out unequal lengths.
+
+The right hip descends by 0.5 twice on 1234 and five times on 456069
+before the first left check. Both distances are then repeated. A common
+upper limit accepting equality would lie in [34.20038604736328, 34.30609130859375).
+Using 99% of 34.6 reproduces both sequences. The test reconstructs each
+starting height from the observed count and final height. The producer of
+that starting height, the exact limit and a left-side rejection remain open.
+
+Run `node --test --test-isolation=none engine/test/aaron-body-transforms.test.js research/tools/test/leg-search.test.mjs`
+to repeat the checks offline with the [compact observations](introspection/evidence/leg-inputs.json).
+
 ## Seeded upper body
 
 Run `node research/tools/body-parameters.mjs` for the offline search.

@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {bodyPoint,plannedUpperBody,transformBody,transformBodyPoint} from '../src/aaron-body-transforms.js';
+import {plannedLegs} from '../src/aaron-legs.js';
 import {beginObservedPlan} from '../src/aaron-plan.js';
 import {sampleObservedFigure} from '../src/aaron-figure.js';
 import {aaronLeftHandPoints,aaronRightHandPoints} from '../src/aaron-hand-points.js';
@@ -17,9 +18,10 @@ const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('h
 for (const run of runs) test('unposed body to first arm entry, seed '+run.seed,()=>{
   const {figure,random}=beginObservedPlan(run.seed);
   const {arms,prefix}=sampleObservedFigure(random);
-  const torso=plannedUpperBody(figure.parameters,prefix);
-  assert.deepEqual(torso,run.rotations.slice(5));
-  const stages=structure.map((stage,i)=>({...stage,steps:torso[i-5]??run.rotations[i]}));
+  const rotations=[...plannedLegs(run.model,run.height,figure.parameters,prefix[0]),
+    ...plannedUpperBody(figure.parameters,prefix)];
+  assert.deepEqual(rotations,run.rotations);
+  const stages=structure.map((stage,i)=>({...stage,steps:rotations[i]}));
   const body=transformBody(run.model,run.height,stages,(i,inputs,origin,outputs)=>{
     const values=outputs.map(p=>p.values);
     assert.equal(digest(values),run.checks[i].outputHash,'stage '+(i+1));
