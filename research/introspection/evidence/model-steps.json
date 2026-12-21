@@ -1,0 +1,437 @@
+{
+  "hairSlots": {
+    "LABOB": [
+      {
+        "sign": 1,
+        "slots": [
+          5
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          7
+        ]
+      }
+    ],
+    "LOBOB": [
+      {
+        "sign": 1,
+        "slots": [
+          5,
+          6
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          8
+        ]
+      }
+    ],
+    "LPBOB": [
+      {
+        "sign": 1,
+        "slots": [
+          5
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          9
+        ]
+      }
+    ],
+    "PBOB": [
+      null,
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          10
+        ]
+      }
+    ],
+    "RABOB": [
+      {
+        "sign": -1,
+        "slots": [
+          5
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          7
+        ]
+      }
+    ],
+    "ROBOB": [
+      {
+        "sign": -1,
+        "slots": [
+          5,
+          6
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          8
+        ]
+      }
+    ],
+    "RPBOB": [
+      {
+        "sign": -1,
+        "slots": [
+          5
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          4
+        ]
+      },
+      {
+        "sign": 1,
+        "slots": [
+          9
+        ]
+      }
+    ]
+  },
+  "captures": [
+    {
+      "seed": 5678,
+      "ids": [
+        "model-f127-5678-before",
+        "model-f127-5678-observer",
+        "model-f127-5678-after"
+      ],
+      "probeSourceHash": "853167cea538387ddcfb2edfe9cb193ccdd84edff96b632a3ef4801961602a4c",
+      "reportHash": "06836e3df32d2395a46b4e9d1558deb0d866bc8d3bb44e3fe1bd3b4713c0dbf3",
+      "calls": 41,
+      "partHash": "f5973ec21869cf863ad962a12bfe15f6d47d22baab4dadb08d73d88fa92c4f09"
+    },
+    {
+      "seed": 5678,
+      "ids": [
+        "model-f127-5678-after",
+        "scales-f127-5678-observer",
+        "scales-f127-5678-after"
+      ],
+      "probeSourceHash": "0e76b1d58ae4d6d50f1f8f08a9cbe94341cc764e97452d3cf50b4c1718604777",
+      "reportHash": "899e994eb63db29a396b5451a06f4814d62e80f111729729648efed17d858d23",
+      "calls": 92,
+      "partHash": "f5973ec21869cf863ad962a12bfe15f6d47d22baab4dadb08d73d88fa92c4f09"
+    },
+    {
+      "seed": 1234,
+      "ids": [
+        "scales-f127-1234-before",
+        "scales-f127-1234-observer",
+        "scales-f127-1234-after"
+      ],
+      "probeSourceHash": "97e06602017023762951d46d92cc10a823552cc5bf3bdd144293b459d08bd6a3",
+      "reportHash": "632983655d8ee587bfcc9e94df391d1b883810740862e055609403900370ed3d",
+      "calls": 92,
+      "partHash": "93b6a0484c516f5acdbb53e13a8d5d54e39a68132f85ca7f92dd703fbbc485bd"
+    },
+    {
+      "seed": 456069,
+      "ids": [
+        "scales-f127-456069-before",
+        "scales-f127-456069-observer",
+        "scales-f127-456069-after"
+      ],
+      "probeSourceHash": "8f40bce8fd01529d348b4d56130ce309a1e788e443a6777fc798e6c9ffd3cdc8",
+      "reportHash": "db07c55aad51733daaca055ac9ed3d68b7df8308952a57c74fa17dea075b66ac",
+      "calls": 106,
+      "partHash": "730390551e354da13b7058365c703a9bef7dfb2c38233a3462c1444c47279594"
+    }
+  ],
+  "janeSlots": [
+    [
+      0,
+      1,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      16,
+      17,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      2,
+      null,
+      3,
+      null,
+      null,
+      null
+    ],
+    [
+      4,
+      null,
+      5,
+      null,
+      null,
+      null
+    ],
+    [
+      8,
+      null,
+      9,
+      null,
+      null,
+      null
+    ],
+    [
+      6,
+      null,
+      7,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      11,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      14,
+      15,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      18,
+      19,
+      20,
+      null,
+      null,
+      null
+    ],
+    [
+      21,
+      22,
+      23,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      30,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      30,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "constant": 0.949999988079071
+      },
+      31,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      11,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      42,
+      null
+    ]
+  ],
+  "dietlindModifiers": [
+    [
+      0.699999988079071,
+      0.800000011920929,
+      0.699999988079071,
+      null,
+      null,
+      null
+    ],
+    [
+      0.8999999761581421,
+      0.8999999761581421,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.75,
+      null,
+      0.6499999761581421,
+      null,
+      null,
+      null
+    ],
+    [
+      0.75,
+      null,
+      0.6499999761581421,
+      null,
+      null,
+      null
+    ],
+    [
+      0.800000011920929,
+      null,
+      0.699999988079071,
+      null,
+      null,
+      null
+    ],
+    [
+      1.1620948314666748,
+      null,
+      1.1389050483703613,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      0.8999999761581421,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.8999999761581421,
+      0.8999999761581421,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.6499999761581421,
+      null,
+      0.800000011920929,
+      null,
+      null,
+      null
+    ],
+    [
+      0.75,
+      0.8500000238418579,
+      0.800000011920929,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      1.1455473899841309,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      1.1455473899841309,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.75,
+      0.8500000238418579,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      0.8999999761581421,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      -0.949999988079071,
+      null
+    ]
+  ]
+}

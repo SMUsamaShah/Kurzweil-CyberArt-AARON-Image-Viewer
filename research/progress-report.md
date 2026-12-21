@@ -76,6 +76,43 @@ return matches the updated PJ1Z, including the ±0.4 starting offset. The
 isolated wrapper did not log the inner RAN-HAND return separately. Only
 BCURL and CCURL occurred naturally in the six arms above.
 
+## First body from seed
+
+Run `node --test --test-isolation=none engine/test/aaron-portrait-body.test.js`.
+[firstPortraitBody](../engine/src/aaron-portrait-body.js) takes a seed alone.
+For each of 1234, 5678 and 456069, JS generates the 436 unposed points
+used by the ten stages, the height, all 20 rotations and the 436 points at
+first PLACE-ARM entry. It also places both SELF-CUDDLE hands on 1234 and
+the left MID-CLASP hand on 5678. Remaining hand slots return null.
+These three seeds informed development. The first figure is still missing
+arm construction, other hand placements and projection to drawing geometry.
+
+With local archives run `node research/tools/derive-model.mjs --verify`.
+The [discovery trace](introspection/model-steps-5678.cl) identified the
+15 MODIFY-PART lists. Its early symbol inventory missed points created
+during INIT-BODY. The [second probe](introspection/model-scales-5678.cl)
+refreshes the inventory and links mutable points and MODIF objects by identity.
+The first closing control also opened the second observation. Additional
+[1234](introspection/model-scales-1234.cl) and
+[456069](introspection/model-scales-456069.cl) observations each had two
+fresh controls. The [deriver](tools/derive-model.mjs) checks the ordered
+lists, modifier identities and intermediate coordinates, then regenerates
+the [shared template](../engine/src/aaron-model-layout.js) and
+[parameter matches](introspection/evidence/model-steps.json).
+
+429 starting triples are shared. For the other seven BOB hair points the
+search tests signed draws and pair sums across all three runs. These draws
+were previously grouped with room setup. Next scale Z by 0.4 for 24 foot
+points, then apply the ordered modifiers. Preserve repeated names. One
+68-point arm list lies outside this 436-point set. Two JANEDOE runs agree
+on the planning slots for the changing scales. DIETLIND creates additional
+modifiers, reusing the earlier bust and ear objects. Only one DIETLIND
+example is available, so its fixed overrides and parameter choices still
+need independent testing. [Facial changes](../engine/src/aaron-model.js)
+then place the mouth relative to nose and chin, transform eyes about the
+pupils and rotate brows around their inner ends. The prior two-frame scale
+search below is historical.
+
 ## Starting height
 
 Run `node research/tools/derive-stance-height.mjs --verify` with the local
